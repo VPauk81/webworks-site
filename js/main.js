@@ -443,8 +443,17 @@
   async function loadReviews() {
     try {
       const res = await fetch("/api/reviews", { cache: "no-store" });
-      reviews = res.ok ? await res.json() : [];
-    } catch { reviews = []; }
+      if (!res.ok) throw 0;
+      reviews = await res.json();
+    } catch {
+      // без сервера (GitHub Pages) — одобренные отзывы из файла data/reviews.json
+      try {
+        const res = await fetch("data/reviews.json", { cache: "no-store" });
+        reviews = (res.ok ? await res.json() : []).filter(r => r.status === "approved")
+          .map(r => ({ id: r.id, name: r.name, role: r.role, text: r.text, rating: r.rating, date: r.date, verified: !!r.verified }))
+          .sort((a, b) => (a.date < b.date ? 1 : -1));
+      } catch { reviews = []; }
+    }
     reviewsList.innerHTML = "";
     shown = 0;
 
@@ -2014,7 +2023,7 @@
 
     /* ======== ЦЕНЫ — показываются в отдельном окне ========
        Базовые цены в евро. Злотые и доллары считаются по курсу ниже и округляются до «красивых» сумм.
-       Курс меняйте вручную раз в несколько месяцев — так цены для клиентов остаются стабильными. */
+       Курс обновляется сам (ЕЦБ); значения ниже — запасные, если нет связи. */
     const PRICE = {
       types: { landing: 250, business: 500, corp: 1000, shop: 1600, tool: 700 },
       extraPage: 40, extraLang: 100,
@@ -2027,7 +2036,25 @@
       USD: { rate: 1.15, round: 10 }    // 1 € = 1,15 $
     };
     // цены и курс из кабинета (если сервер недоступен — остаются значения выше)
-    const loadPrices = () => fetch("/api/prices", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(p => {
+    // без сервера (GitHub Pages): цены из data/prices.json, курс ЕЦБ — напрямую (не чаще раза в час)
+    let fxCache = null, fxTime = 0;
+    const loadFx = () => {
+      if (!fxCache || Date.now() - fxTime > 3600e3) {
+        fxTime = Date.now();
+        fxCache = fetch("https://api.frankfurter.dev/v1/latest?from=EUR&to=PLN,USD").then(r => r.ok ? r.json() : null).catch(() => null);
+      }
+      return fxCache;
+    };
+    const loadStatic = () => Promise.all([
+      fetch("data/prices.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
+      loadFx()
+    ]).then(([p, fx]) => {
+      const live = fx && fx.rates && fx.rates.PLN && fx.rates.USD ? { PLN: fx.rates.PLN, USD: fx.rates.USD } : null;
+      if (p && p.types) return live ? { ...p, rates: live } : p;
+      if (live) { CUR.PLN.rate = live.PLN; CUR.USD.rate = live.USD; if (priceModal.classList.contains("open")) renderPrice(); }
+      return null;
+    });
+    const loadPrices = () => fetch("/api/prices", { cache: "no-store" }).then(r => r.ok ? r.json() : Promise.reject()).catch(loadStatic).then(p => {
       if (!p || !p.types) return;
       Object.assign(PRICE.types, p.types);
       PRICE.extraPage = p.extraPage; PRICE.extraLang = p.extraLang;

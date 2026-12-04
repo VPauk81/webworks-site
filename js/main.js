@@ -2203,8 +2203,10 @@ ${message()}`);
     setInterval(() => { if (!document.hidden) loadPrices(); }, 30000);
     document.addEventListener("visibilitychange", () => { if (!document.hidden) loadPrices(); });
     const priceModal = $("#priceModal");
-    let cur = (() => { try { return localStorage.getItem("ww_cur"); } catch (e) { return null; } })();
-    if (!CUR[cur]) cur = I18N.lang === "pl" ? "PLN" : "EUR";
+    // валюта по языку: польский — злотые, остальные — евро. Вручную выбранная валюта помнится только для того же языка
+    const langCur = () => I18N.lang === "pl" ? "PLN" : "EUR";
+    let cur = (() => { try { return localStorage.getItem("ww_cur_lang") === I18N.lang ? localStorage.getItem("ww_cur") : null; } catch (e) { return null; } })();
+    if (!CUR[cur]) cur = langCur();
     const conv = (eur) => Math.round(eur * CUR[cur].rate / CUR[cur].round) * CUR[cur].round;
     const money = (v) => new Intl.NumberFormat(I18N.lang, { style: "currency", currency: cur, currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 }).format(v);
     const quote = () => {
@@ -2261,7 +2263,7 @@ ${message()}`);
     };
     const setCur = (c) => {
       cur = c;
-      try { localStorage.setItem("ww_cur", cur); } catch (err) {}
+      try { localStorage.setItem("ww_cur", cur); localStorage.setItem("ww_cur_lang", I18N.lang); } catch (err) {}
       showCost();
       if (priceModal.classList.contains("open")) renderPrice();
     };
@@ -2280,7 +2282,12 @@ ${message()}`);
 
     pagesEl.value = st.pages; fill(pagesEl); fill(langsEl);
     buildUI(); render();
-    document.addEventListener("langchange", () => { buildUI(); render(); if (priceModal.classList.contains("open")) renderPrice(); });
+    document.addEventListener("langchange", () => {
+      cur = langCur();                                    // сменили язык — валюта по языку (pl → zł, иначе €)
+      try { localStorage.removeItem("ww_cur"); localStorage.removeItem("ww_cur_lang"); } catch (err) {}
+      costShown = null;
+      buildUI(); render(); showCost(); if (priceModal.classList.contains("open")) renderPrice();
+    });
   })();
 
   /* =========================================================

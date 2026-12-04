@@ -50,6 +50,9 @@
       "inquiry_sent_btn": "Sent ✓",
       "title_inquiry_submit": "Sends your message",
       "inquiry_open": "Send a request",
+      "inquiry_or": "or",
+      "inquiry_btn_title": "Fill in the request form",
+      "inquiry_btn_sub": "2 minutes · I reply within a day",
       "inquiry_calc_intro": "My choice in the calculator:"
     },
     "pl": {
@@ -82,6 +85,9 @@
       "inquiry_sent_btn": "Wysłano ✓",
       "title_inquiry_submit": "Wysyła Twoją wiadomość",
       "inquiry_open": "Wyślij zapytanie",
+      "inquiry_or": "lub",
+      "inquiry_btn_title": "Wypełnij formularz zapytania",
+      "inquiry_btn_sub": "2 minuty · odpowiem w ciągu dnia",
       "inquiry_calc_intro": "Mój wybór w kalkulatorze:"
     },
     "de": {
@@ -114,6 +120,9 @@
       "inquiry_sent_btn": "Gesendet ✓",
       "title_inquiry_submit": "Sendet Ihre Nachricht",
       "inquiry_open": "Anfrage senden",
+      "inquiry_or": "oder",
+      "inquiry_btn_title": "Anfrageformular ausfüllen",
+      "inquiry_btn_sub": "2 Minuten · Antwort innerhalb eines Tages",
       "inquiry_calc_intro": "Meine Auswahl im Rechner:"
     },
     "fr": {
@@ -146,6 +155,9 @@
       "inquiry_sent_btn": "Envoyé ✓",
       "title_inquiry_submit": "Envoie votre message",
       "inquiry_open": "Envoyer une demande",
+      "inquiry_or": "ou",
+      "inquiry_btn_title": "Remplir le formulaire de demande",
+      "inquiry_btn_sub": "2 minutes · réponse dans la journée",
       "inquiry_calc_intro": "Mon choix dans le calculateur :"
     },
     "it": {
@@ -178,6 +190,9 @@
       "inquiry_sent_btn": "Inviato ✓",
       "title_inquiry_submit": "Invia il tuo messaggio",
       "inquiry_open": "Invia una richiesta",
+      "inquiry_or": "oppure",
+      "inquiry_btn_title": "Compila il modulo di richiesta",
+      "inquiry_btn_sub": "2 minuti · rispondo entro un giorno",
       "inquiry_calc_intro": "La mia scelta nel calcolatore:"
     },
     "es": {
@@ -210,6 +225,9 @@
       "inquiry_sent_btn": "Enviado ✓",
       "title_inquiry_submit": "Envía tu mensaje",
       "inquiry_open": "Enviar solicitud",
+      "inquiry_or": "o",
+      "inquiry_btn_title": "Rellenar el formulario de solicitud",
+      "inquiry_btn_sub": "2 minutos · respondo en un día",
       "inquiry_calc_intro": "Mi elección en la calculadora:"
     },
     "ru": {
@@ -242,6 +260,9 @@
       "inquiry_sent_btn": "Отправлено ✓",
       "title_inquiry_submit": "Отправляет ваше сообщение",
       "inquiry_open": "Оставить заявку",
+      "inquiry_or": "или",
+      "inquiry_btn_title": "Заполнить форму заявки",
+      "inquiry_btn_sub": "2 минуты · отвечу в течение дня",
       "inquiry_calc_intro": "Мой выбор в калькуляторе:"
     }
   };

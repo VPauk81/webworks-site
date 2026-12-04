@@ -247,3 +247,47 @@
 @media (prefers-reduced-motion: reduce) {
   .inquiry-form, .inquiry-form.is-open, .dev, .inquiry-form #inquirySubmit.is-ready:not(:disabled):not(.sending):not(.error) { animation: none; }
 }
+
+/* ---------- кнопка «Заполнить форму заявки» в разделе контактов ---------- */
+.cta__or { display: flex; align-items: center; gap: 14px; max-width: 420px; margin: 30px auto 18px; color: var(--muted, #9a9aa8);
+  font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+.cta__or::before, .cta__or::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent); }
+.form-cta {
+  --b: linear-gradient(120deg, #b8ff5c, #38bdf8, #7c5cff, #ff6bcb, #ffb547, #b8ff5c);
+  position: relative; display: inline-flex; align-items: center; gap: 16px; padding: 14px 24px 14px 14px; border-radius: 22px;
+  color: var(--text, #f2f2f5); text-align: left; cursor: pointer; isolation: isolate;
+  background: linear-gradient(#12121c, #12121c) padding-box, var(--b) border-box; background-size: 100% 100%, 300% 300%;
+  border: 2px solid transparent; animation: formCtaBorder 8s linear infinite;
+  box-shadow: 0 18px 50px -18px rgba(124, 92, 255, .7), 0 0 40px -14px rgba(184, 255, 92, .45);
+  transition: transform .35s var(--ease, ease-out), box-shadow .35s;
+}
+@keyframes formCtaBorder { to { background-position: 0 0, 300% 0; } }
+.form-cta::after {                     /* мягкое свечение вокруг кнопки */
+  content: ""; position: absolute; inset: -10px; z-index: -1; border-radius: 30px; background: var(--b); background-size: 300% 300%;
+  filter: blur(22px); opacity: .28; animation: formCtaBorder 8s linear infinite; transition: opacity .35s;
+}
+.form-cta__ico {
+  width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; flex: none;
+  background: conic-gradient(from 200deg, #b8ff5c, #38bdf8, #7c5cff, #ff6bcb, #b8ff5c);
+  box-shadow: 0 8px 24px -6px rgba(124, 92, 255, .8);
+}
+.form-cta__ico svg { width: 26px; height: 26px; fill: none; stroke: #0b0b10; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.form-cta__text { display: grid; gap: 3px; }
+.form-cta__text b { font-family: var(--font-display); font-size: clamp(17px, 2vw, 21px); font-weight: 700; line-height: 1.2;
+  background: linear-gradient(90deg, #fff, #b8ff5c 55%, #38bdf8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.form-cta__text small { font-size: 13.5px; color: #a9a9bd; }
+.form-cta__arrow { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; flex: none; margin-left: 6px;
+  font-size: 18px; font-weight: 800; color: #0b0b10; background: #b8ff5c; transition: transform .35s var(--ease, ease-out); }
+@media (hover: hover) {
+  .form-cta:hover { transform: translateY(-4px); box-shadow: 0 26px 60px -18px rgba(124, 92, 255, .9), 0 0 50px -10px rgba(184, 255, 92, .6); }
+  .form-cta:hover::after { opacity: .5; }
+  .form-cta:hover .form-cta__arrow { transform: translateX(4px) rotate(90deg); }
+}
+.form-cta:active { transform: scale(.98); }
+.form-cta:focus-visible { outline: 3px solid #b8ff5c; outline-offset: 4px; }
+@media (max-width: 520px) {
+  .form-cta { width: 100%; padding: 12px 14px 12px 12px; gap: 12px; }
+  .form-cta__ico { width: 46px; height: 46px; }
+  .form-cta__arrow { margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .form-cta, .form-cta::after { animation: none; } }

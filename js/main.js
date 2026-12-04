@@ -436,9 +436,18 @@
     $$(".review", reviewsList).forEach(el => el.classList.add("in"));
   });
 
+  // имя кириллицей — на других языках сайта латиницей (Александр → Aleksandr)
+  const TRANSLIT = { а: "a", б: "b", в: "v", г: "g", д: "d", е: "e", ё: "yo", ж: "zh", з: "z", и: "i", й: "y", к: "k", л: "l", м: "m", н: "n", о: "o", п: "p", р: "r", с: "s", т: "t", у: "u", ф: "f", х: "kh", ц: "ts", ч: "ch", ш: "sh", щ: "shch", ъ: "", ы: "y", ь: "", э: "e", ю: "yu", я: "ya", і: "i", ї: "yi", є: "ye", ґ: "g", ў: "u" };
+  const latinName = s => s.replace(/[а-яёіїєґў]/gi, ch => {
+    const low = ch.toLowerCase(), out = TRANSLIT[low] ?? ch;
+    return ch === low ? out : out.charAt(0).toUpperCase() + out.slice(1);
+  });
+  const shownName = name => (I18N.lang !== "ru" && /[а-яёіїєґў]/i.test(name) ? latinName(name) : name);
+
   const reviewCard = r => {
     const c = avatarColors[hash(r.name) % avatarColors.length];
-    const initial = (r.name.trim()[0] || "?").toUpperCase();
+    const name = shownName(r.name);
+    const initial = (name.trim()[0] || "?").toUpperCase();
     return `
       <article class="review reveal">
         <div class="review__top">
@@ -448,7 +457,7 @@
         ${reviewTextHTML(r)}
         <div class="review__author">
           <span class="review__avatar" style="background:linear-gradient(135deg, ${c[0]}, ${c[1]})">${esc(initial)}</span>
-          <div><b>${esc(r.name)}</b>${r.role ? `<small>${esc(r.role)}</small>` : ""}${r.verified ? `<span class="review__verified">✓ ${esc(t("rev.verified"))}</span>` : ""}</div>
+          <div><b>${esc(name)}</b>${r.role ? `<small>${esc(r.role)}</small>` : ""}${r.verified ? `<span class="review__verified">✓ ${esc(t("rev.verified"))}</span>` : ""}</div>
         </div>
       </article>`;
   };

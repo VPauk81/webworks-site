@@ -2463,8 +2463,11 @@ html.light .calc__cost-sum b { background: linear-gradient(90deg, #1b1340, #4a7a
   .own__lead, .cta__lead { font-size: 17px; line-height: 1.55; }
   .story__step p, .own__card p, .own__free p, .own__list li { font-size: 16.5px; line-height: 1.55; }
   .review__text { font-size: 17px; }
-  .g3d__hint { font-size: 14.5px; }
   .calc__note, .price__note { font-size: 13.5px; }
   .mail-pick__sub { font-size: 16px; }
   body .inquiry-intro { font-size: 16.5px; }
 }
+
+/* подсказка под галереей «Листайте проекты…» — крупнее и чуть светлее (на телефоне — 16.5px, выше) */
+.g3d__hint { font-size: 15.5px; color: #8a8a9c; }
+@media (max-width: 600px) { .g3d__hint { font-size: 16.5px; line-height: 1.45; padding: 0 8px; } }

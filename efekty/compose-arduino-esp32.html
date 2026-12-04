@@ -1,0 +1,51 @@
+<html><body style="margin:0;background:#000"><canvas id="out" width="1000" height="750"></canvas>
+<script>
+const P = __PARAMS__;
+const load = src => new Promise((r, j) => { const i = new Image(); i.onload = () => r(i); i.onerror = j; i.src = src; });
+(async () => {
+  const [mega, esp] = await Promise.all([load("data:image/jpeg;base64,@@IMG@@"), load("data:image/jpeg;base64,@@IMG@@")]);
+  // 1) cut the ESP32 out of its white background: flood fill from the border through light, unsaturated pixels
+  const W = esp.width, H = esp.height, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const g = c.getContext("2d"); g.drawImage(esp, 0, 0);
+  const im = g.getImageData(0, 0, W, H), d = im.data, bg = new Uint8Array(W * H);
+  const isBg = i => { const r = d[i * 4], gg = d[i * 4 + 1], b = d[i * 4 + 2], mx = Math.max(r, gg, b), mn = Math.min(r, gg, b); const y = (i / W) | 0, x = i % W; const lim = (y > H * P.split || x > W * .78) ? P.lim2 : P.lim; return mx > lim && mx - mn < 28; };
+  const q = [];
+  for (let x = 0; x < W; x++) q.push(x, (H - 1) * W + x);
+  for (let y = 0; y < H; y++) q.push(y * W, y * W + W - 1);
+  while (q.length) {
+    const i = q.pop(); if (bg[i] || !isBg(i)) continue; bg[i] = 1;
+    const x = i % W, y = (i / W) | 0;
+    if (x > 0) q.push(i - 1); if (x < W - 1) q.push(i + 1); if (y > 0) q.push(i - W); if (y < H - 1) q.push(i + W);
+  }
+  // keep only the largest connected piece (the board) — drops leftover shadow specks
+  const lab = new Int32Array(W * H), sizes = [0]; let best = 0;
+  for (let i0 = 0; i0 < W * H; i0++) {
+    if (bg[i0] || lab[i0]) continue;
+    const id = sizes.length; let n = 0; const st = [i0]; lab[i0] = id;
+    while (st.length) { const i = st.pop(); n++; const x = i % W, y = (i / W) | 0;
+      for (const j of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, y > 0 ? i - W : -1, y < H - 1 ? i + W : -1]) if (j >= 0 && !bg[j] && !lab[j]) { lab[j] = id; st.push(j); } }
+    sizes.push(n); if (n > sizes[best]) best = id;
+  }
+  for (let i = 0; i < W * H; i++) d[i * 4 + 3] = lab[i] === best ? 255 : 0;
+  g.putImageData(im, 0, 0);
+  const soft = document.createElement("canvas"); soft.width = W; soft.height = H;
+  const sg = soft.getContext("2d"); sg.filter = "blur(.8px)"; sg.drawImage(c, 0, 0); sg.filter = "none";
+  sg.globalCompositeOperation = "source-atop"; sg.drawImage(esp, 0, 0);          // crisp colours inside the soft mask
+  // 2) compose
+  const o = document.getElementById("out"), og = o.getContext("2d");
+  og.drawImage(mega, 0, 0, 1000, 750);
+  const wash = og.createLinearGradient(1000, 0, 350, 750); wash.addColorStop(0, "rgba(20,10,40,.55)"); wash.addColorStop(1, "rgba(20,10,40,0)");
+  og.fillStyle = wash; og.fillRect(0, 0, 1000, 750);
+  const S = P.scale;
+  og.save(); og.translate(P.x, P.y); og.rotate(P.rot);
+  // neon glow + soft contact shadow
+  og.shadowColor = "rgba(34,245,208,.55)"; og.shadowBlur = 34;
+  og.drawImage(soft, -W * S / 2, -H * S / 2, W * S, H * S);
+  og.shadowColor = "rgba(0,0,0,.75)"; og.shadowBlur = 50; og.shadowOffsetX = -20; og.shadowOffsetY = 30;
+  og.drawImage(soft, -W * S / 2, -H * S / 2, W * S, H * S);
+  og.shadowColor = "transparent"; og.filter = "saturate(1.15) contrast(1.06) brightness(1.03)";
+  og.drawImage(soft, -W * S / 2, -H * S / 2, W * S, H * S);
+  og.restore();
+  window.__done = true;
+})().catch(e => { document.title = "ERR " + e; window.__done = true; });
+</script></body></html>

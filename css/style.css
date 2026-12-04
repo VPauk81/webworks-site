@@ -2455,3 +2455,16 @@ html.light .calc__cost-sum b { background: linear-gradient(90deg, #1b1340, #4a7a
 .review__orig::before { content: "🌐 "; text-decoration: none; }
 @media (hover: hover) { .review__orig:hover { color: var(--accent); } }
 
+
+/* Телефон: описания крупнее — как основной текст на портфолио WEBWORKS (17–19px) */
+@media (max-width: 600px) {
+  .hero__lead { font-size: 18px; line-height: 1.55; }
+  .world__lead, .secrets__lead, .calc__lead { font-size: 17.5px; line-height: 1.55; }
+  .own__lead, .cta__lead { font-size: 17px; line-height: 1.55; }
+  .story__step p, .own__card p, .own__free p, .own__list li { font-size: 16.5px; line-height: 1.55; }
+  .review__text { font-size: 17px; }
+  .g3d__hint { font-size: 14.5px; }
+  .calc__note, .price__note { font-size: 13.5px; }
+  .mail-pick__sub { font-size: 16px; }
+  body .inquiry-intro { font-size: 16.5px; }
+}

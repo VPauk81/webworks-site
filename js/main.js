@@ -2266,7 +2266,7 @@ ${message()}`);
     const DEMO = "https://vpauk81.github.io/WEBWORKS/demos/";
     // img — путь к скриншоту проекта (например "images/projects/autoservice.jpg"); пусто — анимированная иллюстрация
     const P = [
-      { key: "esp32", name: "ESP32 Firmware Studio", url: "https://luminous-profiterole.netlify.app/", g: ["#0b3b37", "#3ee6b4"], live: true, img: "images/projects/arduino-mega.jpg", pos: "45% 55%" },
+      { key: "esp32", name: "ESP32 Firmware Studio", url: "https://luminous-profiterole.netlify.app/", langs: ["ru", "pl", "en", "de"], g: ["#0b3b37", "#3ee6b4"], live: true, img: "images/projects/arduino-mega.jpg", pos: "45% 55%" },
       { key: "autoservice", name: "AutoService", url: DEMO + "autoservice/index.html", g: ["#0f2a6b", "#38bdf8"], img: "images/projects/autoservice.jpg", pos: "50% 40%" },
       { key: "barbershop", name: "Crown & Blade", url: DEMO + "barbershop/index.html", g: ["#2e1d0c", "#f59e0b"], img: "images/projects/barbershop.jpg", pos: "50% 55%" },
       { key: "electronics", name: "VoltForge", url: DEMO + "electronics/index.html", g: ["#24205e", "#a78bfa"], img: "images/projects/electronics.jpg", pos: "50% 50%" },
@@ -2433,10 +2433,16 @@ ${message()}`);
     const n = P.length;
     let idx = 0, pos = 0, target = 0, vel = 0, raf = 0, drag = null, swiped = false;
 
+    // работа открывается на языке, выбранном на сайте (?lang=de); если у проекта нет такого языка — на английском
+    const urlFor = p => {
+      const l = !p.langs || p.langs.includes(I18N.lang) ? I18N.lang : "en";
+      return p.url + (p.url.includes("?") ? "&" : "?") + "lang=" + l;
+    };
     const texts = () => cards.forEach((c, i) => {
       c.querySelector("[data-cat]").textContent = t("gal.c." + P[i].key);
       c.querySelector("[data-badge]").textContent = P[i].live ? t("gal.live") : t("gal.demo");
-      c.querySelector("[data-open]").textContent = t("gal.open");
+      const a = c.querySelector("[data-open]");
+      a.textContent = t("gal.open"); a.href = urlFor(P[i]);
     });
     const resetTilt = (c) => { const inner = c.querySelector(".g3d__inner"); inner.style.setProperty("--tx", "0deg"); inner.style.setProperty("--ty", "0deg"); c.querySelector(".g3d__shine").style.setProperty("--sx", "-120%"); };
     const mod = (v) => ((v % n) + n) % n;
@@ -2488,7 +2494,7 @@ ${message()}`);
       if (!raf) raf = requestAnimationFrame(tick);
     };
     const go = (i) => { target = Math.round(target) + wrap(i - mod(Math.round(target))); setActive(); kick(); };
-    const openActive = () => window.open(P[idx].url, "_blank", "noopener");
+    const openActive = () => window.open(urlFor(P[idx]), "_blank", "noopener");
 
     $("#g3dPrev").addEventListener("click", () => go(idx - 1));
     $("#g3dNext").addEventListener("click", () => go(idx + 1));

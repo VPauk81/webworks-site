@@ -1,0 +1,26 @@
+# Настройки хостинга Render (https://render.com) — подхватываются автоматически при подключении репозитория.
+services:
+  - type: web
+    name: webworks-site
+    runtime: python
+    plan: starter            # платный: не засыпает и позволяет подключить постоянный диск
+    region: frankfurt        # сервер в Европе
+    buildCommand: python --version   # сторонние библиотеки не нужны
+    startCommand: python -u server.py
+    autoDeploy: true         # каждая правка на GitHub сразу попадает на сайт
+    healthCheckPath: /api/prices
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: DATA_DIR
+        value: /var/data
+      - key: TRUST_PROXY
+        value: "1"
+      - key: PYTHON_VERSION
+        value: 3.12.10
+      - key: ADMIN_PASSWORD   # пароль от кабинета: Render придумает сам, посмотреть — Environment в настройках сервиса
+        generateValue: true
+    disk:                    # отзывы, заявки и цены хранятся здесь и не пропадают при обновлениях
+      name: data
+      mountPath: /var/data
+      sizeGB: 1

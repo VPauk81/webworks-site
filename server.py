@@ -24,10 +24,20 @@ from urllib.parse import urlparse
 import urllib.request
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.join(ROOT, "data")
+SEED = os.path.join(ROOT, "data")
+# DATA_DIR — постоянный диск на хостинге (например /var/data). Локально — папка data/ рядом с сайтом.
+DATA = os.environ.get("DATA_DIR") or SEED
 PORT = int(os.environ.get("PORT", "8000"))
 HOST = os.environ.get("HOST", "127.0.0.1")
+TRUST_PROXY = os.environ.get("TRUST_PROXY") == "1"   # на хостинге за прокси — брать адрес посетителя из заголовков
 os.makedirs(DATA, exist_ok=True)
+# первый запуск на пустом диске: переносим цены и отзывы из репозитория
+if os.path.abspath(DATA) != os.path.abspath(SEED):
+    for _name in ("prices.json", "reviews.json"):
+        _src, _dst = os.path.join(SEED, _name), os.path.join(DATA, _name)
+        if os.path.exists(_src) and not os.path.exists(_dst):
+            with open(_src, encoding="utf-8") as _f, open(_dst, "w", encoding="utf-8") as _g:
+                _g.write(_f.read())
 
 
 def get_admin_password():
@@ -269,6 +279,10 @@ class Handler(SimpleHTTPRequestHandler):
         return data if isinstance(data, dict) else None
 
     def ip(self):
+        if TRUST_PROXY:
+            fwd = self.headers.get("CF-Connecting-IP") or (self.headers.get("X-Forwarded-For") or "").split(",")[0].strip()
+            if fwd:
+                return fwd[:64]
         return self.client_address[0]
 
     # --- методы ---

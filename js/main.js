@@ -2208,7 +2208,7 @@ ${message()}`);
     let cur = (() => { try { return localStorage.getItem("ww_cur_lang") === I18N.lang ? localStorage.getItem("ww_cur") : null; } catch (e) { return null; } })();
     if (!CUR[cur]) cur = langCur();
     const conv = (eur) => Math.round(eur * CUR[cur].rate / CUR[cur].round) * CUR[cur].round;
-    const money = (v) => new Intl.NumberFormat(I18N.lang, { style: "currency", currency: cur, currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 }).format(v);
+    const money = (v) => new Intl.NumberFormat(I18N.lang, { style: "currency", currency: cur, currencyDisplay: "narrowSymbol", maximumFractionDigits: 0, useGrouping: false }).format(v);
     const quote = () => {
       const T = PLAN.types[st.type], lines = [];
       lines.push([t("calc.t." + st.type), conv(PRICE.types[st.type])]);

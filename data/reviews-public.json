@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "id": "0dd84110f922",
+    "name": "Marek K.",
+    "role": "",
+    "text": "Zleciłem wykonanie strony internetowej dotyczącej Arduino i ESP32. Jestem bardzo zadowolony z efektu. Strona wygląda profesjonalnie, działa sprawnie i spełnia moje oczekiwania. Polecam!",
+    "rating": 5,
+    "date": "2026-12-04T19:27:40+00:00",
+    "verified": false,
+    "lang": "pl",
+    "tr": {
+      "en": "I commissioned the creation of a website about Arduino and ESP32. I am very pleased with the result. The website looks professional, works smoothly, and meets my expectations. I highly recommend it!",
+      "de": "Ich habe die Erstellung einer Website über Arduino und ESP32 in Auftrag gegeben. Ich bin mit dem Ergebnis sehr zufrieden. Die Website sieht professionell aus, funktioniert reibungslos und erfüllt meine Erwartungen. Ich kann sie nur empfehlen!",
+      "fr": "J’ai commandé la création d’un site Web concernant Arduino et ESP32. Je suis très satisfait du résultat. Le site a l’air professionnel, fonctionne bien et répond à mes attentes. Je le recommande !",
+      "it": "Ho commissionato la realizzazione di un sito web su Arduino ed ESP32. Sono molto soddisfatto del risultato. Il sito ha un aspetto professionale, funziona in modo efficiente e soddisfa le mie aspettative. Lo consiglio!",
+      "es": "Encargué la creación de un sitio web sobre Arduino y ESP32. Estoy muy contento con el resultado. El sitio web tiene un aspecto profesional, funciona sin problemas y cumple con mis expectativas. ¡Lo recomiendo!",
+      "ru": "Я заказал создание веб-сайта, посвященного Arduino и ESP32. Я очень доволен результатом. Сайт выглядит профессионально, работает исправно и соответствует моим ожиданиям. Рекомендую!"
+    }
+  }
+]

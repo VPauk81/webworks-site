@@ -2171,7 +2171,7 @@ ${message()}`);
     };
     // цены и курс из кабинета (если сервер недоступен — остаются значения выше)
     // без сервера (GitHub Pages): цены из data/prices.json, курс ЕЦБ — напрямую (не чаще раза в час)
-    let fxCache = null, fxTime = 0;
+    let fxCache = null, fxTime = 0, fxDate = "";            // fxDate — дата курса ЕЦБ (ГГГГ-ММ-ДД), видна в окне цен
     const loadFx = () => {
       if (!fxCache || Date.now() - fxTime > 3600e3) {
         fxTime = Date.now();
@@ -2184,6 +2184,7 @@ ${message()}`);
       loadFx()
     ]).then(([p, fx]) => {
       const live = fx && fx.rates && fx.rates.PLN && fx.rates.USD ? { PLN: fx.rates.PLN, USD: fx.rates.USD } : null;
+      if (live && fx.date) fxDate = fx.date;
       if (p && p.types) return live ? { ...p, rates: live } : p;
       if (live) { CUR.PLN.rate = live.PLN; CUR.USD.rate = live.USD; if (priceModal.classList.contains("open")) renderPrice(); }
       return null;
@@ -2195,6 +2196,7 @@ ${message()}`);
       Object.assign(PRICE.features, p.features);
       PRICE.urgent = (Number(p.urgent) || 0) / 100;
       if (p.rates) { CUR.PLN.rate = p.rates.PLN; CUR.USD.rate = p.rates.USD; }
+      if (p.ratesDate) fxDate = p.ratesDate;
       if (priceModal.classList.contains("open")) renderPrice();
       showCost();
     }).catch(() => {});
@@ -2235,7 +2237,8 @@ ${message()}`);
       ];
       $("#priceList").innerHTML = `<ul>${typeRows.join("")}</ul><ul>${extraRows.join("")}</ul>`;
       const r = (c) => new Intl.NumberFormat(I18N.lang, { style: "currency", currency: c, currencyDisplay: "narrowSymbol", maximumFractionDigits: 2 }).format(CUR[c].rate);
-      $("#priceNote").textContent = t("pr.note", { rates: `1 € = ${r("PLN")} · 1 € = ${r("USD")}` });
+      const fxWhen = /^\d{4}-\d{2}-\d{2}$/.test(fxDate) ? ` (ECB, ${fxDate.split("-").reverse().join(".")})` : "";
+      $("#priceNote").textContent = t("pr.note", { rates: `1 € = ${r("PLN")} · 1 € = ${r("USD")}${fxWhen}` });
     };
     // в кабинет уходит только выбор в конструкторе — без имени, телефона и IP
     const track = (kind, channel = "") => {

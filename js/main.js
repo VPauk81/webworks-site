@@ -2475,7 +2475,7 @@ ${message()}`);
   (function initAsk() {
     const btn = $("#askBtn"), box = $("#ask"), log = $("#askLog"), chips = $("#askChips");
     if (!btn || !box) return;
-    let busy = false, greeted = false;
+    let busy = false, greeted = false, chipsOpen = true;    // на телефоне список вопросов сворачивается, чтобы был виден ответ
     const used = new Set();
     const scrollLog = () => { log.scrollTop = log.scrollHeight; };
     const typeInto = (el, text, done) => {
@@ -2491,13 +2491,15 @@ ${message()}`);
       step();
     };
     const renderChips = () => {
-      chips.innerHTML = [1, 2, 3, 4, 5, 6, 7, 8].map(n =>
+      chips.classList.toggle("is-folded", !chipsOpen);
+      const toggle = `<button type="button" class="ask__more" data-more aria-expanded="${chipsOpen}">${esc(t(chipsOpen ? "ask.less" : "ask.more"))}</button>`;
+      chips.innerHTML = toggle + [1, 2, 3, 4, 5, 6, 7, 8].map(n =>
         `<button type="button" data-q="${n}" class="${used.has(n) ? "used" : ""}"${busy ? " disabled" : ""}>${esc(t("ask.q" + n))}</button>`).join("") +
         `<button type="button" class="ask__cta" data-contact${busy ? " disabled" : ""}>${esc(t("ask.contact"))}</button>`;
     };
     const add = (cls) => { const d = document.createElement("div"); d.className = cls; log.appendChild(d); scrollLog(); return d; };
     const answer = (n) => {
-      busy = true; used.add(n); renderChips();
+      busy = true; used.add(n); chipsOpen = false; renderChips();
       add("ask__q").textContent = t("ask.q" + n);
       const a = add("ask__a");
       setTimeout(() => typeInto(a, t("ask.a" + n), () => { busy = false; renderChips(); }), 300);
@@ -2517,6 +2519,7 @@ ${message()}`);
     btn.addEventListener("click", open);
     $("#askClose").addEventListener("click", close);
     chips.addEventListener("click", e => {
+      if (e.target.closest("[data-more]")) { chipsOpen = !chipsOpen; renderChips(); if (!chipsOpen) scrollLog(); return; }
       const q = e.target.closest("[data-q]");
       if (q && !busy) { answer(Number(q.dataset.q)); return; }
       if (e.target.closest("[data-contact]")) { close(); $("#contact").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" }); }

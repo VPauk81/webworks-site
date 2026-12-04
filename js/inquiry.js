@@ -1020,6 +1020,7 @@
   function openInquiry(prefill){
     if (!projectFormEl) return;
     projectFormEl.classList.add("is-open");
+    syncFormCta();
     if (prefill && inquiryMessageInput && !inquiryMessageInput.value.trim()){
       inquiryMessageInput.value = prefill;
       updateInquiryMessageCounter();
@@ -1029,11 +1030,26 @@
     setTimeout(function(){ if (inquiryNameInput) inquiryNameInput.focus({ preventScroll: true }); }, 450);
   }
 
-  // ссылки «заполните форму заявки» (data-open-order) открывают форму
+  // кнопка «Заполнить форму заявки» открывает форму, повторное нажатие — сворачивает
+  var formCtas = document.querySelectorAll(".form-cta");
+  function syncFormCta(){
+    var open = !!(projectFormEl && projectFormEl.classList.contains("is-open"));
+    for (var i = 0; i < formCtas.length; i++){
+      formCtas[i].classList.toggle("is-open", open);
+      formCtas[i].setAttribute("aria-expanded", open ? "true" : "false");
+    }
+  }
+  function closeInquiry(fromEl){
+    if (!projectFormEl) return;
+    projectFormEl.classList.remove("is-open");
+    syncFormCta();
+    if (fromEl) fromEl.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
   document.addEventListener("click", function(e){
     var a = e.target.closest ? e.target.closest("[data-open-order]") : null;
     if (!a) return;
     e.preventDefault();
+    if (a.classList.contains("form-cta") && projectFormEl && projectFormEl.classList.contains("is-open")) { closeInquiry(a); return; }
     openInquiry();
   });
 

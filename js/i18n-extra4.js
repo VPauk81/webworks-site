@@ -87,3 +87,14 @@ I18N.add({
     "mkf.c1": "Latte", "mkf.c2": "Granos frescos", "mkf.c3": "Bollería"
   }
 });
+
+/* Ассистент «Спросить»: свернуть / развернуть список вопросов (на телефоне) */
+I18N.add({
+  ru: { "ask.more": "Другие вопросы ▾", "ask.less": "Свернуть вопросы ▴" },
+  en: { "ask.more": "More questions ▾", "ask.less": "Hide questions ▴" },
+  pl: { "ask.more": "Więcej pytań ▾", "ask.less": "Zwiń pytania ▴" },
+  de: { "ask.more": "Weitere Fragen ▾", "ask.less": "Fragen ausblenden ▴" },
+  fr: { "ask.more": "Autres questions ▾", "ask.less": "Masquer les questions ▴" },
+  it: { "ask.more": "Altre domande ▾", "ask.less": "Nascondi domande ▴" },
+  es: { "ask.more": "Más preguntas ▾", "ask.less": "Ocultar preguntas ▴" }
+});

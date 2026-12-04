@@ -1683,9 +1683,15 @@ body.loading .ask-btn { opacity: 0; pointer-events: none; }
 .ask__chips button:disabled { opacity: .3; pointer-events: none; }
 .ask__chips .ask__cta { border-color: #b8ff5c; color: #b8ff5c; }
 @media (hover: hover) { .ask__chips button:hover { border-color: #b8ff5c; background: rgba(184,255,92,.08); } }
+.ask__chips .ask__more { display: none; }
 @media (max-width: 600px) {
   .ask-btn { padding: 6px 14px 6px 6px; font-size: 13px; }
-  .ask { left: 10px; right: 10px; bottom: 10px; width: auto; height: min(72vh, 540px); }
+  .ask { left: 10px; right: 10px; bottom: 10px; width: auto; height: min(78vh, 600px); height: min(78svh, 600px); }
+  .ask__log { min-height: 0; }
+  /* список вопросов: не больше 45% окна (с прокруткой), после выбора вопроса сворачивается в одну кнопку */
+  .ask__chips { max-height: 45%; overflow-y: auto; flex: none; }
+  .ask__chips .ask__more { display: block; width: 100%; text-align: center; border-color: rgba(92,255,200,.45); color: #5cffc8; background: rgba(92,255,200,.06); }
+  .ask__chips.is-folded > button:not(.ask__more) { display: none; }
 }
 @keyframes fadeIn { from { opacity: 0; } }
 @keyframes bugWiggle { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }

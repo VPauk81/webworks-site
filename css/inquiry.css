@@ -291,3 +291,7 @@
   .form-cta__arrow { margin-left: auto; }
 }
 @media (prefers-reduced-motion: reduce) { .form-cta, .form-cta::after { animation: none; } }
+
+/* форма открыта: стрелка смотрит вверх — «свернуть» */
+.form-cta.is-open .form-cta__arrow { transform: rotate(-90deg); background: #5cffc8; }
+@media (hover: hover) { .form-cta.is-open:hover .form-cta__arrow { transform: rotate(-90deg) translateX(4px); } }

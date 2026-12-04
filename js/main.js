@@ -1153,7 +1153,12 @@
     const section = $("#portfolio"), box = $("#browser"), screen = box.querySelector(".browser__screen");
     const frameEl = $("#portfolioFrame"), urlEl = $("#browserUrl");
     const PF_BASE = "https://vpauk81.github.io/WEBWORKS/";
-    const pfUrl = (hash = "") => `${PF_BASE}${I18N.lang}/${hash}`;            // портфолио на том же языке, что выбран на сайте
+    // портфолио на том же языке, что выбран на сайте; ?lang= просит само портфолио не переключаться на английский
+    const pfUrl = (tail = "") => {
+      const hi = tail.indexOf("#"), hash = hi >= 0 ? tail.slice(hi) : "";
+      const path = (hi >= 0 ? tail.slice(0, hi) : tail).replace(/\?.*$/, "");
+      return `${PF_BASE}${I18N.lang}/${path}?lang=${I18N.lang}${hash}`;
+    };
     let URL_TEXT = `vpauk81.github.io/WEBWORKS/${I18N.lang}`;
     urlEl.textContent = t("pf.urlIdle");
     document.addEventListener("langchange", () => { if (!box.classList.contains("is-open")) urlEl.textContent = t("pf.urlIdle"); });

@@ -2648,6 +2648,26 @@ ${message()}`);
     if (!btn || !box) return;
     let busy = false, greeted = false, chipsOpen = true;    // на телефоне список вопросов сворачивается, чтобы был виден ответ
     const used = new Set();
+    // телефон: у списка вопросов всегда видна своя полоса прокрутки (системная на телефонах прячется)
+    const rail = document.createElement("div");
+    rail.className = "ask__rail"; rail.setAttribute("aria-hidden", "true"); rail.innerHTML = "<i></i>";
+    box.appendChild(rail);
+    const thumb = rail.firstChild;
+    const syncRail = () => {
+      const h = chips.clientHeight, full = chips.scrollHeight;
+      const need = box.classList.contains("open") && full > h + 2 && getComputedStyle(chips).overflowY !== "visible";
+      rail.classList.toggle("on", need);
+      chips.classList.toggle("has-rail", need);
+      if (!need) return;
+      rail.style.top = (chips.offsetTop + 10) + "px";
+      rail.style.height = (h - 20) + "px";
+      const th = Math.max(28, (h - 20) * h / full);
+      thumb.style.height = th + "px";
+      thumb.style.transform = `translateY(${((h - 20 - th) * chips.scrollTop / (full - h)) || 0}px)`;
+      chips.classList.toggle("at-end", chips.scrollTop >= full - h - 2);
+    };
+    chips.addEventListener("scroll", syncRail, { passive: true });
+    addEventListener("resize", syncRail);
     const scrollLog = () => { log.scrollTop = log.scrollHeight; };
     const typeInto = (el, text, done) => {
       if (reduceMotion) { el.textContent = text; scrollLog(); if (done) done(); return; }
@@ -2667,6 +2687,7 @@ ${message()}`);
       chips.innerHTML = toggle + [1, 2, 3, 4, 5, 6, 7, 8].map(n =>
         `<button type="button" data-q="${n}" class="${used.has(n) ? "used" : ""}"${busy ? " disabled" : ""}>${esc(t("ask.q" + n))}</button>`).join("") +
         `<button type="button" class="ask__cta" data-contact${busy ? " disabled" : ""}>${esc(t("ask.contact"))}</button>`;
+      requestAnimationFrame(syncRail);
     };
     const add = (cls) => { const d = document.createElement("div"); d.className = cls; log.appendChild(d); scrollLog(); return d; };
     const answer = (n) => {

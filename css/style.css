@@ -2485,3 +2485,15 @@ body .pf-cover__hint { font-size: 12px; }
   body .pf-cover__sub { font-size: 14.5px; }
   body .pf-cover__hint { font-size: 11.5px; }
 }
+
+/* «Спросить» на телефоне: своя видимая полоса прокрутки у списка вопросов + затухание внизу, пока есть ещё вопросы */
+.ask__rail { display: none; }
+@media (max-width: 600px) {
+  .ask__chips { scrollbar-width: none; }
+  .ask__chips::-webkit-scrollbar { display: none; }
+  .ask__chips.has-rail { padding-right: 26px;
+    -webkit-mask-image: linear-gradient(#000 calc(100% - 34px), rgba(0,0,0,.25)); mask-image: linear-gradient(#000 calc(100% - 34px), rgba(0,0,0,.25)); }
+  .ask__chips.has-rail.at-end { -webkit-mask-image: none; mask-image: none; }
+  .ask__rail.on { display: block; position: absolute; right: 8px; width: 5px; border-radius: 5px; background: rgba(255,255,255,.12); pointer-events: none; z-index: 2; }
+  .ask__rail i { display: block; width: 100%; border-radius: 5px; background: #b8ff5c; box-shadow: 0 0 8px rgba(184,255,92,.6); }
+}

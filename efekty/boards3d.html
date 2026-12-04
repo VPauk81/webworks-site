@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#05040f;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from "three";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+
+const W = +(new URLSearchParams(location.search).get("w") || 1600), H = Math.round(W * 0.7);
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H); renderer.setPixelRatio(1);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.9;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+
+// background gradient
+{
+  const c = document.createElement("canvas"); c.width = 16; c.height = 512;
+  const g = c.getContext("2d"), gr = g.createLinearGradient(0, 0, 0, 512);
+  gr.addColorStop(0, "#1a0b3d"); gr.addColorStop(.45, "#0b0722"); gr.addColorStop(1, "#03020a");
+  g.fillStyle = gr; g.fillRect(0, 0, 16, 512);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; scene.background = t;
+}
+scene.fog = new THREE.FogExp2(0x0a0620, 0.018);
+
+const camera = new THREE.PerspectiveCamera(34, W / H, 0.1, 200);
+camera.position.set(0, 12.4, 18.4); camera.lookAt(0, 0.6, -1.4);
+
+// lights
+scene.add(new THREE.AmbientLight(0x6a5acd, 0.35));
+const key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(4, 12, 6); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -12, right: 12, top: 10, bottom: -10 }); scene.add(key);
+const rimPink = new THREE.PointLight(0xff2bd6, 45, 30); rimPink.position.set(-9, 4, -4); scene.add(rimPink);
+const rimCyan = new THREE.PointLight(0x22f5d0, 28, 30); rimCyan.position.set(10, 2.5, -6); scene.add(rimCyan);
+const fill = new THREE.PointLight(0x7c5cff, 14, 30); fill.position.set(0, 6, 9); scene.add(fill);
+
+// floor + neon grid
+{
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.MeshStandardMaterial({ color: 0x07051a, roughness: .35, metalness: .6 }));
+  floor.rotation.x = -Math.PI / 2; floor.position.y = -1.6; floor.receiveShadow = true; scene.add(floor);
+  const grid = new THREE.GridHelper(80, 80, 0xb04cff, 0x3b1d8a); grid.position.y = -1.59;
+  grid.material.transparent = true; grid.material.opacity = .55; scene.add(grid);
+  // glow pools under the boards
+  const pool = (x, z, col, s) => {
+    const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d");
+    const r = g.createRadialGradient(128, 128, 0, 128, 128, 128); r.addColorStop(0, col); r.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = r; g.fillRect(0, 0, 256, 256);
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(s, s), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+    m.rotation.x = -Math.PI / 2; m.position.set(x, -1.57, z); scene.add(m);
+  };
+  pool(-4.5, 0, "rgba(0,200,210,.35)", 9); pool(4.5, 0.5, "rgba(255,43,214,.3)", 9); pool(0, 2.5, "rgba(124,92,255,.35)", 10);
+}
+
+/* ---------- materials ---------- */
+const M = {
+  black: new THREE.MeshStandardMaterial({ color: 0x111114, roughness: .45 }),
+  chip: new THREE.MeshStandardMaterial({ color: 0x16161a, roughness: .6 }),
+  gold: new THREE.MeshStandardMaterial({ color: 0xe0ad3c, metalness: 1, roughness: .3, envMapIntensity: .6 }),
+  silver: new THREE.MeshStandardMaterial({ color: 0xb8bec8, metalness: 1, roughness: .3, envMapIntensity: .55 }),
+  steel: new THREE.MeshStandardMaterial({ color: 0x8d949f, metalness: 1, roughness: .4, envMapIntensity: .5 }),
+  white: new THREE.MeshStandardMaterial({ color: 0xf1efe8, roughness: .5 }),
+  tan: new THREE.MeshStandardMaterial({ color: 0xc9a46a, roughness: .5 }),
+};
+const led = (hex, i = 3.2) => new THREE.MeshStandardMaterial({ color: hex, emissive: hex, emissiveIntensity: i });
+
+function textTex(w, h, draw) {
+  const c = document.createElement("canvas"); c.width = w; c.height = h;
+  draw(c.getContext("2d"), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+
+// PCB top texture: solder mask, traces, pads, silkscreen
+function pcbTex(wu, du, color, label, sub, pads, seed = 1, lp = [.95, .9]) {
+  const S = 120, w = Math.round(wu * S), h = Math.round(du * S);
+  let s = seed; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  return textTex(w, h, (g) => {
+    g.fillStyle = color; g.fillRect(0, 0, w, h);
+    // traces
+    g.lineCap = "round"; g.lineJoin = "round";
+    for (let i = 0; i < 70; i++) {
+      g.strokeStyle = `rgba(255,255,255,${0.05 + rnd() * 0.07})`; g.lineWidth = 2 + rnd() * 3;
+      let x = rnd() * w, y = rnd() * h; g.beginPath(); g.moveTo(x, y);
+      for (let k = 0; k < 4; k++) { if (rnd() > .5) x += (rnd() - .5) * w * .5; else y += (rnd() - .5) * h * .5; g.lineTo(x, y); }
+      g.stroke();
+      g.fillStyle = "rgba(220,180,90,.55)"; g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill();
+    }
+    // pads
+    (pads || []).forEach(p => {
+      for (let i = 0; i < p.n; i++) {
+        const px = (p.x + (p.dx || 0) * i) * S, py = (p.z + (p.dz || 0) * i) * S;
+        g.fillStyle = "#e3b356"; g.beginPath(); g.arc(px + w / 2, py + h / 2, 11, 0, 7); g.fill();
+        g.fillStyle = "#2a2a2a"; g.beginPath(); g.arc(px + w / 2, py + h / 2, 5, 0, 7); g.fill();
+      }
+    });
+    // silkscreen
+    g.fillStyle = "rgba(235,235,240,.62)";
+    if (label) {
+      g.font = `800 ${Math.round(Math.min(h * .15, 92))}px Arial, sans-serif`; g.textAlign = "right"; g.textBaseline = "bottom";
+      g.fillText(label, w * lp[0], h * lp[1]);
+    }
+    if (sub) { g.font = `600 ${Math.round(Math.min(h * .08, 52))}px Arial`; g.textAlign = "right"; g.textBaseline = "top"; g.fillText(sub, w * lp[0], h * lp[1] + 6); }
+    g.strokeStyle = "rgba(255,255,255,.6)"; g.lineWidth = 3; g.strokeRect(6, 6, w - 12, h - 12);
+  });
+}
+
+function box(w, h, d, mat, x, y, z, parent) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z);
+  m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
+}
+const T = 0.16; // pcb thickness
+const top = h => T / 2 + h / 2;
+
+function pinRow(parent, n, x0, z0, dx, dz, { down = true, female = false } = {}) {
+  const P = 0.254;
+  if (female) {
+    const len = n * P;
+    const b = box(dx ? len : P, .85, dz ? len : P, M.black, x0 + dx * (n - 1) / 2, top(.85), z0 + dz * (n - 1) / 2, parent);
+    const holes = new THREE.InstancedMesh(new THREE.BoxGeometry(.09, .02, .09), new THREE.MeshBasicMaterial({ color: 0x000000 }), n);
+    const o = new THREE.Object3D();
+    for (let i = 0; i < n; i++) { o.position.set(x0 + dx * i, T / 2 + .86, z0 + dz * i); o.updateMatrix(); holes.setMatrixAt(i, o.matrix); }
+    parent.add(holes); return b;
+  }
+  const pins = new THREE.InstancedMesh(new THREE.BoxGeometry(.065, .62, .065), M.gold, n);
+  const base = box(dx ? n * P : P, .25, dz ? n * P : P, M.black, x0 + dx * (n - 1) / 2, down ? -T / 2 - .125 : top(.25), z0 + dz * (n - 1) / 2, parent);
+  const o = new THREE.Object3D();
+  for (let i = 0; i < n; i++) { o.position.set(x0 + dx * i, down ? -T / 2 - .4 : T / 2 + .3, z0 + dz * i); o.updateMatrix(); pins.setMatrixAt(i, o.matrix); }
+  pins.castShadow = true; parent.add(pins); return base;
+}
+function qfp(parent, s, x, z, label) {
+  const c = box(s, .12, s, new THREE.MeshStandardMaterial({ color: 0x1a1a1f, roughness: .55, map: label ? textTex(256, 256, (g) => { g.fillStyle = "#1a1a1f"; g.fillRect(0, 0, 256, 256); g.fillStyle = "rgba(255,255,255,.55)"; g.font = "700 30px Arial"; g.textAlign = "center"; g.fillText(label, 128, 135); g.beginPath(); g.arc(40, 40, 12, 0, 7); g.fillStyle = "#0c0c0f"; g.fill(); }) : null }), x, top(.12), z, parent);
+  const legs = new THREE.InstancedMesh(new THREE.BoxGeometry(.03, .03, .1), M.silver, 4 * 8);
+  const o = new THREE.Object3D(); let k = 0;
+  for (let side = 0; side < 4; side++) for (let i = 0; i < 8; i++) {
+    const t = (i - 3.5) * s / 9.5, r = s / 2 + .04;
+    const [lx, lz] = [[t, -r], [r, t], [t, r], [-r, t]][side];
+    o.position.set(x + lx, T / 2 + .02, z + lz); o.rotation.y = side % 2 ? Math.PI / 2 : 0; o.updateMatrix(); legs.setMatrixAt(k++, o.matrix);
+  }
+  parent.add(legs); return c;
+}
+function smd(parent, n, x0, z0, area, seed) {
+  let s = seed; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < n; i++) {
+    const big = rnd() > .7, w = big ? .2 : .12, d = big ? .1 : .07;
+    const m = rnd() > .5 ? M.tan : M.black;
+    const b = box(w, .06, d, m, x0 + (rnd() - .5) * area[0], top(.06), z0 + (rnd() - .5) * area[1], parent);
+    box(.03, .065, d, M.silver, b.position.x - w / 2, top(.065), b.position.z, parent);
+    box(.03, .065, d, M.silver, b.position.x + w / 2, top(.065), b.position.z, parent);
+  }
+}
+function ledAt(parent, x, z, hex, light = 0) {
+  box(.16, .08, .1, led(hex, 3.5), x, top(.08), z, parent);
+  if (light) { const p = new THREE.PointLight(hex, light, 2.2); p.position.set(x, .35, z); parent.add(p); }
+}
+function button(parent, x, z) {
+  box(.42, .14, .42, M.steel, x, top(.14), z, parent);
+  const cap = new THREE.Mesh(new THREE.CylinderGeometry(.11, .11, .1, 20), M.black); cap.position.set(x, T / 2 + .19, z); parent.add(cap);
+}
+function usbC(parent, x, z, rot = 0) {
+  const g = new THREE.Mesh(new RoundedBoxGeometry(.9, .32, .75, 4, .14), M.silver);
+  const wrap = new THREE.Group(); wrap.add(g); wrap.position.set(x, top(.32), z); wrap.rotation.y = rot; g.castShadow = true; parent.add(wrap);
+  const hole = new THREE.Mesh(new RoundedBoxGeometry(.66, .14, .04, 3, .06), new THREE.MeshBasicMaterial({ color: 0x050505 }));
+  hole.position.set(0, 0, .38); wrap.add(hole);
+  return wrap;
+}
+function microUsb(parent, x, z) { box(.75, .28, .55, M.silver, x, top(.28), z, parent); box(.6, .14, .02, new THREE.MeshBasicMaterial({ color: 0x050505 }), x, top(.28), z + .28, parent); }
+
+// ESP module: pcb + shielded can + antenna
+function espModule(parent, x, z, w, d, label, antennaColor = "#0f0f12") {
+  const g = new THREE.Group(); g.position.set(x, 0, z); parent.add(g);
+  const ant = d * .27;
+  box(w, .08, d, new THREE.MeshStandardMaterial({
+    roughness: .5, map: textTex(256, Math.round(256 * d / w), (c, cw, ch) => {
+      c.fillStyle = antennaColor; c.fillRect(0, 0, cw, ch);
+      c.strokeStyle = "#d9a944"; c.lineWidth = 6; c.beginPath();
+      let px = 20; c.moveTo(px, ch * .2);
+      for (let i = 0; i < 7; i++) { c.lineTo(px, ch * .03); px += 30; c.lineTo(px, ch * .03); c.lineTo(px, ch * .2); px += 0; c.lineTo(px + 0, ch * .2); }
+      c.stroke();
+    })
+  }), 0, top(.08), 0, g);
+  const can = box(w * .9, .3, d - ant - .1, new THREE.MeshStandardMaterial({
+    color: 0xd5d9df, metalness: .9, roughness: .38, envMapIntensity: .45, map: textTex(512, Math.round(512 * (d - ant) / (w * .9)), (c, cw, ch) => {
+      c.fillStyle = "#c9ced6"; c.fillRect(0, 0, cw, ch);
+      c.fillStyle = "#3a3f47"; c.textAlign = "center";
+      c.font = `800 ${Math.round(cw * .09)}px Arial`; c.fillText(label, cw / 2, ch * .32);
+      c.font = `600 ${Math.round(cw * .05)}px Arial`; c.fillText("WiFi · Bluetooth", cw / 2, ch * .5);
+      c.fillText("CE  FCC  2.4 GHz", cw / 2, ch * .64);
+      c.strokeStyle = "#3a3f47"; c.lineWidth = 3; c.strokeRect(cw * .7, ch * .72, cw * .2, cw * .2);
+      for (let i = 0; i < 20; i++) c.fillRect(cw * .7 + Math.random() * cw * .18, ch * .72 + Math.random() * cw * .18, 8, 8);
+    })
+  }), 0, T / 2 + .08 + .15, ant / 2 + .02, g);
+  return g;
+}
+
+function board({ w, d, color, label, sub, pads, seed, lp }) {
+  const g = new THREE.Group();
+  const side = new THREE.MeshStandardMaterial({ color: new THREE.Color(color).multiplyScalar(.6), roughness: .6 });
+  const topMat = new THREE.MeshPhysicalMaterial({ map: pcbTex(w, d, color, label, sub, pads, seed, lp), roughness: .38, clearcoat: .7, clearcoatRoughness: .25 });
+  const pcb = new THREE.Mesh(new THREE.BoxGeometry(w, T, d), [side, side, topMat, side, side, side]);
+  pcb.castShadow = true; pcb.receiveShadow = true; g.add(pcb);
+  return g;
+}
+const hole = (g, x, z) => { const r = new THREE.Mesh(new THREE.TorusGeometry(.14, .045, 8, 24), M.gold); r.rotation.x = Math.PI / 2; r.position.set(x, T / 2 + .01, z); g.add(r); };
+
+/* ---------- the boards ---------- */
+const P = .254;
+// Arduino UNO
+function uno() {
+  const w = 6.86, d = 5.34, g = board({ w, d, color: "#00838c", label: "UNO", sub: "ATmega328P · 16 MHz", seed: 3, lp: [.78, .5] });
+  box(1.6, 1.1, 1.2, M.silver, -w / 2 + .55, top(1.1), -d / 2 + 1.35, g);                   // USB-B
+  box(1.4, 1.05, .9, M.black, -w / 2 + .45, top(1.05), d / 2 - 1.0, g);                     // DC jack
+  pinRow(g, 10, -.55, -d / 2 + .2, P, 0, { female: true }); pinRow(g, 8, 2.0, -d / 2 + .2, P, 0, { female: true });
+  pinRow(g, 8, .25, d / 2 - .2, P, 0, { female: true }); pinRow(g, 6, 2.3, d / 2 - .2, P, 0, { female: true });
+  const dip = box(3.6, .32, .75, new THREE.MeshStandardMaterial({ color: 0x1a1a1f, roughness: .6, map: textTex(512, 108, (c) => { c.fillStyle = "#1a1a1f"; c.fillRect(0, 0, 512, 108); c.fillStyle = "rgba(255,255,255,.6)"; c.font = "700 34px Arial"; c.fillText("ATMEGA328P-PU", 120, 64); }) }), 1.4, top(.32) + .1, 1.0, g);
+  const legs = new THREE.InstancedMesh(new THREE.BoxGeometry(.06, .26, .05), M.silver, 28); const o = new THREE.Object3D();
+  for (let i = 0; i < 14; i++) for (let sd = 0; sd < 2; sd++) { o.position.set(1.4 - 1.65 + i * P, T / 2 + .13, 1.0 + (sd ? .4 : -.4)); o.updateMatrix(); legs.setMatrixAt(i * 2 + sd, o.matrix); }
+  g.add(legs);
+  [[-1.5, 1.85], [-1.0, 1.85]].forEach(([x, z]) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(.3, .3, .62, 24), new THREE.MeshStandardMaterial({ color: 0x9aa3ad, metalness: .8, roughness: .35 })); c.position.set(x, top(.62), z); c.castShadow = true; g.add(c); });
+  box(.5, .2, .22, M.silver, -1.2, top(.2), .2, g);                                       // crystal
+  qfp(g, .55, -1.6, -.9, ""); button(g, -2.6, -2.15);
+  ledAt(g, 2.7, -1.2, 0x39ff6a, 1.2); ledAt(g, .4, -1.1, 0xffa31a, .8); ledAt(g, .4, -.85, 0xffe066); ledAt(g, .4, -.6, 0xffe066);
+  pinRow(g, 3, 2.9, .1, 0, P, { down: false }); pinRow(g, 3, 3.15, .1, 0, P, { down: false });
+  smd(g, 26, .2, -.2, [3.6, 1.2], 11);
+  [[-w / 2 + .5, d / 2 - .25], [w / 2 - .35, -d / 2 + .95], [w / 2 - .35, d / 2 - .55]].forEach(([x, z]) => hole(g, x, z));
+  return g;
+}
+// Arduino MEGA 2560
+function mega() {
+  const w = 10.15, d = 5.33, g = board({ w, d, color: "#00838c", label: "MEGA 2560", sub: "ATmega2560 · 54 I/O", seed: 7, lp: [.5, .62] });
+  box(1.6, 1.1, 1.2, M.silver, -w / 2 + .55, top(1.1), -d / 2 + 1.35, g);
+  box(1.4, 1.05, .9, M.black, -w / 2 + .45, top(1.05), d / 2 - 1.0, g);
+  pinRow(g, 18, -1.6, -d / 2 + .2, P, 0, { female: true }); pinRow(g, 8, 3.0, -d / 2 + .2, P, 0, { female: true });
+  pinRow(g, 16, -.8, d / 2 - .2, P, 0, { female: true });
+  pinRow(g, 18, w / 2 - .45, -2.1, 0, P, { female: true }); pinRow(g, 18, w / 2 - .2, -2.1, 0, P, { female: true });
+  qfp(g, 1.45, .6, .2, "ATMEGA2560"); qfp(g, .55, -2.6, -.9, ""); button(g, -3.9, -2.15);
+  ledAt(g, 3.2, -1.2, 0x39ff6a, 1); ledAt(g, -1.6, -1.2, 0xffa31a);
+  [[-2.9, 1.85], [-2.4, 1.85]].forEach(([x, z]) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(.3, .3, .62, 24), new THREE.MeshStandardMaterial({ color: 0x9aa3ad, metalness: .8, roughness: .35 })); c.position.set(x, top(.62), z); g.add(c); });
+  smd(g, 40, .5, .3, [6, 2.4], 5);
+  return g;
+}
+// Arduino Nano
+function nano() {
+  const w = 4.5, d = 1.8, g = board({ w, d, color: "#0f5ea8", label: "NANO", sub: "", seed: 13, pads: [{ n: 15, x: -1.78, z: -.76, dx: P }, { n: 15, x: -1.78, z: .76, dx: P }] });
+  pinRow(g, 15, -1.78, -.76, P, 0); pinRow(g, 15, -1.78, .76, P, 0);
+  microUsb(g, -w / 2 + .3, 0); qfp(g, .72, .55, 0, "328P"); button(g, -.4, 0);
+  ledAt(g, 1.55, -.35, 0x39ff6a, .8); ledAt(g, 1.55, .3, 0xff3b3b, .6); smd(g, 14, .6, 0, [2.2, .9], 17);
+  return g;
+}
+// ESP32 DevKit (WROOM)
+function esp32() {
+  const w = 5.15, d = 2.8, g = board({ w, d, color: "#141418", label: "ESP32", sub: "", seed: 19, lp: [.36, .72], pads: [{ n: 19, x: -2.25, z: -1.25, dx: P }, { n: 19, x: -2.25, z: 1.25, dx: P }] });
+  pinRow(g, 19, -2.25, -1.25, P, 0); pinRow(g, 19, -2.25, 1.25, P, 0);
+  const m = espModule(g, .9, 0, 1.8, 2.55, "ESP32-WROOM-32"); m.rotation.y = -Math.PI / 2;
+  microUsb(g, -w / 2 + .3, 0); button(g, -1.4, -.6); button(g, -1.4, .6);
+  ledAt(g, -.6, -.5, 0xff2b2b, 1); ledAt(g, -.6, .5, 0x2b7bff, 1.4); box(.55, .25, .5, M.black, -2.0, top(.25), 0, g); smd(g, 10, -.9, 0, [.8, 1.6], 23);
+  return g;
+}
+// ESP32-S3 DevKitC
+function esp32s3() {
+  const w = 6.3, d = 2.55, g = board({ w, d, color: "#101014", label: "S3", sub: "", seed: 29, lp: [.37, .74], pads: [{ n: 22, x: -2.7, z: -1.12, dx: P }, { n: 22, x: -2.7, z: 1.12, dx: P }] });
+  pinRow(g, 22, -2.7, -1.12, P, 0); pinRow(g, 22, -2.7, 1.12, P, 0);
+  const m = espModule(g, 1.5, 0, 1.8, 2.55, "ESP32-S3-WROOM-1"); m.rotation.y = -Math.PI / 2;
+  usbC(g, -w / 2 + .38, -.5, -Math.PI / 2); usbC(g, -w / 2 + .38, .5, -Math.PI / 2);
+  button(g, -1.4, -.55); button(g, -1.4, .55);
+  // RGB LED — the star of the show
+  box(.5, .18, .5, M.white, -.55, top(.18), 0, g);
+  box(.3, .06, .3, led(0xff2bd6, 5), -.55, T / 2 + .2, 0, g);
+  const pl = new THREE.PointLight(0xff2bd6, 4, 3.5); pl.position.set(-.55, .5, 0); g.add(pl);
+  ledAt(g, -2.0, .75, 0xff3b3b, .8); smd(g, 14, -1.3, 0, [1.4, 1.5], 31);
+  return g;
+}
+// ESP32-C3 SuperMini
+function c3() {
+  const w = 2.25, d = 1.8, g = board({ w, d, color: "#121216", label: "C3", sub: "", seed: 37, pads: [{ n: 8, x: -.9, z: -.76, dx: P }, { n: 8, x: -.9, z: .76, dx: P }] });
+  pinRow(g, 8, -.9, -.76, P, 0); pinRow(g, 8, -.9, .76, P, 0);
+  usbC(g, -w / 2 + .35, 0, -Math.PI / 2); qfp(g, .5, .15, 0, "C3");
+  box(.5, .1, .2, new THREE.MeshStandardMaterial({ color: 0x9fa6b0, roughness: .4 }), .85, top(.1), 0, g);
+  ledAt(g, -.2, .45, 0x2bd5ff, 1.2); button(g, .3, -.45);
+  return g;
+}
+// NodeMCU ESP8266
+function nodemcu() {
+  const w = 4.9, d = 2.6, g = board({ w, d, color: "#161619", label: "NodeMCU", sub: "", seed: 41, lp: [.5, .74], pads: [{ n: 15, x: -1.78, z: -1.15, dx: P }, { n: 15, x: -1.78, z: 1.15, dx: P }] });
+  pinRow(g, 15, -1.78, -1.15, P, 0); pinRow(g, 15, -1.78, 1.15, P, 0);
+  const m = espModule(g, 1.25, 0, 1.6, 2.4, "ESP-12F"); m.rotation.y = -Math.PI / 2;
+  microUsb(g, -w / 2 + .3, 0); box(.85, .14, .45, M.chip, -1.1, top(.14), 0, g); button(g, -1.9, -.75); button(g, -1.9, .75);
+  ledAt(g, .1, .55, 0x2b7bff, 1); smd(g, 10, -.5, 0, [1, 1.4], 43);
+  return g;
+}
+// Wemos D1 mini
+function d1() {
+  const w = 3.45, d = 2.56, g = board({ w, d, color: "#1b4fd1", label: "D1 mini", sub: "", seed: 47, lp: [.97, .97], pads: [{ n: 8, x: -.9, z: -1.1, dx: P }, { n: 8, x: -.9, z: 1.1, dx: P }] });
+  pinRow(g, 8, -.9, -1.1, P, 0); pinRow(g, 8, -.9, 1.1, P, 0);
+  const m = espModule(g, .55, 0, 1.6, 2.4, "ESP-12F"); m.rotation.y = -Math.PI / 2;
+  microUsb(g, -w / 2 + .3, .3); box(.6, .14, .4, M.chip, -1.0, top(.14), -.4, g); button(g, -1.3, .85);
+  ledAt(g, -.6, .2, 0x2bd5ff, .8);
+  return g;
+}
+
+const place = (g, x, y, z, rx, ry, rz) => { g.position.set(x, y, z); g.rotation.set(rx, ry, rz); scene.add(g); return g; };
+const B = {
+  mega: place(mega(), -.4, -.9, -6.2, .12, .06, .02),
+  uno: place(uno(), -6.5, 0, -1.9, .2, .45, -.08),
+  s3: place(esp32s3(), .2, 1.4, .3, .26, -.16, .05),
+  esp: place(esp32(), 7.0, .4, -2.0, .22, -.5, .08),
+  node: place(nodemcu(), 7.4, -.6, -7.0, .14, -.3, .04),
+  nano: place(nano(), -5.0, 1.0, 4.0, .3, .3, -.1),
+  d1: place(d1(), 5.3, 1.0, 3.7, .3, -.4, .1),
+  c3: place(c3(), .2, 1.9, 5.0, .35, .2, -.12),
+};
+
+/* ---------- neon rings behind ---------- */
+{
+  const ring = (r, col, x, y, z, rx, ry, t = .07) => {
+    const m = new THREE.Mesh(new THREE.TorusGeometry(r, t, 16, 200), new THREE.MeshBasicMaterial({ color: col }));
+    m.position.set(x, y, z); m.rotation.set(rx, ry, 0); scene.add(m);
+  };
+  ring(5.0, 0xff2bd6, -.5, -.2, -11, 0, .12, .06);
+  ring(4.6, 0x22f5d0, .7, -.3, -11.6, 0, -.18, .045);
+  ring(6.6, 0x7c5cff, 0, -.4, -13, 0, 0, .035);
+}
+/* ---------- data streams between boards ---------- */
+const streamCols = [0xff2bd6, 0x22f5d0, 0x7c5cff, 0xb8ff5c, 0x2bb8ff];
+function stream(a, b, lift, col, seed) {
+  const p0 = a.position.clone(), p1 = b.position.clone();
+  const mid = p0.clone().lerp(p1, .5); mid.y += lift;
+  const q0 = p0.clone().lerp(mid, .5).add(new THREE.Vector3(0, lift * .4, 0)), q1 = mid.clone().lerp(p1, .5).add(new THREE.Vector3(0, lift * .4, 0));
+  const curve = new THREE.CatmullRomCurve3([p0, q0, mid, q1, p1]);
+  scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 120, .022, 8, false), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: .75 })));
+  const dotM = new THREE.MeshBasicMaterial({ color: 0xffffff });
+  for (let i = 0; i < 5; i++) {
+    const t = ((i + seed * .37) / 5) % 1, p = curve.getPoint(t);
+    const dot = new THREE.Mesh(new THREE.SphereGeometry(.07, 12, 12), new THREE.MeshBasicMaterial({ color: col }));
+    dot.position.copy(p); scene.add(dot);
+    const core = new THREE.Mesh(new THREE.SphereGeometry(.035, 8, 8), dotM); core.position.copy(p); scene.add(core);
+  }
+}
+stream(B.s3, B.uno, 2.2, streamCols[0], 1); stream(B.s3, B.esp, 2.0, streamCols[1], 2); stream(B.s3, B.mega, 2.6, streamCols[2], 3);
+stream(B.s3, B.nano, 1.4, streamCols[3], 4); stream(B.s3, B.d1, 1.6, streamCols[4], 5); stream(B.esp, B.node, 1.4, streamCols[1], 6);
+stream(B.uno, B.mega, 1.6, streamCols[0], 7); stream(B.c3, B.s3, 1.0, streamCols[3], 8);
+
+/* ---------- sparkles ---------- */
+{
+  const N = 260, pos = new Float32Array(N * 3), colArr = new Float32Array(N * 3);
+  let s = 99; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < N; i++) {
+    pos.set([(rnd() - .5) * 26, rnd() * 9 - 1, (rnd() - .5) * 18 - 2], i * 3);
+    const c = new THREE.Color(streamCols[i % streamCols.length]); colArr.set([c.r, c.g, c.b], i * 3);
+  }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geo.setAttribute("color", new THREE.BufferAttribute(colArr, 3));
+  const sprite = textTex(64, 64, (g) => { const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(.3, "rgba(255,255,255,.5)"); r.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = r; g.fillRect(0, 0, 64, 64); });
+  scene.add(new THREE.Points(geo, new THREE.PointsMaterial({ size: .16, map: sprite, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })));
+}
+
+/* ---------- render ---------- */
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), .55, .45, .92));
+composer.addPass(new OutputPass());
+composer.render();
+requestAnimationFrame(() => { composer.render(); window.__done = true; });
+</script>
+</body></html>

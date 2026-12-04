@@ -1,6 +1,6 @@
 # WebWorks — портфолио и отзывы клиентов
 
-Сайт: https://vpauk81.github.io/webworks-site/
+Сайт: https://webworks-studio.com/
 
 3D-галерея проектов, отзывы клиентов, калькулятор стоимости и форма заявки.
 

@@ -2474,7 +2474,7 @@ ${message()}`);
     const trackDemo = (url) => {
       try {
         const m = String(url).match(/\/demos\/([a-z-]+)\//), demo = m ? m[1] : /netlify\.app/.test(url) ? "live" : "";
-        if (!demo || location.hostname !== "vpauk81.github.io" || navigator.webdriver || /Headless|Lighthouse/i.test(navigator.userAgent)) return;
+        if (!demo || !/^(www\.)?webworks-studio\.com$|^vpauk81\.github\.io$/.test(location.hostname) || navigator.webdriver || /Headless|Lighthouse/i.test(navigator.userAgent)) return;
         let v = null;
         try { v = JSON.parse(sessionStorage.getItem("ww_visit") || "null"); } catch (e) {}
         if (!v || !v.id) v = { id: WW_VISIT || "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10), sent: {} };

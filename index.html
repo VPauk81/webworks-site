@@ -422,6 +422,7 @@
               <span data-i18n="pr.open">Узнать стоимость</span>
               <span class="calc__pricebtn-cur" aria-hidden="true">zł · € · $</span>
             </button>
+            <button type="button" class="btn btn--primary calc__order" data-order-calc><span data-i18n="of.open">Оставить заявку</span></button>
             <span class="calc__label" data-i18n="calc.send">Получить предложение:</span>
             <div class="calc__send">
               <button type="button" class="calc__btn" data-send="wa" style="--c:#25D366"><span class="calc__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.2 8.2c.2-.4.4-.4.6-.4h.4c.2 0 .3.1.4.4l.6 1.5c.1.2 0 .4-.1.5l-.4.5c-.1.1-.1.3 0 .5.5.9 1.2 1.6 2.1 2.1.2.1.4.1.5 0l.5-.6c.1-.2.3-.2.5-.1l1.5.7c.2.1.3.2.3.4 0 .4-.2 1.1-1 1.5-.6.3-1.6.3-3.2-.5-1.9-1-3.1-2.8-3.4-3.4-.5-1-.3-2 .2-2.6z" fill="#fff"/></svg></span><span>WhatsApp</span></button>
@@ -487,7 +488,7 @@
             <span class="contact-btn__txt"><b data-i18n="ct.mail">Почта</b><small data-i18n="ct.mailSub">выбрать, как отправить</small></span>
           </a>
         </div>
-        <p class="cta__alt reveal" data-i18n-html="cta.alt">или <a href="https://vpauk81.github.io/WEBWORKS/#contact" target="_blank" rel="noopener">заполните форму заявки ↗</a></p>
+        <p class="cta__alt reveal" data-i18n-html="cta.alt">или <a href="#contact" data-open-order>заполните форму заявки</a></p>
       </div>
     </section>
   </main>
@@ -560,6 +561,35 @@
     </div>
   </div>
 
+  <!-- Order modal: заявка уходит в ту же Google Таблицу «Заявки», что и с WEBWORKS -->
+  <div class="modal" id="orderModal" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__dialog modal__dialog--form" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+      <button class="modal__close" data-close aria-label="Закрыть" data-i18n-aria="aria.close">✕</button>
+      <form class="form form--modal" id="orderForm" novalidate>
+        <div class="full">
+          <p class="eyebrow" data-i18n="of.eyebrow">Заявка</p>
+          <h3 class="form__title" id="orderTitle" data-i18n="of.title">Расскажите о проекте</h3>
+          <p class="mail-pick__sub" data-i18n="of.sub">Отвечу в течение дня. Номер заявки и все обновления по ней придут вам на почту.</p>
+        </div>
+        <label><span data-i18n="of.name">Имя</span><input type="text" name="name" maxlength="100" required autocomplete="name" placeholder="Как к вам обращаться" data-i18n-ph="of.namePh"></label>
+        <label><span data-i18n="of.email">Email</span><input type="email" name="email" maxlength="254" required autocomplete="email" placeholder="name@example.com" data-i18n-ph="of.emailPh"></label>
+        <label class="full"><span data-i18n-html="of.phone">Телефон <em>(необязательно)</em></span><input type="tel" name="phone" maxlength="30" autocomplete="tel" placeholder="+48 600 000 000" data-i18n-ph="of.phonePh"></label>
+        <label class="full"><span data-i18n="of.msg">Что нужно сделать</span><textarea name="message" rows="6" maxlength="10000" required placeholder="Какой сайт нужен, для какого бизнеса, есть ли примеры и сроки" data-i18n-ph="of.msgPh"></textarea></label>
+        <div class="full order-via">
+          <span class="form__label" data-i18n="of.via">Где удобно связаться (необязательно):</span>
+          <label class="check"><input type="checkbox" name="whatsapp"><span>WhatsApp</span></label>
+          <label class="check"><input type="checkbox" name="telegram"><span>Telegram</span></label>
+          <label class="check"><input type="checkbox" name="viber"><span>Viber</span></label>
+        </div>
+        <label class="hp" aria-hidden="true">Сайт<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        <label class="check full"><input type="checkbox" name="consent"><span data-i18n-html="of.consent">Я согласен(на) на обработку моих данных для ответа на заявку в соответствии с <a href="privacy.html" target="_blank">политикой конфиденциальности</a></span></label>
+        <button class="btn btn--primary full" type="submit"><span data-i18n="of.submit">Отправить заявку</span></button>
+        <p class="form__note full" id="orderNote"></p>
+      </form>
+    </div>
+  </div>
+
   <!-- Review modal -->
   <div class="modal" id="reviewModal" aria-hidden="true">
     <div class="modal__backdrop" data-close></div>
@@ -597,6 +627,7 @@
   <script src="js/i18n-extra2.js?v=3"></script>
   <script src="js/i18n-extra3.js?v=1"></script>
   <script src="js/i18n-extra4.js?v=9"></script>
+  <script src="js/i18n-order.js?v=1"></script>
   <script src="js/emblems.js?v=18"></script>
   <script src="js/main.js?v=99"></script>
 </body>

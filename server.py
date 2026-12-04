@@ -264,7 +264,7 @@ def validate_lead(d):
     if kind not in ("price", "send"):
         raise ValueError
     channel = d.get("channel") or ""
-    if channel not in ("", "wa", "tg", "vb", "mail", "price_wa"):
+    if channel not in ("", "wa", "tg", "vb", "mail", "price_wa", "form"):
         raise ValueError
     if d.get("type") not in TYPES:
         raise ValueError

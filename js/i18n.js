@@ -17,7 +17,7 @@ window.I18N = (() => {
     { code: "ru", name: "Русский" }
   ];
   const PF = 'href="https://vpauk81.github.io/WEBWORKS/" target="_blank" rel="noopener"';
-  const PF_FORM = 'href="https://vpauk81.github.io/WEBWORKS/#contact" target="_blank" rel="noopener"';
+  const PF_FORM = 'href="#contact" data-open-order';   // форма заявки на этом сайте
   const PRIV = 'href="privacy.html" target="_blank"';
   const TITLE = (a, b, c) =>
     `<span class="line"><span class="word">${a}</span></span><span class="line"><span class="word">${b}</span></span><span class="line"><span class="word accent">${c}<em>.</em></span></span>`;
@@ -65,7 +65,7 @@ window.I18N = (() => {
       "cta.title": 'Нужен сайт?<br><span class="accent">Давайте обсудим</span>',
       "cta.lead": "Напишите, где вам удобно — отвечу в течение дня.",
       "ct.chat": "написать в чат", "ct.mail": "Почта", "ct.mailSub": "выбрать, как отправить",
-      "cta.alt": `или <a ${PF_FORM}>заполните форму заявки ↗</a>`,
+      "cta.alt": `или <a ${PF_FORM}>заполните форму заявки</a>`,
       "footer.privacy": "Политика конфиденциальности","footer.top": "Наверх ↑",
       "mail.title": "Как отправить письмо?",
       "mail.sub": "Выберите удобный способ — письмо откроется с уже заполненным адресом и темой.",
@@ -136,7 +136,7 @@ window.I18N = (() => {
       "cta.title": 'Need a website?<br><span class="accent">Let\'s talk</span>',
       "cta.lead": "Message me wherever is convenient — I'll reply within a day.",
       "ct.chat": "send a message", "ct.mail": "Email", "ct.mailSub": "choose how to send",
-      "cta.alt": `or <a ${PF_FORM}>fill in the request form ↗</a>`,
+      "cta.alt": `or <a ${PF_FORM}>fill in the request form</a>`,
       "footer.privacy": "Privacy policy","footer.top": "Back to top ↑",
       "mail.title": "How to send the email?",
       "mail.sub": "Pick a convenient option — the email opens with the address and subject already filled in.",
@@ -207,7 +207,7 @@ window.I18N = (() => {
       "cta.title": 'Potrzebujesz strony?<br><span class="accent">Porozmawiajmy</span>',
       "cta.lead": "Napisz tam, gdzie ci wygodnie — odpowiem w ciągu dnia.",
       "ct.chat": "napisz na czacie", "ct.mail": "E-mail", "ct.mailSub": "wybierz sposób wysyłki",
-      "cta.alt": `lub <a ${PF_FORM}>wypełnij formularz zgłoszenia ↗</a>`,
+      "cta.alt": `lub <a ${PF_FORM}>wypełnij formularz zgłoszenia</a>`,
       "footer.privacy": "Polityka prywatności","footer.top": "Do góry ↑",
       "mail.title": "Jak wysłać wiadomość?",
       "mail.sub": "Wybierz wygodny sposób — wiadomość otworzy się z wypełnionym adresem i tematem.",
@@ -278,7 +278,7 @@ window.I18N = (() => {
       "cta.title": 'Brauchen Sie eine Website?<br><span class="accent">Lassen Sie uns reden</span>',
       "cta.lead": "Schreiben Sie mir, wo es Ihnen passt — ich antworte innerhalb eines Tages.",
       "ct.chat": "Nachricht schreiben", "ct.mail": "E-Mail", "ct.mailSub": "Versandart wählen",
-      "cta.alt": `oder <a ${PF_FORM}>füllen Sie das Anfrageformular aus ↗</a>`,
+      "cta.alt": `oder <a ${PF_FORM}>füllen Sie das Anfrageformular aus</a>`,
       "footer.privacy": "Datenschutz","footer.top": "Nach oben ↑",
       "mail.title": "Wie möchten Sie die E-Mail senden?",
       "mail.sub": "Wählen Sie eine Option — die E-Mail öffnet sich mit bereits ausgefüllter Adresse und Betreff.",
@@ -349,7 +349,7 @@ window.I18N = (() => {
       "cta.title": 'Besoin d\'un site ?<br><span class="accent">Parlons-en</span>',
       "cta.lead": "Écrivez-moi où vous préférez — je réponds dans la journée.",
       "ct.chat": "envoyer un message", "ct.mail": "E-mail", "ct.mailSub": "choisir comment envoyer",
-      "cta.alt": `ou <a ${PF_FORM}>remplissez le formulaire de demande ↗</a>`,
+      "cta.alt": `ou <a ${PF_FORM}>remplissez le formulaire de demande</a>`,
       "footer.privacy": "Politique de confidentialité","footer.top": "Haut de page ↑",
       "mail.title": "Comment envoyer l'e-mail ?",
       "mail.sub": "Choisissez une option — l'e-mail s'ouvrira avec l'adresse et l'objet déjà remplis.",
@@ -420,7 +420,7 @@ window.I18N = (() => {
       "cta.title": 'Ti serve un sito?<br><span class="accent">Parliamone</span>',
       "cta.lead": "Scrivimi dove preferisci — rispondo entro un giorno.",
       "ct.chat": "scrivi in chat", "ct.mail": "Email", "ct.mailSub": "scegli come inviare",
-      "cta.alt": `oppure <a ${PF_FORM}>compila il modulo di richiesta ↗</a>`,
+      "cta.alt": `oppure <a ${PF_FORM}>compila il modulo di richiesta</a>`,
       "footer.privacy": "Informativa sulla privacy","footer.top": "Torna su ↑",
       "mail.title": "Come inviare l'email?",
       "mail.sub": "Scegli l'opzione più comoda — l'email si aprirà con indirizzo e oggetto già compilati.",
@@ -491,7 +491,7 @@ window.I18N = (() => {
       "cta.title": '¿Necesitas una web?<br><span class="accent">Hablemos</span>',
       "cta.lead": "Escríbeme donde te resulte cómodo — respondo en un día.",
       "ct.chat": "escribir al chat", "ct.mail": "Correo", "ct.mailSub": "elegir cómo enviar",
-      "cta.alt": `o <a ${PF_FORM}>rellena el formulario de solicitud ↗</a>`,
+      "cta.alt": `o <a ${PF_FORM}>rellena el formulario de solicitud</a>`,
       "footer.privacy": "Política de privacidad","footer.top": "Arriba ↑",
       "mail.title": "¿Cómo enviar el correo?",
       "mail.sub": "Elige la opción que prefieras — el correo se abrirá con la dirección y el asunto ya rellenados.",

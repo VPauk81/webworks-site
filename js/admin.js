@@ -9,7 +9,7 @@
   const TYPE = { landing: "🚀 Лендинг", business: "💼 Сайт-визитка", corp: "🏢 Корпоративный сайт", shop: "🛒 Интернет-магазин", tool: "🧮 Калькулятор / конфигуратор" };
   const FEAT = { form: "Форма заявок + уведомления", calc: "Онлайн-калькулятор", sheets: "Google Sheets", pay: "Онлайн-оплата",
     blog: "Блог / новости", seo: "SEO-настройка", wow: "«Вау»-анимации", support: "Поддержка после запуска" };
-  const CHANNEL = { wa: "WhatsApp", tg: "Telegram", vb: "Viber", mail: "Почта", price_wa: "WhatsApp (из окна цен)" };
+  const CHANNEL = { wa: "WhatsApp", tg: "Telegram", vb: "Viber", mail: "Почта", price_wa: "WhatsApp (из окна цен)", form: "Форма заявки (→ таблица)" };
   const LANG = { ru: "🇷🇺 RU", en: "🇬🇧 EN", pl: "🇵🇱 PL", de: "🇩🇪 DE", fr: "🇫🇷 FR", it: "🇮🇹 IT", es: "🇪🇸 ES" };
   const DEFAULTS = { types: { landing: 250, business: 500, corp: 1000, shop: 1600, tool: 700 }, extraPage: 40, extraLang: 100,
     features: { form: 80, calc: 250, sheets: 150, pay: 200, blog: 150, seo: 120, wow: 200, support: null }, urgent: 30, rates: { PLN: 4.25, USD: 1.15 } };

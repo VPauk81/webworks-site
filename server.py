@@ -15,6 +15,7 @@ import json
 import os
 import re
 import secrets
+import subprocess
 import threading
 import time
 import uuid
@@ -33,11 +34,16 @@ TRUST_PROXY = os.environ.get("TRUST_PROXY") == "1"   # на хостинге з�
 os.makedirs(DATA, exist_ok=True)
 # первый запуск на пустом диске: переносим цены и отзывы из репозитория
 if os.path.abspath(DATA) != os.path.abspath(SEED):
-    for _name in ("prices.json", "reviews.json"):
-        _src, _dst = os.path.join(SEED, _name), os.path.join(DATA, _name)
+    for _name, _from in (("prices.json", "prices.json"), ("reviews.json", "reviews.json"),
+                         ("reviews.json", "reviews-public.json")):
+        _src, _dst = os.path.join(SEED, _from), os.path.join(DATA, _name)
         if os.path.exists(_src) and not os.path.exists(_dst):
-            with open(_src, encoding="utf-8") as _f, open(_dst, "w", encoding="utf-8") as _g:
-                _g.write(_f.read())
+            with open(_src, encoding="utf-8") as _f:
+                _items = json.load(_f)
+            if _from == "reviews-public.json":
+                _items = [dict(r, status="approved") for r in _items]
+            with open(_dst, "w", encoding="utf-8") as _g:
+                json.dump(_items, _g, ensure_ascii=False, indent=2)
 
 
 def get_admin_password():
@@ -165,6 +171,69 @@ def prices_with_rates():
     else:
         prices["ratesDate"], prices["ratesSource"] = None, "manual"
     return prices
+
+
+# ---------- Автоотправка на GitHub ----------
+# Работает на компьютере (папка — git-репозиторий): после изменений в кабинете цены и ОДОБРЕННЫЕ отзывы
+# уходят на GitHub, и сайт на GitHub Pages обновляется сам через 1–2 минуты.
+# Пароль, заявки, сообщения, приглашения и неодобренные отзывы на GitHub не попадают.
+GIT_SYNC = os.environ.get("GIT_SYNC", "0" if os.environ.get("DATA_DIR") else "1") == "1"     and os.path.isdir(os.path.join(ROOT, ".git"))
+SYNC_FILES = ("data/prices.json", "data/reviews-public.json")
+_sync = {"timer": None, "state": "idle", "msg": "", "time": None}
+_sync_lock = threading.Lock()
+
+
+def write_public_reviews():
+    items = [public_review(r) for r in load("reviews.json") if r.get("status") == "approved"]
+    items.sort(key=lambda r: r["date"], reverse=True)
+    path = os.path.join(SEED, "reviews-public.json")
+    with open(path + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(items, f, ensure_ascii=False, indent=2)
+    os.replace(path + ".tmp", path)
+
+
+def _git(*args):
+    r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
+                       errors="replace", timeout=120)
+    return r.returncode, (r.stdout + r.stderr).strip()
+
+
+def _do_sync():
+    try:
+        write_public_reviews()
+        _git("add", "--", *SYNC_FILES)
+        if _git("diff", "--cached", "--quiet", "--", *SYNC_FILES)[0] == 0:
+            state, msg = "ok", "Изменений для GitHub нет"
+        else:
+            code, out = _git("commit", "-m", "Кабинет: обновление цен и отзывов", "--", *SYNC_FILES)
+            if code:
+                raise RuntimeError(out)
+            code, out = _git("pull", "--rebase", "--autostash")   # забираем правки, сделанные на GitHub
+            if code:
+                _git("rebase", "--abort")
+                raise RuntimeError("не удалось забрать изменения с GitHub: " + out[-300:])
+            code, out = _git("push")
+            if code:
+                raise RuntimeError(out[-300:])
+            state, msg = "ok", "Отправлено на GitHub — сайт обновится через 1–2 минуты"
+    except Exception as e:  # noqa: BLE001 — сайт должен работать, даже если GitHub недоступен
+        state, msg = "error", f"Не отправлено на GitHub: {e}"
+    with _sync_lock:
+        _sync.update(state=state, msg=msg, time=now_iso(), timer=None)
+    print(("✓ " if state == "ok" else "✗ ") + msg)
+
+
+def schedule_sync():
+    """Несколько изменений подряд отправляются одним коммитом (через 3 секунды после последнего)."""
+    if not GIT_SYNC:
+        return
+    with _sync_lock:
+        if _sync["timer"]:
+            _sync["timer"].cancel()
+        _sync["timer"] = threading.Timer(3, _do_sync)
+        _sync["timer"].daemon = True
+        _sync["state"], _sync["msg"] = "pending", "Отправляю на GitHub…"
+        _sync["timer"].start()
 
 
 def num(v, lo, hi, allow_none=False):
@@ -417,6 +486,10 @@ class Handler(SimpleHTTPRequestHandler):
                 return self.send_json(200, sorted(load("messages.json"), key=lambda r: r["date"], reverse=True))
 
             # Цены
+            if method == "GET" and p == "/api/admin/sync":
+                with _sync_lock:
+                    return self.send_json(200, {"enabled": GIT_SYNC, "state": _sync["state"],
+                                                "msg": _sync["msg"], "time": _sync["time"]})
             if method == "GET" and p == "/api/admin/prices":
                 return self.send_json(200, dict(load_obj("prices.json", DEFAULT_PRICES), liveRates=live_rates()))
             if method == "POST" and p == "/api/admin/prices":
@@ -430,6 +503,7 @@ class Handler(SimpleHTTPRequestHandler):
                     with open(path + ".tmp", "w", encoding="utf-8") as f:
                         json.dump(prices, f, ensure_ascii=False, indent=2)
                     os.replace(path + ".tmp", path)
+                schedule_sync()
                 return self.send_json(200, prices)
 
             # Заявки клиентов (что выбрали в конструкторе)
@@ -481,6 +555,7 @@ class Handler(SimpleHTTPRequestHandler):
                     else:
                         return self.send_json(405, {"error": "Метод не поддерживается"})
                     save("reviews.json", items)
+                schedule_sync()
                 return self.send_json(200, {"ok": True})
 
             m = re.fullmatch(r"/api/admin/messages/([a-f0-9]+)", p)

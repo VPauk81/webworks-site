@@ -16,3 +16,6 @@ __pycache__/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Все отзывы (вместе с неодобренными) — только на компьютере; на GitHub уходит data/reviews-public.json
+data/reviews.json

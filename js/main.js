@@ -446,12 +446,10 @@
       if (!res.ok) throw 0;
       reviews = await res.json();
     } catch {
-      // без сервера (GitHub Pages) — одобренные отзывы из файла data/reviews.json
+      // без сервера (GitHub Pages) — одобренные отзывы из файла, который кабинет отправляет на GitHub
       try {
-        const res = await fetch("data/reviews.json", { cache: "no-store" });
-        reviews = (res.ok ? await res.json() : []).filter(r => r.status === "approved")
-          .map(r => ({ id: r.id, name: r.name, role: r.role, text: r.text, rating: r.rating, date: r.date, verified: !!r.verified }))
-          .sort((a, b) => (a.date < b.date ? 1 : -1));
+        const res = await fetch("data/reviews-public.json", { cache: "no-store" });
+        reviews = res.ok ? await res.json() : [];
       } catch { reviews = []; }
     }
     reviewsList.innerHTML = "";

@@ -35,7 +35,33 @@
     const json = await res.json().catch(() => ({}));
     if (res.status === 401) { logout("Неверный пароль"); throw new Error("401"); }
     if (!res.ok) throw new Error(json.error || "Ошибка сервера");
+    if (method !== "GET" && /^\/api\/admin\/(prices|reviews)/.test(url)) watchSync();
     return json;
+  }
+
+  /* ---------- Отправка на GitHub: показываем, ушли ли изменения ---------- */
+  let syncTimer = null;
+  function syncBadge(text, color) {
+    let el = document.getElementById("syncBadge");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "syncBadge";
+      el.style.cssText = "position:fixed;right:16px;bottom:16px;z-index:9999;max-width:min(420px,calc(100vw - 32px));padding:12px 16px;border-radius:12px;background:#15151f;border:1px solid #333;font:14px/1.4 system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.4)";
+      document.body.appendChild(el);
+    }
+    el.textContent = text; el.style.color = color; el.hidden = false;
+  }
+  function watchSync(tries = 0) {
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(async () => {
+      let s;
+      try { s = await (await fetch("/api/admin/sync", { headers: { "X-Admin-Token": token }, cache: "no-store" })).json(); }
+      catch { return; }
+      if (!s.enabled) return;
+      if (s.state === "pending" && tries < 40) { syncBadge("⏳ " + s.msg, "#ddd"); return watchSync(tries + 1); }
+      if (s.state === "ok") { syncBadge("✓ " + s.msg, "#5be3a0"); setTimeout(() => { const el = document.getElementById("syncBadge"); if (el) el.hidden = true; }, 6000); }
+      else if (s.state === "error") syncBadge("✗ " + s.msg, "#ff7a7a");
+    }, tries ? 1500 : 500);
   }
 
   async function load() {
@@ -240,7 +266,7 @@
       } else if (f.id === "priceForm") {
         data.prices = { ...await api("POST", "/api/admin/prices", readPriceForm(f)), liveRates: data.prices.liveRates };
         render();
-        $("#priceSaved").textContent = "✓ Сохранено — цены на сайте обновлены";
+        $("#priceSaved").textContent = "✓ Сохранено";
       }
     } catch (err) { if (err.message !== "401") alert(err.message); }
   });

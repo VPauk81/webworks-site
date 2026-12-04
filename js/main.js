@@ -675,7 +675,11 @@
       document.body.appendChild(g);
       g.addEventListener("animationend", () => g.remove());
     };
+    // на галерее палец листает карточки — искры и след там не рисуем, чтобы листание было плавным
+    const NO_FX = ".g3d__stage, .inquiry-form, .browser.is-open";
+    const fxOff = e => !!(e.target && e.target.closest && e.target.closest(NO_FX));
     addEventListener("touchstart", e => {
+      if (fxOff(e)) return;
       for (const t of e.changedTouches) {
         last.set(t.identifier, [t.clientX, t.clientY]);
         burst(t.clientX, t.clientY);
@@ -683,6 +687,7 @@
       }
     }, { passive: true });
     addEventListener("touchmove", e => {
+      if (fxOff(e)) return;
       for (const t of e.changedTouches) {
         const p = last.get(t.identifier) || [t.clientX, t.clientY];
         trailAlong(p[0], p[1], t.clientX, t.clientY, 12, 3);
@@ -1140,8 +1145,9 @@
       }
       if (box.classList.contains("is-open")) urlEl.textContent = URL_TEXT;
     });
-    // подгружаем заранее, когда карточка подъезжает к экрану, — к моменту открытия всё готово
-    new IntersectionObserver((entries, obs) => {
+    // подгружаем заранее, когда карточка подъезжает к экрану, — к моменту открытия всё готово.
+    // Только на компьютере: на телефоне целый сайт в фоне сильно тормозит страницу.
+    if (hasMouse) new IntersectionObserver((entries, obs) => {
       if (entries[0].isIntersecting) { loadFrame(); obs.disconnect(); }
     }, { rootMargin: "700px 0px" }).observe(screen);
 
@@ -1221,8 +1227,11 @@
       busy = false;
     };
 
-    pfCover.addEventListener("click", e => open(e.clientX, e.clientY));
-    pfCover.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    // На телефоне и планшете портфолио открывается во весь экран в новой вкладке: сайт внутри маленького
+    // повёрнутого 3D-окна телефоны (особенно iPhone) показывают плохо или не показывают совсем.
+    const openOnPhone = () => { window.open(pfUrl(), "_blank", "noopener"); };
+    pfCover.addEventListener("click", e => { if (!hasMouse) return openOnPhone(); open(e.clientX, e.clientY); });
+    pfCover.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (!hasMouse) return openOnPhone(); open(); } });
     $("#pfClose").addEventListener("click", close);
 
     /* --- сворачивание, когда курсор ушёл с окна --- */
@@ -2318,7 +2327,9 @@ ${message()}`);
     const resetTilt = (c) => { const inner = c.querySelector(".g3d__inner"); inner.style.setProperty("--tx", "0deg"); inner.style.setProperty("--ty", "0deg"); c.querySelector(".g3d__shine").style.setProperty("--sx", "-120%"); };
     const mod = (v) => ((v % n) + n) % n;
     const wrap = (o) => mod(o + n / 2) - n / 2;
-    const stepW = () => Math.min(stage.clientWidth * .26, 290);
+    let stepCache = 0;
+    const stepW = () => stepCache || (stepCache = Math.min(stage.clientWidth * .26, 290));
+    addEventListener("resize", () => { stepCache = 0; });
 
     // плавная «колода»: позиция дробная, карточки едут за пальцем
     const render = () => {
@@ -2330,12 +2341,14 @@ ${message()}`);
         const z = -(a1 * 200 + a2 * 120);
         const sc = 1 - Math.min(a, 3) * .05;
         const op = a > 2.4 ? Math.max(0, 1 - (a - 2.4) * 2) : 1;
-        c.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, 0, ${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
-        c.style.zIndex = String(100 - Math.round(a * 10));
-        c.style.opacity = op.toFixed(3);
-        c.style.visibility = op <= 0 ? "hidden" : "visible";
-        c.style.pointerEvents = op < .4 ? "none" : "auto";
-        dims[i].style.opacity = Math.min(.62, a * .24).toFixed(3);
+        const st = c._st || (c._st = {});                    // пишем в стиль только то, что изменилось
+        const set = (k, v, el = c) => { if (st[k] !== v) { st[k] = v; (k === "dim" ? el.style.opacity = v : el.style[k] = v); } };
+        set("transform", `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, 0, ${z.toFixed(1)}px) rotateY(${ry.toFixed(2)}deg) scale(${sc.toFixed(3)})`);
+        set("zIndex", String(100 - Math.round(a * 10)));
+        set("opacity", op.toFixed(2));
+        set("visibility", op <= 0 ? "hidden" : "visible");
+        set("pointerEvents", op < .4 ? "none" : "auto");
+        set("dim", Math.min(.62, a * .24).toFixed(2), dims[i]);
       });
     };
     const setActive = () => {

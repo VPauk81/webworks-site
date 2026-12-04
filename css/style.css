@@ -2400,3 +2400,14 @@ html.lite .pf-play::before, html.lite .pf-cover__chips span, html.lite .hero__fl
 html.lite .pf-cover:hover .pf-cover__chips span { transition: none; }
 html.lite .g3d__stage::before { display: none; }
 html.lite .st-ring { display: none; }
+
+/* ---------- Телефоны и планшеты (без мыши): галерея легче, портфолио открывается во весь экран ---------- */
+@media (hover: none), (pointer: coarse) {
+  .g3d__inner { -webkit-box-reflect: none; box-shadow: 0 16px 34px -18px rgba(0,0,0,.9); transition: transform .25s ease-out; }
+  .g3d__card.is-active .g3d__inner { box-shadow: 0 18px 40px -22px var(--g2), 0 0 0 1px rgba(255,255,255,.14); }
+  .g3d__stage::before { display: none; }
+  .g3d__icon { filter: none; }
+  .g3d__shine { display: none; }
+  /* на телефоне портфолио открывается в новой вкладке — переключатель вида и подсказка про курсор не нужны */
+  #portfolio .device-switch, #portfolio .portfolio__hint { display: none; }
+}

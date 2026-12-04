@@ -121,3 +121,14 @@ I18N.add({
   es: { "calc.eyebrow": "03 — Tu proyecto", "rev.eyebrow": "04 — Reseñas", "cx.title": "Arma tu <em>proyecto</em>", "cx.sub": "Elige el tipo de web, páginas y funciones — precio y plazo se calculan al instante", "cx.aria": "Abrir: arma tu proyecto", "cx.hintMouse": "Haz clic para abrir", "cx.c1": "Tipo de web", "cx.c2": "Páginas", "cx.c3": "Idiomas", "cx.c4": "Precio al instante" }
 });
 
+/* Отзывы: автоперевод */
+I18N.add({
+  ru: { "rev.orig": "Переведено автоматически · показать оригинал", "rev.trShow": "Показать перевод" },
+  en: { "rev.orig": "Translated automatically · show original", "rev.trShow": "Show translation" },
+  pl: { "rev.orig": "Przetłumaczono automatycznie · pokaż oryginał", "rev.trShow": "Pokaż tłumaczenie" },
+  de: { "rev.orig": "Automatisch übersetzt · Original anzeigen", "rev.trShow": "Übersetzung anzeigen" },
+  fr: { "rev.orig": "Traduit automatiquement · voir l’original", "rev.trShow": "Voir la traduction" },
+  it: { "rev.orig": "Tradotto automaticamente · mostra originale", "rev.trShow": "Mostra traduzione" },
+  es: { "rev.orig": "Traducido automáticamente · ver original", "rev.trShow": "Ver traducción" }
+});
+

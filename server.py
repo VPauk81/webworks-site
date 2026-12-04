@@ -108,7 +108,57 @@ def clean(value, max_len):
 def public_review(r):
     out = {k: r[k] for k in ("id", "name", "role", "text", "rating", "date")}
     out["verified"] = bool(r.get("verified"))
+    if r.get("lang"):
+        out["lang"] = r["lang"]
+    if r.get("tr"):
+        out["tr"] = {k: v for k, v in r["tr"].items() if k in SITE_LANGS}
     return out
+
+
+# ---------- Автоперевод отзывов на все языки сайта (бесплатный MyMemory, без ключей) ----------
+SITE_LANGS = ("en", "pl", "de", "fr", "it", "es", "ru")
+
+
+def guess_lang(text, hint=""):
+    if re.search(r"[а-яё]", text, re.I):
+        return "ru"
+    return hint if hint in SITE_LANGS and hint != "ru" else "en"
+
+
+def translate_text(text, src, dst):
+    from urllib.parse import urlencode
+    url = "https://api.mymemory.translated.net/get?" + urlencode({"q": text[:500], "langpair": f"{src}|{dst}"})
+    req = urllib.request.Request(url, headers={"User-Agent": "webworks-site"})
+    with urllib.request.urlopen(req, timeout=20) as resp:
+        d = json.load(resp)
+    out = (d.get("responseData") or {}).get("translatedText") or ""
+    if d.get("responseStatus") != 200 or not out or "MYMEMORY WARNING" in out.upper():
+        raise RuntimeError(out or "перевод недоступен")
+    return clean(out, 1600)
+
+
+def ensure_translations():
+    """Одобренным отзывам без перевода (или с изменённым текстом) — перевод на все языки. Ошибка сети не мешает публикации."""
+    with lock:
+        todo = [dict(r) for r in load("reviews.json")
+                if r.get("status") == "approved" and (r.get("tr") or {}).get("_src") != r["text"]]
+    for r in todo:
+        src = r.get("lang") or guess_lang(r["text"])
+        tr = {"_src": r["text"]}
+        try:
+            for dst in SITE_LANGS:
+                if dst != src:
+                    tr[dst] = translate_text(r["text"], src, dst)
+        except Exception as e:  # noqa: BLE001
+            print("Перевод отзыва не удался:", e)
+            continue
+        with lock:
+            items = load("reviews.json")
+            cur = next((x for x in items if x["id"] == r["id"]), None)
+            if cur and cur["text"] == r["text"]:
+                cur["lang"] = src
+                cur["tr"] = tr
+                save("reviews.json", items)
 
 
 # ---------- Цены (меняются в кабинете) ----------
@@ -184,6 +234,7 @@ _sync_lock = threading.Lock()
 
 
 def write_public_reviews():
+    ensure_translations()
     items = [public_review(r) for r in load("reviews.json") if r.get("status") == "approved"]
     items.sort(key=lambda r: r["date"], reverse=True)
     path = os.path.join(SEED, "reviews-public.json")
@@ -430,7 +481,8 @@ class Handler(SimpleHTTPRequestHandler):
             if not rate_ok(self.ip() + ":post", 5, 600):
                 return self.send_json(429, {"error": "Слишком много отправок. Попробуйте позже."})
             review = {"id": uuid.uuid4().hex[:12], "name": name, "role": role, "text": text,
-                      "rating": rating, "date": now_iso(), "status": "pending"}
+                      "rating": rating, "date": now_iso(), "status": "pending",
+                      "lang": guess_lang(text, clean(d.get("lang"), 5))}
             invite_token = clean(d.get("invite"), 40)
             with lock:
                 if invite_token:

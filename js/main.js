@@ -414,6 +414,28 @@
   const hash = s => [...s].reduce((a, c) => a + c.charCodeAt(0), 0);
   const fmtDate = iso => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleDateString(I18N.lang, { month: "long", year: "numeric" }); };
 
+  // отзыв на языке сайта (перевод делается в кабинете при одобрении); оригинал — по кнопке
+  const reviewTextHTML = r => {
+    const tr = r.tr && r.lang && r.lang !== I18N.lang ? r.tr[I18N.lang] : "";
+    if (!tr) return `<p class="review__text">${esc(r.text)}</p>`;
+    return `<p class="review__text" data-tr="${esc(tr)}" data-orig="${esc(r.text)}">${esc(tr)}</p>
+        <button type="button" class="review__orig" data-show-orig>${esc(t("rev.orig"))}</button>`;
+  };
+  reviewsList.addEventListener("click", e => {
+    const b = e.target.closest("[data-show-orig]");
+    if (!b) return;
+    const p = b.previousElementSibling, orig = b.classList.toggle("is-orig");
+    p.textContent = orig ? p.dataset.orig : p.dataset.tr;
+    b.textContent = t(orig ? "rev.trShow" : "rev.orig");
+  });
+  document.addEventListener("langchange", () => {        // язык сменили — отзывы перерисовываются на новом языке
+    if (!reviews.length) return;
+    const n = shown; reviewsList.innerHTML = ""; shown = 0;
+    reviewsList.insertAdjacentHTML("beforeend", reviews.slice(0, n).map(reviewCard).join(""));
+    shown = n;
+    $$(".review", reviewsList).forEach(el => el.classList.add("in"));
+  });
+
   const reviewCard = r => {
     const c = avatarColors[hash(r.name) % avatarColors.length];
     const initial = (r.name.trim()[0] || "?").toUpperCase();
@@ -423,7 +445,7 @@
           <div class="stars" aria-label="${esc(t("rev.rateAria", { n: r.rating }))}">${starsHTML(r.rating)}</div>
           <span class="review__date">${esc(fmtDate(r.date))}</span>
         </div>
-        <p class="review__text">${esc(r.text)}</p>
+        ${reviewTextHTML(r)}
         <div class="review__author">
           <span class="review__avatar" style="background:linear-gradient(135deg, ${c[0]}, ${c[1]})">${esc(initial)}</span>
           <div><b>${esc(r.name)}</b>${r.role ? `<small>${esc(r.role)}</small>` : ""}${r.verified ? `<span class="review__verified">✓ ${esc(t("rev.verified"))}</span>` : ""}</div>
@@ -527,7 +549,8 @@
       text: (fd.get("text") || "").trim(),
       website: fd.get("website") || "",
       consent: fd.get("consent") === "on",
-      invite: inviteToken || undefined
+      invite: inviteToken || undefined,
+      lang: I18N.lang
     };
     if (!data.rating) return setNote(reviewNote, t("rf.errRating"), true);
     if (!data.name) return setNote(reviewNote, t("rf.errName"), true);

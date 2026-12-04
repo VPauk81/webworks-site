@@ -2450,3 +2450,8 @@ html.light .calc__cost-sum b { background: linear-gradient(90deg, #1b1340, #4a7a
   .ask-btn__ico { width: 40px; height: 40px; font-size: 13px; }
 }
 
+/* перевод отзыва: кнопка «Оригинал» */
+.review__orig { align-self: flex-start; margin: -6px 0 14px; padding: 0; font-size: 12px; color: var(--muted); text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
+.review__orig::before { content: "🌐 "; text-decoration: none; }
+@media (hover: hover) { .review__orig:hover { color: var(--accent); } }
+

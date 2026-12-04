@@ -253,6 +253,17 @@
   (function showLangPick() {
     const pre = $("#preloader"), grid = $("#langPickGrid"), title = $("#langPickTitle"), tag = $("#preTagline");
     if (!pre || !grid) { bootTerminal(); return; }
+    // возврат из примера / портфолио (кнопка «← Назад на WebWorks»): тот же язык, без выбора языка и заставки — сразу к «Мои работы»
+    const qs = new URLSearchParams(location.search);
+    if (qs.get("back") === "1") {
+      const l = qs.get("lang");
+      if (I18N.LANGS.some(x => x.code === l)) { I18N.set(l); try { localStorage.setItem("ww_lang", l); } catch (err) {} }
+      history.replaceState(null, "", location.pathname);
+      finishLoading();
+      const go = () => setTimeout(() => $("#g3d")?.scrollIntoView({ behavior: "smooth", block: "center" }), 600);
+      if (document.readyState === "complete") go(); else addEventListener("load", go);
+      return;
+    }
     const TITLES = {
       en: "Choose your language", pl: "Wybierz język", de: "Sprache wählen", fr: "Choisissez la langue",
       it: "Scegli la lingua", es: "Elige el idioma", ru: "Выберите язык"
@@ -1157,7 +1168,7 @@
     const pfUrl = (tail = "") => {
       const hi = tail.indexOf("#"), hash = hi >= 0 ? tail.slice(hi) : "";
       const path = (hi >= 0 ? tail.slice(0, hi) : tail).replace(/\?.*$/, "");
-      return `${PF_BASE}${I18N.lang}/${path}?lang=${I18N.lang}${hash}`;
+      return `${PF_BASE}${I18N.lang}/${path}?lang=${I18N.lang}&from=site${hash}`;
     };
     let URL_TEXT = `vpauk81.github.io/WEBWORKS/${I18N.lang}`;
     urlEl.textContent = t("pf.urlIdle");
@@ -2441,7 +2452,7 @@ ${message()}`);
     // работа открывается на языке, выбранном на сайте (?lang=de); если у проекта нет такого языка — на английском
     const urlFor = p => {
       const l = !p.langs || p.langs.includes(I18N.lang) ? I18N.lang : "en";
-      return p.url + (p.url.includes("?") ? "&" : "?") + "lang=" + l;
+      return p.url + (p.url.includes("?") ? "&" : "?") + "lang=" + l + "&from=site";
     };
     const texts = () => cards.forEach((c, i) => {
       c.querySelector("[data-cat]").textContent = t("gal.c." + P[i].key);

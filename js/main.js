@@ -2600,6 +2600,17 @@ ${message()}`);
     };
     btn.addEventListener("click", open);
     $("#askClose").addEventListener("click", close);
+    // телефон: пока листают страницу, кнопка уходит и не закрывает текст; возвращается через секунду после остановки
+    {
+      const phoneMq = matchMedia("(max-width: 600px), (hover: none)");
+      let awayT = 0;
+      addEventListener("scroll", () => {
+        if (!phoneMq.matches) return;
+        if (!btn.classList.contains("is-away")) btn.classList.add("is-away");
+        clearTimeout(awayT);
+        awayT = setTimeout(() => btn.classList.remove("is-away"), 1000);
+      }, { passive: true });
+    }
     chips.addEventListener("click", e => {
       if (e.target.closest("[data-more]")) { chipsOpen = !chipsOpen; renderChips(); if (!chipsOpen) scrollLog(); return; }
       const q = e.target.closest("[data-q]");

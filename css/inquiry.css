@@ -152,6 +152,33 @@
 .inquiry-form .messenger-opt:has(input:checked) .messenger-icon { background: rgba(255, 255, 255, .25); }
 .inquiry-form .messenger-opt:has(input:checked)::after { content: "✓"; margin-left: 2px; font-weight: 900; }
 
+/* ---------- согласие с политикой конфиденциальности ---------- */
+.inquiry-consent {
+  display: flex; align-items: flex-start; gap: 12px; padding: 14px 16px; border-radius: 16px; cursor: pointer;
+  background: rgba(255, 255, 255, .03); border: 1.5px solid rgba(255, 255, 255, .1); transition: border-color .2s, background .2s, box-shadow .2s;
+}
+.inquiry-consent input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.inquiry-consent__box {
+  flex: none; width: 24px; height: 24px; margin-top: 1px; border-radius: 8px; position: relative;
+  border: 2px solid rgba(255, 255, 255, .35); transition: background .2s, border-color .2s, box-shadow .2s, transform .2s;
+}
+.inquiry-consent__box::after {
+  content: ""; position: absolute; left: 7px; top: 3px; width: 6px; height: 11px; border: solid #0b0b10;
+  border-width: 0 2.6px 2.6px 0; transform: rotate(45deg) scale(0); transition: transform .25s var(--ease, ease-out);
+}
+.inquiry-consent__text { font-size: 14.5px; line-height: 1.5; color: #cfcfe0; }
+.inquiry-consent__text a { color: var(--iq-cyan); text-decoration: underline; text-underline-offset: 3px; }
+.inquiry-consent:hover { border-color: rgba(184, 255, 92, .45); }
+.inquiry-consent:has(input:focus-visible) .inquiry-consent__box { box-shadow: 0 0 0 4px rgba(184, 255, 92, .3); }
+.inquiry-consent:has(input:checked) { border-color: rgba(184, 255, 92, .6); background: rgba(184, 255, 92, .06); }
+.inquiry-consent:has(input:checked) .inquiry-consent__box {
+  background: linear-gradient(135deg, var(--iq-lime), var(--iq-cyan)); border-color: transparent;
+  box-shadow: 0 0 14px rgba(184, 255, 92, .6); transform: scale(1.05);
+}
+.inquiry-consent:has(input:checked) .inquiry-consent__box::after { transform: rotate(45deg) scale(1); }
+.inquiry-form .inquiry-consent.error-field { border-color: var(--iq-red); }
+.inquiry-form .inquiry-consent.error-field .inquiry-consent__box { border-color: var(--iq-red); }
+
 /* ---------- счётчик символов ---------- */
 .inquiry-form .module-desc-counter { display: block; font-size: 13px; color: var(--iq-lime); margin: 2px 4px 0; }
 .inquiry-form .module-desc-counter.desc-counter-warning { color: #9a9ab0; }

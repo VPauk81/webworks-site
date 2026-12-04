@@ -40,6 +40,8 @@
       "inquiry_err_send": "The message was not sent — check your internet connection and try again.",
       "inquiry_send_by_email": "Or send it by e-mail",
       "inquiry_err_message": "Please describe your project in more detail (at least 20 characters).",
+      "inquiry_consent": "I agree to the processing of my data to answer this request in accordance with the <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">privacy policy</a>",
+      "inquiry_err_consent": "Please accept the privacy policy.",
       "inquiry_msg_counter": "Characters entered: {len} (minimum {min})",
       "inquiry_submit": "Send",
       "inquiry_sending": "Sending...",
@@ -70,6 +72,8 @@
       "inquiry_err_send": "Wiadomość nie została wysłana — sprawdź połączenie z internetem i spróbuj ponownie.",
       "inquiry_send_by_email": "Albo wyślij e-mailem",
       "inquiry_err_message": "Opisz swój projekt dokładniej (co najmniej 20 znaków).",
+      "inquiry_consent": "Wyrażam zgodę na przetwarzanie moich danych w celu odpowiedzi na zapytanie zgodnie z <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">polityką prywatności</a>",
+      "inquiry_err_consent": "Zaznacz zgodę na politykę prywatności.",
       "inquiry_msg_counter": "Wpisano znaków: {len} (minimum {min})",
       "inquiry_submit": "Wyślij",
       "inquiry_sending": "Wysyłanie...",
@@ -100,6 +104,8 @@
       "inquiry_err_send": "Die Nachricht wurde nicht gesendet — prüfen Sie Ihre Internetverbindung und versuchen Sie es erneut.",
       "inquiry_send_by_email": "Oder per E-Mail senden",
       "inquiry_err_message": "Bitte beschreiben Sie Ihr Projekt genauer (mindestens 20 Zeichen).",
+      "inquiry_consent": "Ich stimme der Verarbeitung meiner Daten zur Beantwortung der Anfrage gemäß der <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">Datenschutzerklärung</a> zu",
+      "inquiry_err_consent": "Bitte stimmen Sie der Datenschutzerklärung zu.",
       "inquiry_msg_counter": "Eingegebene Zeichen: {len} (mindestens {min})",
       "inquiry_submit": "Senden",
       "inquiry_sending": "Wird gesendet...",
@@ -130,6 +136,8 @@
       "inquiry_err_send": "Le message n'a pas été envoyé — vérifiez votre connexion internet et réessayez.",
       "inquiry_send_by_email": "Ou l'envoyer par e-mail",
       "inquiry_err_message": "Décrivez votre projet plus en détail (au moins 20 caractères).",
+      "inquiry_consent": "J'accepte le traitement de mes données pour répondre à la demande conformément à la <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">politique de confidentialité</a>",
+      "inquiry_err_consent": "Veuillez accepter la politique de confidentialité.",
       "inquiry_msg_counter": "Caractères saisis : {len} (minimum {min})",
       "inquiry_submit": "Envoyer",
       "inquiry_sending": "Envoi...",
@@ -160,6 +168,8 @@
       "inquiry_err_send": "Il messaggio non è stato inviato — controlla la connessione a internet e riprova.",
       "inquiry_send_by_email": "Oppure invialo via e-mail",
       "inquiry_err_message": "Descrivi il progetto più in dettaglio (almeno 20 caratteri).",
+      "inquiry_consent": "Acconsento al trattamento dei miei dati per rispondere alla richiesta secondo l'<a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">informativa sulla privacy</a>",
+      "inquiry_err_consent": "Accetta l'informativa sulla privacy.",
       "inquiry_msg_counter": "Caratteri inseriti: {len} (minimo {min})",
       "inquiry_submit": "Invia",
       "inquiry_sending": "Invio...",
@@ -190,6 +200,8 @@
       "inquiry_err_send": "El mensaje no se ha enviado: comprueba tu conexión a internet y vuelve a intentarlo.",
       "inquiry_send_by_email": "O envíalo por correo",
       "inquiry_err_message": "Describe tu proyecto con más detalle (al menos 20 caracteres).",
+      "inquiry_consent": "Acepto el tratamiento de mis datos para responder a la solicitud según la <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">política de privacidad</a>",
+      "inquiry_err_consent": "Acepta la política de privacidad.",
       "inquiry_msg_counter": "Caracteres escritos: {len} (mínimo {min})",
       "inquiry_submit": "Enviar",
       "inquiry_sending": "Enviando...",
@@ -220,6 +232,8 @@
       "inquiry_err_send": "Сообщение не отправлено — проверьте подключение к интернету и попробуйте ещё раз.",
       "inquiry_send_by_email": "Или отправьте по email",
       "inquiry_err_message": "Опишите проект подробнее (минимум 20 символов).",
+      "inquiry_consent": "Я согласен(на) на обработку моих данных для ответа на заявку в соответствии с <a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">политикой конфиденциальности</a>",
+      "inquiry_err_consent": "Отметьте согласие с политикой конфиденциальности.",
       "inquiry_msg_counter": "Введено символов: {len} (минимум {min})",
       "inquiry_submit": "Отправить",
       "inquiry_sending": "Отправка...",
@@ -426,6 +440,9 @@
   var inquiryEmailField = document.getElementById("inquiryEmailField");
   var inquiryPhoneField = document.getElementById("inquiryPhoneField");
   var inquiryMessageField = document.getElementById("inquiryMessageField");
+  // (этот сайт) обязательная галочка согласия с политикой конфиденциальности
+  var inquiryConsentCheck = document.getElementById("inquiryConsent");
+  var inquiryConsentField = document.getElementById("inquiryConsentField");
 
   // Name: at least 2 characters (letters, spaces, hyphens…) — the green check appears only for a real name.
   function isInquiryNameValid(){ return inquiryNameInput.value.trim().length >= 2; }
@@ -614,6 +631,7 @@
     var message = inquiryMessageInput.value.trim();
     if (!name || !isInquiryNameValid() || message.length < INQUIRY_MESSAGE_MIN) return false;
     if (!email || !isInquiryEmailValid()) return false;
+    if (inquiryConsentCheck && !inquiryConsentCheck.checked) return false;
     return isInquiryPhoneValid();
   }
 
@@ -651,6 +669,10 @@
 
     if (message.length < INQUIRY_MESSAGE_MIN){
       errors.push({ key: "inquiry_err_message", el: inquiryMessageField });
+    }
+
+    if (inquiryConsentCheck && !inquiryConsentCheck.checked){
+      errors.push({ key: "inquiry_err_consent", el: inquiryConsentField });
     }
 
     for (var mi2 = 0; mi2 < errors.length; mi2++){ errors[mi2].msg = inquiryErrorText(errors[mi2].key); }
@@ -842,6 +864,13 @@
       inquiryPhoneNumberInput.addEventListener("blur", function(){
         checkInquiryField(inquiryPhoneNumberInput, isInquiryPhoneFilledAndValid());
         updateInquiryMessengerVisibility();
+      });
+    }
+
+    if (inquiryConsentCheck){
+      inquiryConsentCheck.addEventListener("change", function(){
+        validateInquiryForm(false);
+        resetInquirySubmitLock();
       });
     }
 

@@ -1,0 +1,295 @@
+/* Стили эффектов и раздела «Секреты», убранные с сайта. Полная копия — efekty/original/style.css */
+
+/* =========================================================
+   Секрет в подвале + «матричный» дождь
+   ========================================================= */
+.footer__secret { opacity: .5; font-size: 12px; white-space: nowrap; }
+
+.footer__secret kbd { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; font-size: 11px; padding: 1px 6px; border-radius: 5px; border: 1px solid var(--border); color: var(--accent); }
+
+@media (hover: none) { .footer__secret { display: none; }
+}
+
+.matrix { position: fixed; inset: 0; z-index: 950; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .8s, visibility 0s linear .8s; }
+
+.matrix.on { opacity: 1; visibility: visible; transition: opacity .8s; }
+
+.matrix canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.matrix__msg {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(.85);
+  width: max-content; max-width: calc(100vw - 40px); text-align: center; padding: 28px 40px; border-radius: 22px;
+  background: rgba(11,11,16,.88); border: 1px solid rgba(184,255,92,.35);
+  box-shadow: 0 0 60px rgba(184,255,92,.25); transition: transform .9s var(--ease);
+}
+
+.matrix.on .matrix__msg { transform: translate(-50%, -50%) scale(1); }
+
+.matrix__msg b { display: block; font-family: "Playfair Display", Georgia, serif; font-style: italic; font-weight: 500; font-size: clamp(28px, 4vw, 48px); color: var(--accent); line-height: 1.2; }
+
+.matrix__msg span { color: var(--muted); font-size: 15px; }
+
+.secrets { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 20px; }
+
+.secret {
+  position: relative; display: flex; flex-direction: column; gap: 12px;
+  padding: 28px 26px 26px; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--border);
+  transition: border-color .5s, background .5s, opacity 1s var(--ease), transform 1s var(--ease);
+}
+
+.secret__icon {
+  width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 6px;
+  font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; font-size: 18px; font-weight: 500;
+  color: var(--accent); background: rgba(184,255,92,.07); border: 1px solid rgba(184,255,92,.2);
+}
+
+.secret h3 { font-family: "Playfair Display", Georgia, serif; font-weight: 500; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; }
+
+.secret p { flex: 1; color: var(--muted); font-size: 15px; }
+
+.secret p b { color: var(--text); font-weight: 600; }
+
+.secret .btn { align-self: flex-start; margin-top: 4px; }
+
+.secret__hint { margin-top: 4px; font-size: 13px; color: #6f6f80; font-style: italic; }
+
+.secret__badge {
+  position: absolute; top: 22px; right: 22px; padding: 4px 11px; border-radius: 100px;
+  font-size: 12px; font-weight: 700; color: #000; background: var(--accent);
+  opacity: 0; transform: scale(.6); transition: opacity .5s var(--ease), transform .5s var(--ease);
+}
+
+.secret.found { border-color: rgba(184,255,92,.35); background: linear-gradient(160deg, rgba(184,255,92,.07), rgba(255,255,255,.02) 60%); }
+
+.secret.found .secret__badge { opacity: 1; transform: none; }
+
+.secret.found .secret__icon { background: var(--accent); color: #000; }
+
+@media (max-width: 600px) {
+  .secret { padding: 24px 22px 22px; }
+}
+
+.footer__secret { opacity: 1; font-size: inherit; color: var(--accent); }
+
+@media (hover: none) { .footer__secret { display: inline; }
+}
+
+/* Поле-терминал на карточке «Матрица из кода» */
+.secret__input {
+  display: flex; align-items: center; gap: 10px; margin-top: 4px;
+  padding: 12px 16px; border-radius: 12px; cursor: text;
+  background: rgba(0,0,0,.35); border: 1px solid rgba(184,255,92,.25);
+  font-family: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  transition: border-color .3s, box-shadow .3s;
+}
+
+.secret__input span { color: var(--accent); font-weight: 500; }
+
+.secret__input input {
+  flex: 1; min-width: 0; border: 0; outline: 0; background: none;
+  color: var(--text); font: inherit; font-size: 16px; caret-color: var(--accent);
+}
+
+.secret__input input::placeholder { color: #5d5d6b; }
+
+.secret__input:focus-within { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(184,255,92,.12); }
+
+.secret__input.ok { border-color: var(--accent); box-shadow: 0 0 24px rgba(184,255,92,.35); }
+
+.secret__input.shake { animation: shake .4s; }
+
+/* Строка-терминал: показывает, что посетитель набирает на странице */
+.typer {
+  position: fixed; left: 50%; bottom: max(84px, calc(env(safe-area-inset-bottom) + 70px)); z-index: 961;
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 20px; border-radius: 14px; pointer-events: none;
+  background: rgba(12,12,20,.96); border: 1px solid rgba(184,255,92,.3);
+  box-shadow: 0 14px 40px rgba(0,0,0,.5), 0 0 30px rgba(184,255,92,.12);
+  font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; font-size: 18px; letter-spacing: .04em;
+  opacity: 0; transform: translate(-50%, 16px) scale(.96);
+  transition: opacity .3s var(--ease), transform .3s var(--ease), border-color .3s, box-shadow .3s;
+}
+
+.typer.show { opacity: 1; transform: translate(-50%, 0) scale(1); }
+
+.typer__p { color: var(--accent); }
+
+.typer__ok { color: var(--accent); text-shadow: 0 0 10px rgba(184,255,92,.55); }
+
+.typer__rest { color: rgba(255,255,255,.22); margin-left: -10px; }
+
+.typer__bad { color: #ff7a7a; text-decoration: line-through; }
+
+.typer__hint { color: var(--muted); font-size: 14px; font-family: var(--font-body); letter-spacing: 0; }
+
+.typer__check { color: var(--accent); margin-left: -4px; }
+
+.typer .caret { margin-left: -6px; }
+
+.typer.done { border-color: var(--accent); box-shadow: 0 0 40px rgba(184,255,92,.35); }
+
+@media (max-width: 600px) { .typer { font-size: 16px; }
+}
+
+/* =========================================================
+   Мини-игра «Секретные команды» и её эффекты
+   ========================================================= */
+.secret--wide { grid-column: 1 / -1; }
+
+.cmds { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-top: 6px; }
+
+.cmd {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  padding: 12px 14px; border-radius: 12px; text-align: left;
+  border: 1px solid var(--border); background: rgba(255,255,255,.03);
+  transition: border-color .3s, background .3s, transform .2s;
+}
+
+.cmd code { font-family: "JetBrains Mono", ui-monospace, Consolas, monospace; font-size: 15px; color: var(--text); }
+
+.cmd small { font-size: 12.5px; color: var(--muted); }
+
+.cmd::after {
+  content: "✓"; position: absolute; top: 10px; right: 12px; width: 20px; height: 20px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 12px; font-weight: 700; color: #000; background: var(--accent);
+  opacity: 0; transform: scale(.5); transition: opacity .4s var(--ease), transform .4s var(--ease);
+}
+
+.cmd.found { border-color: rgba(184,255,92,.4); background: rgba(184,255,92,.06); }
+
+.cmd.found code { color: var(--accent); }
+
+.cmd.found::after { opacity: 1; transform: none; }
+
+.cmd:active { transform: scale(.97); }
+
+@media (hover: hover) { .cmd:hover { border-color: rgba(184,255,92,.45); transform: translateY(-2px); }
+}
+
+/* flip — 3D-переворот страницы */
+main.fx-flip { animation: fxFlip 1.6s cubic-bezier(.65,0,.35,1); }
+
+/* disco — переливы цветов + вращающиеся лучи */
+.disco-layer { position: fixed; inset: 0; z-index: 939; pointer-events: none; opacity: 0; overflow: hidden; transition: opacity .6s; }
+
+.disco-layer.on { opacity: 1; -webkit-backdrop-filter: hue-rotate(0deg) saturate(1.7); backdrop-filter: hue-rotate(0deg) saturate(1.7); animation: discoHue 1.6s linear infinite; }
+
+.disco-layer::before {
+  content: ""; position: absolute; inset: -60%;
+  background: conic-gradient(from 0deg, rgba(255,0,150,.14), rgba(0,200,255,.14), rgba(184,255,92,.14), rgba(255,200,0,.14), rgba(255,0,150,.14));
+  animation: spin 3.5s linear infinite;
+}
+
+/* Кнопка «Назад к секретам» */
+.back-to-secrets {
+  position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(24px, env(safe-area-inset-bottom)); z-index: 962;
+  padding: 13px 20px; border-radius: 100px; font-weight: 700; font-size: 15px;
+  background: var(--accent); color: #000; box-shadow: 0 12px 34px rgba(0,0,0,.45), 0 0 28px rgba(184,255,92,.35);
+  opacity: 0; transform: translateY(20px) scale(.95); pointer-events: none;
+  transition: opacity .4s var(--ease), transform .4s var(--ease);
+}
+
+.back-to-secrets.show { opacity: 1; transform: none; pointer-events: auto; }
+
+@media (hover: hover) { .back-to-secrets:hover { background: #fff; }
+}
+
+@media (max-width: 600px) { .back-to-secrets { left: 50%; right: auto; transform: translate(-50%, 20px); bottom: 84px; } .back-to-secrets.show { transform: translate(-50%, 0); }
+}
+
+/* =========================================================
+   МИНИ-ИГРА «ПОЙМАЙ БАГИ»
+   ========================================================= */
+.bugs-game { position: fixed; inset: 0; z-index: 970; cursor: crosshair; touch-action: none; background: radial-gradient(ellipse at center, rgba(11,11,16,.2), rgba(11,11,16,.6)); animation: fadeIn .4s var(--ease); }
+
+.bugs-hud {
+  position: absolute; left: 50%; top: max(16px, env(safe-area-inset-top)); transform: translateX(-50%);
+  display: flex; gap: 22px; padding: 10px 22px; border-radius: 100px; background: rgba(12,12,20,.95); border: 1px solid rgba(184,255,92,.4);
+  color: #f2f2f5; font: 700 17px "JetBrains Mono", ui-monospace, Consolas, monospace; box-shadow: 0 10px 30px rgba(0,0,0,.5);
+}
+
+.bugs-hud b { color: #b8ff5c; }
+
+.bugs-hint { position: absolute; left: 50%; top: 82px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 40px); text-align: center; color: #fff; font-weight: 700; text-shadow: 0 2px 14px rgba(0,0,0,.9); transition: opacity .6s; }
+
+.bug { position: absolute; left: 0; top: 0; width: 48px; height: 48px; margin: -24px 0 0 -24px; padding: 0; border: 0; background: none; cursor: pointer; will-change: transform; filter: drop-shadow(0 6px 10px rgba(0,0,0,.55)); }
+
+.bug svg { width: 100%; height: 100%; animation: bugWiggle .22s ease-in-out infinite alternate; }
+
+.bug.squash { pointer-events: none; }
+
+.bug.squash svg { animation: bugSquash .3s forwards; }
+
+.bugs-result {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(390px, calc(100vw - 40px)); padding: 30px 28px; border-radius: 24px;
+  text-align: center; background: rgba(12,12,20,.97); border: 1px solid rgba(184,255,92,.4); color: #f2f2f5; cursor: default;
+  box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 50px -10px rgba(184,255,92,.4); animation: resultIn .5s var(--ease);
+}
+
+.bugs-result h3 { font-family: "Playfair Display", Georgia, serif; font-weight: 500; font-style: italic; font-size: 36px; color: #b8ff5c; }
+
+.bugs-result .score { margin: 12px 0 4px; font-size: 20px; font-weight: 700; }
+
+.bugs-result .rank { color: #5cffc8; font-weight: 700; }
+
+.bugs-result .best { margin: 6px 0 22px; font-size: 14px; color: #9a9aa8; }
+
+.bugs-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+.bugs-result .btn--ghost { color: #f2f2f5; border-color: rgba(255,255,255,.2); }
+
+html.light .secret__input { background: rgba(20,18,40,.05); }
+
+/* «Поймай баги»: прицел-мишень вместо курсора */
+.bugs-game, .bugs-game .bug { cursor: none; }
+
+.bugs-game.done { cursor: auto; }
+
+.bugs-game .bugs-result button { cursor: pointer; }
+
+.bugs-scope {
+  position: absolute; left: 0; top: 0; z-index: 5; width: 64px; height: 64px; margin: -32px 0 0 -32px;
+  color: #b8ff5c; pointer-events: none; opacity: 0; will-change: transform;
+  filter: drop-shadow(0 0 6px rgba(184,255,92,.75)); transition: opacity .2s, color .15s, filter .15s;
+}
+
+.bugs-scope.on { opacity: 1; }
+
+.bugs-scope svg { display: block; width: 100%; height: 100%; overflow: visible; transition: transform .15s var(--ease); }
+
+.bugs-scope .sc-rot { transform-origin: 32px 32px; animation: spin 4s linear infinite; }
+
+.bugs-scope.lock { color: #ff3b5c; filter: drop-shadow(0 0 9px rgba(255,59,92,.85)); }
+
+.bugs-scope.lock svg { transform: scale(.8); }
+
+.bugs-scope.lock .sc-rot { animation-duration: 1.2s; }
+
+.bugs-scope.fire svg { animation: scFire .22s ease-out; }
+
+
+@keyframes scFire { from { transform: scale(.62) rotate(-8deg); } to { transform: scale(1); } }
+
+.bugs-game.done .bugs-scope { display: none; }
+
+/* новые секреты: warp, fireworks, rainbow */
+.fx-layer { position: fixed; inset: 0; z-index: 960; width: 100vw; height: 100vh; pointer-events: none; }
+
+.secret--fx .secret__icon { color: var(--fx); box-shadow: 0 0 18px -6px var(--fx); }
+
+.secret--fx:not(.found) { border-color: color-mix(in srgb, var(--fx) 28%, transparent); }
+
+html.fx-rainbow main, html.fx-rainbow .header { animation: rbHue 3.4s ease-in-out; }
+
+
+@keyframes rbHue { 0% { filter: none; } 15% { filter: hue-rotate(60deg) saturate(1.4); } 85% { filter: hue-rotate(330deg) saturate(1.4); } 100% { filter: hue-rotate(360deg); } }
+
+.rainbow-band {
+  position: fixed; inset: -10% 0; z-index: 959; pointer-events: none; opacity: .5;
+  background: linear-gradient(100deg, transparent 0%, #ff5c8a 18%, #ffd166 30%, #b8ff5c 42%, #5cffc8 54%, #7c9cff 66%, #c05cff 78%, transparent 96%);
+  transform: translateX(-110%); animation: rbBand 2.6s cubic-bezier(.45,.05,.35,1) forwards; filter: blur(30px);
+}
+
+
+@keyframes rbBand { to { transform: translateX(110%); } }

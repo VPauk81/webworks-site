@@ -1,0 +1,18 @@
+# Пароль от кабинета — никогда не загружать
+data/admin_password.txt
+
+# Личные данные клиентов (заявки, сообщения, приглашения) — живут только на сервере
+data/leads.json
+data/messages.json
+data/invites.json
+data/*.tmp
+
+# Служебное
+__pycache__/
+*.pyc
+.env
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store

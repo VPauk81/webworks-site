@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin.html
+Disallow: /api/
+
+# Когда будет домен — замените адрес:
+Sitemap: https://example.com/sitemap.xml

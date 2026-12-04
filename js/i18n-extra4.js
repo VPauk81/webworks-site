@@ -1,0 +1,89 @@
+/*
+  Переводы: мини-сайт кофейни «Aroma» в шаге «Запуск» (раздел «Как рождается сайт»).
+*/
+I18N.add({
+  ru: {
+    "st.coverTitle": "Как рождается <em>сайт</em>", "st.coverSub": "4 шага: от идеи до запуска — смотрите, как это происходит", "st.coverAria": "Открыть: как рождается сайт",
+    "rev.verified": "Проверенный клиент", "rf.hello": "Здравствуйте, {name}! Спасибо, что работали со мной — буду очень рад вашему отзыву.",
+    "pr.open": "Узнать стоимость", "pr.eyebrow": "Стоимость", "pr.title": "Ориентировочные <span class=\"accent\">цены</span>", "pr.yours": "Ваш проект из конструктора", "pr.list": "Цены от", "pr.extraPage": "Доп. страница", "pr.extraLang": "Доп. язык", "pr.urgent": "Срочно", "pr.pages": "Ещё страниц: {n}", "pr.langs": "Ещё языков: {n}", "pr.support": "по договорённости", "pr.from": "от", "pr.note": "Цены ориентировочные — точную сумму назову после короткого обсуждения. Злотые и доллары пересчитаны по курсу {rates}.", "pr.send": "Обсудить в WhatsApp", "pr.msg": "Ориентировочная цена с сайта: {price}",
+
+    "calc.vbCopied": "✓ Описание проекта скопировано — вставьте его в чат Viber",
+    "mkc.c1": "Главный экран", "mkc.c2": "Меню кофейни", "mkc.c3": "Стиль кнопки", "mkc.c4": "Плавная прокрутка к меню",
+    "mkd.mood": "Мудборд", "mkd.colors": "Цвета", "mkd.fonts": "Шрифты", "mkd.ui": "Кнопки", "mkd.designer": "Дизайнер",
+    "mkf.menu": "Меню", "mkf.about": "О нас", "mkf.contact": "Контакты", "mkf.order": "Заказать",
+    "mkf.since": "С 2015 · Варшава", "mkf.title": "Кофе, сваренный<br><em>с любовью</em>", "mkf.cta": "Заказать онлайн →",
+    "mkf.c1": "Латте", "mkf.c2": "Свежие зёрна", "mkf.c3": "Выпечка"
+  },
+  en: {
+    "st.coverTitle": "How a website <em>is born</em>", "st.coverSub": "4 steps from idea to launch — see how it happens", "st.coverAria": "Open: how a website is born",
+    "rev.verified": "Verified client", "rf.hello": "Hello, {name}! Thank you for working with me — I'd be really glad to read your review.",
+    "pr.open": "See the price", "pr.eyebrow": "Pricing", "pr.title": "Approximate <span class=\"accent\">prices</span>", "pr.yours": "Your project from the builder", "pr.list": "Prices from", "pr.extraPage": "Extra page", "pr.extraLang": "Extra language", "pr.urgent": "Rush order", "pr.pages": "Extra pages: {n}", "pr.langs": "Extra languages: {n}", "pr.support": "by agreement", "pr.from": "from", "pr.note": "Prices are approximate — I'll give the exact amount after a short chat. Złoty and dollar prices are converted at {rates}.", "pr.send": "Discuss on WhatsApp", "pr.msg": "Approximate price from the site: {price}",
+
+    "calc.vbCopied": "✓ Project details copied — paste them into the Viber chat",
+    "mkc.c1": "Hero section", "mkc.c2": "Coffee menu", "mkc.c3": "Button style", "mkc.c4": "Smooth scroll to the menu",
+    "mkd.mood": "Moodboard", "mkd.colors": "Colors", "mkd.fonts": "Typography", "mkd.ui": "Components", "mkd.designer": "Designer",
+    "mkf.menu": "Menu", "mkf.about": "About", "mkf.contact": "Contact", "mkf.order": "Order",
+    "mkf.since": "Since 2015 · Warsaw", "mkf.title": "Coffee made<br><em>with love</em>", "mkf.cta": "Order online →",
+    "mkf.c1": "Latte", "mkf.c2": "Fresh beans", "mkf.c3": "Bakery"
+  },
+  pl: {
+    "st.coverTitle": "Jak powstaje <em>strona</em>", "st.coverSub": "4 kroki od pomysłu do startu — zobacz, jak to wygląda", "st.coverAria": "Otwórz: jak powstaje strona",
+    "rev.verified": "Zweryfikowany klient", "rf.hello": "Dzień dobry, {name}! Dziękuję za współpracę — będzie mi bardzo miło przeczytać Twoją opinię.",
+    "pr.open": "Sprawdź cenę", "pr.eyebrow": "Cennik", "pr.title": "Orientacyjne <span class=\"accent\">ceny</span>", "pr.yours": "Twój projekt z konfiguratora", "pr.list": "Ceny od", "pr.extraPage": "Dodatkowa strona", "pr.extraLang": "Dodatkowy język", "pr.urgent": "Pilne zlecenie", "pr.pages": "Dodatkowe strony: {n}", "pr.langs": "Dodatkowe języki: {n}", "pr.support": "do uzgodnienia", "pr.from": "od", "pr.note": "Ceny są orientacyjne — dokładną kwotę podam po krótkiej rozmowie. Ceny w złotych i dolarach przeliczone po kursie {rates}.", "pr.send": "Omów na WhatsApp", "pr.msg": "Orientacyjna cena ze strony: {price}",
+
+    "calc.vbCopied": "✓ Opis projektu skopiowany — wklej go na czacie Viber",
+    "mkc.c1": "Ekran główny", "mkc.c2": "Menu kawiarni", "mkc.c3": "Styl przycisku", "mkc.c4": "Płynne przewijanie do menu",
+    "mkd.mood": "Moodboard", "mkd.colors": "Kolory", "mkd.fonts": "Typografia", "mkd.ui": "Komponenty", "mkd.designer": "Projektant",
+    "mkf.menu": "Menu", "mkf.about": "O nas", "mkf.contact": "Kontakt", "mkf.order": "Zamów",
+    "mkf.since": "Od 2015 · Warszawa", "mkf.title": "Kawa parzona<br><em>z miłością</em>", "mkf.cta": "Zamów online →",
+    "mkf.c1": "Latte", "mkf.c2": "Świeże ziarna", "mkf.c3": "Wypieki"
+  },
+  de: {
+    "st.coverTitle": "So entsteht eine <em>Website</em>", "st.coverSub": "4 Schritte von der Idee bis zum Start — sehen Sie, wie es abläuft", "st.coverAria": "Öffnen: So entsteht eine Website",
+    "rev.verified": "Verifizierter Kunde", "rf.hello": "Hallo {name}! Danke für die Zusammenarbeit — ich freue mich sehr über Ihre Bewertung.",
+    "pr.open": "Preis ansehen", "pr.eyebrow": "Preise", "pr.title": "Ungefähre <span class=\"accent\">Preise</span>", "pr.yours": "Ihr Projekt aus dem Konfigurator", "pr.list": "Preise ab", "pr.extraPage": "Zusätzliche Seite", "pr.extraLang": "Zusätzliche Sprache", "pr.urgent": "Eilauftrag", "pr.pages": "Zusätzliche Seiten: {n}", "pr.langs": "Zusätzliche Sprachen: {n}", "pr.support": "nach Vereinbarung", "pr.from": "ab", "pr.note": "Die Preise sind Richtwerte — den genauen Betrag nenne ich nach einem kurzen Gespräch. Złoty- und Dollarpreise sind zum Kurs {rates} umgerechnet.", "pr.send": "Auf WhatsApp besprechen", "pr.msg": "Ungefährer Preis von der Website: {price}",
+
+    "calc.vbCopied": "✓ Projektbeschreibung kopiert — fügen Sie sie im Viber-Chat ein",
+    "mkc.c1": "Startbereich", "mkc.c2": "Café-Menü", "mkc.c3": "Button-Stil", "mkc.c4": "Sanftes Scrollen zum Menü",
+    "mkd.mood": "Moodboard", "mkd.colors": "Farben", "mkd.fonts": "Typografie", "mkd.ui": "Komponenten", "mkd.designer": "Designer",
+    "mkf.menu": "Menü", "mkf.about": "Über uns", "mkf.contact": "Kontakt", "mkf.order": "Bestellen",
+    "mkf.since": "Seit 2015 · Warschau", "mkf.title": "Kaffee gemacht<br><em>mit Liebe</em>", "mkf.cta": "Online bestellen →",
+    "mkf.c1": "Latte", "mkf.c2": "Frische Bohnen", "mkf.c3": "Gebäck"
+  },
+  fr: {
+    "st.coverTitle": "Comment naît un <em>site</em>", "st.coverSub": "4 étapes de l'idée au lancement — voyez comment ça se passe", "st.coverAria": "Ouvrir : comment naît un site",
+    "rev.verified": "Client vérifié", "rf.hello": "Bonjour {name} ! Merci pour notre collaboration — je serais ravi de lire votre avis.",
+    "pr.open": "Voir le prix", "pr.eyebrow": "Tarifs", "pr.title": "Prix <span class=\"accent\">indicatifs</span>", "pr.yours": "Votre projet du configurateur", "pr.list": "Prix à partir de", "pr.extraPage": "Page supplémentaire", "pr.extraLang": "Langue supplémentaire", "pr.urgent": "Commande urgente", "pr.pages": "Pages supplémentaires : {n}", "pr.langs": "Langues supplémentaires : {n}", "pr.support": "sur accord", "pr.from": "dès", "pr.note": "Les prix sont indicatifs — je donnerai le montant exact après un court échange. Les prix en zlotys et en dollars sont convertis au taux {rates}.", "pr.send": "En parler sur WhatsApp", "pr.msg": "Prix indicatif du site : {price}",
+
+    "calc.vbCopied": "✓ Description du projet copiée — collez-la dans le chat Viber",
+    "mkc.c1": "Écran d'accueil", "mkc.c2": "Menu du café", "mkc.c3": "Style du bouton", "mkc.c4": "Défilement fluide vers le menu",
+    "mkd.mood": "Moodboard", "mkd.colors": "Couleurs", "mkd.fonts": "Typographie", "mkd.ui": "Composants", "mkd.designer": "Designer",
+    "mkf.menu": "Menu", "mkf.about": "À propos", "mkf.contact": "Contact", "mkf.order": "Commander",
+    "mkf.since": "Depuis 2015 · Varsovie", "mkf.title": "Un café fait<br><em>avec amour</em>", "mkf.cta": "Commander en ligne →",
+    "mkf.c1": "Latte", "mkf.c2": "Grains frais", "mkf.c3": "Viennoiseries"
+  },
+  it: {
+    "st.coverTitle": "Come nasce un <em>sito</em>", "st.coverSub": "4 passaggi dall'idea al lancio — guarda come avviene", "st.coverAria": "Apri: come nasce un sito",
+    "rev.verified": "Cliente verificato", "rf.hello": "Ciao {name}! Grazie per aver lavorato con me — sarò felice di leggere la tua recensione.",
+    "pr.open": "Scopri il prezzo", "pr.eyebrow": "Prezzi", "pr.title": "Prezzi <span class=\"accent\">indicativi</span>", "pr.yours": "Il tuo progetto dal configuratore", "pr.list": "Prezzi da", "pr.extraPage": "Pagina extra", "pr.extraLang": "Lingua extra", "pr.urgent": "Ordine urgente", "pr.pages": "Pagine extra: {n}", "pr.langs": "Lingue extra: {n}", "pr.support": "da concordare", "pr.from": "da", "pr.note": "I prezzi sono indicativi — l'importo esatto lo comunico dopo una breve chiacchierata. I prezzi in złoty e dollari sono convertiti al cambio {rates}.", "pr.send": "Parliamone su WhatsApp", "pr.msg": "Prezzo indicativo dal sito: {price}",
+
+    "calc.vbCopied": "✓ Descrizione del progetto copiata — incollala nella chat Viber",
+    "mkc.c1": "Schermata principale", "mkc.c2": "Menù del bar", "mkc.c3": "Stile del pulsante", "mkc.c4": "Scorrimento fluido al menù",
+    "mkd.mood": "Moodboard", "mkd.colors": "Colori", "mkd.fonts": "Tipografia", "mkd.ui": "Componenti", "mkd.designer": "Designer",
+    "mkf.menu": "Menù", "mkf.about": "Chi siamo", "mkf.contact": "Contatti", "mkf.order": "Ordina",
+    "mkf.since": "Dal 2015 · Varsavia", "mkf.title": "Caffè fatto<br><em>con amore</em>", "mkf.cta": "Ordina online →",
+    "mkf.c1": "Caffè latte", "mkf.c2": "Chicchi freschi", "mkf.c3": "Pasticceria"
+  },
+  es: {
+    "st.coverTitle": "Cómo nace una <em>web</em>", "st.coverSub": "4 pasos de la idea al lanzamiento — mira cómo ocurre", "st.coverAria": "Abrir: cómo nace una web",
+    "rev.verified": "Cliente verificado", "rf.hello": "¡Hola, {name}! Gracias por trabajar conmigo — me encantará leer tu opinión.",
+    "pr.open": "Ver el precio", "pr.eyebrow": "Precios", "pr.title": "Precios <span class=\"accent\">orientativos</span>", "pr.yours": "Tu proyecto del configurador", "pr.list": "Precios desde", "pr.extraPage": "Página extra", "pr.extraLang": "Idioma extra", "pr.urgent": "Pedido urgente", "pr.pages": "Páginas extra: {n}", "pr.langs": "Idiomas extra: {n}", "pr.support": "a convenir", "pr.from": "desde", "pr.note": "Los precios son orientativos — te diré el importe exacto tras una breve charla. Los precios en zlotys y dólares se convierten al cambio {rates}.", "pr.send": "Hablar por WhatsApp", "pr.msg": "Precio orientativo desde la web: {price}",
+
+    "calc.vbCopied": "✓ Descripción del proyecto copiada — pégala en el chat de Viber",
+    "mkc.c1": "Pantalla principal", "mkc.c2": "Menú de la cafetería", "mkc.c3": "Estilo del botón", "mkc.c4": "Desplazamiento suave al menú",
+    "mkd.mood": "Moodboard", "mkd.colors": "Colores", "mkd.fonts": "Tipografía", "mkd.ui": "Componentes", "mkd.designer": "Diseñador",
+    "mkf.menu": "Menú", "mkf.about": "Nosotros", "mkf.contact": "Contacto", "mkf.order": "Pedir",
+    "mkf.since": "Desde 2015 · Varsovia", "mkf.title": "Café hecho<br><em>con amor</em>", "mkf.cta": "Pedir online →",
+    "mkf.c1": "Latte", "mkf.c2": "Granos frescos", "mkf.c3": "Bollería"
+  }
+});

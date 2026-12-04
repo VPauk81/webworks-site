@@ -1,0 +1,496 @@
+"""
+WebWorks — сервер сайта.
+Раздаёт файлы сайта и обрабатывает отзывы и заявки.
+
+Запуск:   python server.py
+Сайт:     http://localhost:8000
+Кабинет:  http://localhost:8000/admin.html  (цены, заявки клиентов, приглашения на отзыв, отзывы)
+Пароль админки: из переменной окружения ADMIN_PASSWORD,
+                иначе создаётся автоматически в data/admin_password.txt
+
+Нужен только Python 3.8+ — сторонние библиотеки не требуются.
+"""
+import hmac
+import json
+import os
+import re
+import secrets
+import threading
+import time
+import uuid
+from datetime import datetime, timezone
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import urlparse
+import urllib.request
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(ROOT, "data")
+PORT = int(os.environ.get("PORT", "8000"))
+HOST = os.environ.get("HOST", "127.0.0.1")
+os.makedirs(DATA, exist_ok=True)
+
+
+def get_admin_password():
+    env = os.environ.get("ADMIN_PASSWORD")
+    if env:
+        return env
+    path = os.path.join(DATA, "admin_password.txt")
+    if not os.path.exists(path):
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(secrets.token_urlsafe(12))
+    with open(path, encoding="utf-8") as f:
+        return f.read().strip()
+
+
+ADMIN_PASSWORD = get_admin_password()
+lock = threading.Lock()
+
+
+# ---------- Хранилище (JSON-файлы в папке data/) ----------
+def load(name):
+    path = os.path.join(DATA, name)
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def save(name, items):
+    path = os.path.join(DATA, name)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(items, f, ensure_ascii=False, indent=2)
+    os.replace(tmp, path)
+
+
+def now_iso():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+# ---------- Защита от спама ----------
+_hits = {}
+
+
+def rate_ok(key, limit, window):
+    t = time.time()
+    with lock:
+        recent = [x for x in _hits.get(key, []) if t - x < window]
+        ok = len(recent) < limit
+        if ok:
+            recent.append(t)
+        _hits[key] = recent
+        return ok
+
+
+_CTRL = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
+
+
+def clean(value, max_len):
+    return _CTRL.sub("", str(value or "")).strip()[:max_len]
+
+
+def public_review(r):
+    out = {k: r[k] for k in ("id", "name", "role", "text", "rating", "date")}
+    out["verified"] = bool(r.get("verified"))
+    return out
+
+
+# ---------- Цены (меняются в кабинете) ----------
+TYPES = ("landing", "business", "corp", "shop", "tool")
+FEATS = ("form", "calc", "sheets", "pay", "blog", "seo", "wow", "support")
+DEFAULT_PRICES = {
+    "types": {"landing": 250, "business": 500, "corp": 1000, "shop": 1600, "tool": 700},
+    "extraPage": 40, "extraLang": 100,
+    "features": {"form": 80, "calc": 250, "sheets": 150, "pay": 200, "blog": 150, "seo": 120, "wow": 200, "support": None},
+    "urgent": 30,
+    "rates": {"PLN": 4.25, "USD": 1.15},
+    "updated": None,
+}
+
+
+def load_obj(name, default):
+    path = os.path.join(DATA, name)
+    if not os.path.exists(path):
+        return default
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
+
+
+# ---------- Курсы валют: официальный курс ЕЦБ (обновляется банком раз в рабочий день) ----------
+RATES_URL = "https://api.frankfurter.dev/v1/latest?from=EUR&to=PLN,USD"
+RATES_TTL = 3600          # спрашиваем не чаще раза в час
+RATES_RETRY = 300         # при ошибке — повтор через 5 минут
+_rates = {"value": None, "date": None, "next": 0.0}
+_rates_lock = threading.Lock()
+
+
+def live_rates():
+    """{'PLN': .., 'USD': .., 'date': 'ГГГГ-ММ-ДД'} или None, если курс ещё ни разу не удалось получить."""
+    with _rates_lock:
+        if time.time() >= _rates["next"]:
+            try:
+                req = urllib.request.Request(RATES_URL, headers={"User-Agent": "site-rates/1.0"})
+                with urllib.request.urlopen(req, timeout=5) as r:
+                    d = json.load(r)
+                pln, usd = float(d["rates"]["PLN"]), float(d["rates"]["USD"])
+                if not (0.5 < pln < 50 and 0.1 < usd < 10):
+                    raise ValueError("strange rates")
+                _rates.update(value={"PLN": round(pln, 4), "USD": round(usd, 4)}, date=d.get("date"),
+                              next=time.time() + RATES_TTL)
+            except Exception:
+                _rates["next"] = time.time() + RATES_RETRY
+        if not _rates["value"]:
+            return None
+        return dict(_rates["value"], date=_rates["date"])
+
+
+def prices_with_rates():
+    """Цены из кабинета + актуальный курс. Курсы из кабинета — запасные, если нет связи."""
+    prices = dict(load_obj("prices.json", DEFAULT_PRICES))
+    live = live_rates()
+    prices["ratesManual"] = prices.get("rates")
+    if live:
+        prices["rates"] = {"PLN": live["PLN"], "USD": live["USD"]}
+        prices["ratesDate"], prices["ratesSource"] = live["date"], "ecb"
+    else:
+        prices["ratesDate"], prices["ratesSource"] = None, "manual"
+    return prices
+
+
+def num(v, lo, hi, allow_none=False):
+    if v is None or v == "":
+        if allow_none:
+            return None
+        raise ValueError
+    x = float(v)
+    if not lo <= x <= hi:
+        raise ValueError
+    return int(x) if x == int(x) else round(x, 4)
+
+
+def validate_prices(d):
+    return {
+        "types": {k: num(d["types"][k], 0, 1_000_000) for k in TYPES},
+        "extraPage": num(d["extraPage"], 0, 100_000),
+        "extraLang": num(d["extraLang"], 0, 100_000),
+        "features": {k: num(d["features"].get(k), 0, 100_000, allow_none=True) for k in FEATS},
+        "urgent": num(d["urgent"], 0, 300),
+        "rates": {"PLN": num(d["rates"]["PLN"], 0.01, 1000), "USD": num(d["rates"]["USD"], 0.01, 1000)},
+        "updated": now_iso(),
+    }
+
+
+def validate_lead(d):
+    kind = d.get("kind")
+    if kind not in ("price", "send"):
+        raise ValueError
+    channel = d.get("channel") or ""
+    if channel not in ("", "wa", "tg", "vb", "mail", "price_wa"):
+        raise ValueError
+    if d.get("type") not in TYPES:
+        raise ValueError
+    feats = [f for f in (d.get("feats") or []) if f in FEATS][:len(FEATS)]
+    cur = d.get("currency") if d.get("currency") in ("PLN", "EUR", "USD") else "EUR"
+    return {
+        "id": uuid.uuid4().hex[:12], "date": now_iso(), "kind": kind, "channel": channel,
+        "type": d["type"], "pages": int(num(d.get("pages"), 1, 100)), "langs": int(num(d.get("langs"), 1, 20)),
+        "feats": feats, "urgent": d.get("urgent") is True, "days": int(num(d.get("days"), 0, 1000)),
+        "price": num(d.get("price"), 0, 10_000_000), "currency": cur, "lang": clean(d.get("lang"), 5),
+    }
+
+
+class Handler(SimpleHTTPRequestHandler):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=ROOT, **kwargs)
+
+    # --- безопасность статики: не отдаём data/, server.py и скрытые файлы ---
+    def translate_path(self, path):
+        fs_path = super().translate_path(path)
+        real = os.path.normcase(os.path.realpath(fs_path))
+        data_dir = os.path.normcase(os.path.realpath(DATA))
+        rel = os.path.relpath(real, os.path.normcase(ROOT))
+        if (
+            real == data_dir
+            or real.startswith(data_dir + os.sep)
+            or os.path.basename(real) in ("server.py",)
+            or any(part.startswith(".") for part in rel.split(os.sep) if part not in (".", ".."))
+            or rel.startswith("..")
+        ):
+            return os.path.join(ROOT, "__not_found__")
+        return fs_path
+
+    def end_headers(self):
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
+        self.send_header("X-Frame-Options", "SAMEORIGIN")
+        if not self.route().startswith("/api/"):
+            # браузер каждый раз сверяет файлы с сервером — после правок сразу видна новая версия
+            self.send_header("Cache-Control", "no-cache")
+        super().end_headers()
+
+    def send_error(self, code, message=None, explain=None):
+        page = os.path.join(ROOT, "404.html")
+        if code == 404 and not self.route().startswith("/api/") and os.path.exists(page):
+            with open(page, "rb") as f:
+                body = f.read()
+            self.send_response(404)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            if self.command != "HEAD":
+                self.wfile.write(body)
+            return
+        super().send_error(code, message, explain)
+
+    # --- утилиты ---
+    def route(self):
+        return urlparse(self.path).path
+
+    def send_json(self, code, obj):
+        body = json.dumps(obj, ensure_ascii=False).encode("utf-8")
+        self.send_response(code)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def read_json(self):
+        try:
+            n = int(self.headers.get("Content-Length") or 0)
+        except ValueError:
+            return None
+        if n <= 0 or n > 20000:
+            return None
+        try:
+            data = json.loads(self.rfile.read(n).decode("utf-8"))
+        except Exception:
+            return None
+        return data if isinstance(data, dict) else None
+
+    def ip(self):
+        return self.client_address[0]
+
+    # --- методы ---
+    def do_GET(self):
+        if self.route().startswith("/api/"):
+            return self.api("GET")
+        return super().do_GET()
+
+    def do_POST(self):
+        if self.route().startswith("/api/"):
+            return self.api("POST")
+        self.send_error(405)
+
+    def do_DELETE(self):
+        if self.route().startswith("/api/"):
+            return self.api("DELETE")
+        self.send_error(405)
+
+    # --- API ---
+    def api(self, method):
+        p = self.route()
+
+        # Публичный список одобренных отзывов
+        if method == "GET" and p == "/api/reviews":
+            items = [public_review(r) for r in load("reviews.json") if r.get("status") == "approved"]
+            items.sort(key=lambda r: r["date"], reverse=True)
+            return self.send_json(200, items)
+
+        # Цены для сайта
+        if method == "GET" and p == "/api/prices":
+            return self.send_json(200, prices_with_rates())
+
+        # Что клиент выбрал в конструкторе (без личных данных)
+        if method == "POST" and p == "/api/leads":
+            d = self.read_json()
+            if d is None:
+                return self.send_json(400, {"error": "Некорректный запрос"})
+            if not rate_ok(self.ip() + ":lead", 30, 600):
+                return self.send_json(429, {"error": "Слишком много запросов"})
+            try:
+                lead = validate_lead(d)
+            except (ValueError, TypeError, KeyError):
+                return self.send_json(400, {"error": "Некорректные данные"})
+            with lock:
+                items = load("leads.json")
+                items.append(lead)
+                save("leads.json", items[-2000:])
+            return self.send_json(201, {"ok": True})
+
+        # Личное приглашение оставить отзыв
+        m = re.fullmatch(r"/api/invite/([A-Za-z0-9_-]{10,40})", p)
+        if method == "GET" and m:
+            if not rate_ok(self.ip() + ":invite", 30, 600):
+                return self.send_json(429, {"error": "Слишком много запросов"})
+            inv = next((x for x in load("invites.json") if x["token"] == m.group(1)), None)
+            if not inv or inv.get("used"):
+                return self.send_json(404, {"error": "Приглашение не найдено или уже использовано"})
+            return self.send_json(200, {"name": inv["name"]})
+
+        # Новый отзыв (уходит на модерацию)
+        if method == "POST" and p == "/api/reviews":
+            d = self.read_json()
+            if d is None:
+                return self.send_json(400, {"error": "Некорректный запрос"})
+            if d.get("website"):  # ловушка для ботов
+                return self.send_json(201, {"ok": True})
+            name, role, text = clean(d.get("name"), 60), clean(d.get("role"), 80), clean(d.get("text"), 1500)
+            try:
+                rating = int(d.get("rating"))
+            except (TypeError, ValueError):
+                rating = 0
+            if not name or len(text) < 10 or not 1 <= rating <= 5:
+                return self.send_json(400, {"error": "Укажите имя, оценку и текст отзыва (от 10 символов)"})
+            if d.get("consent") is not True:
+                return self.send_json(400, {"error": "Нужно согласие на обработку данных"})
+            if not rate_ok(self.ip() + ":post", 5, 600):
+                return self.send_json(429, {"error": "Слишком много отправок. Попробуйте позже."})
+            review = {"id": uuid.uuid4().hex[:12], "name": name, "role": role, "text": text,
+                      "rating": rating, "date": now_iso(), "status": "pending"}
+            invite_token = clean(d.get("invite"), 40)
+            with lock:
+                if invite_token:
+                    invites = load("invites.json")
+                    inv = next((x for x in invites if x["token"] == invite_token and not x.get("used")), None)
+                    if inv:
+                        review["verified"] = True
+                        review["inviteId"] = inv["id"]
+                        inv["used"] = True
+                        inv["usedDate"] = review["date"]
+                        inv["reviewId"] = review["id"]
+                        save("invites.json", invites)
+                items = load("reviews.json")
+                items.append(review)
+                save("reviews.json", items)
+            return self.send_json(201, {"ok": True})
+
+        # Заявка из формы контактов
+        if method == "POST" and p == "/api/contact":
+            d = self.read_json()
+            if d is None:
+                return self.send_json(400, {"error": "Некорректный запрос"})
+            if d.get("website"):
+                return self.send_json(201, {"ok": True})
+            name, contact, message = clean(d.get("name"), 80), clean(d.get("contact"), 120), clean(d.get("message"), 3000)
+            if not name or not contact:
+                return self.send_json(400, {"error": "Укажите имя и контакт для связи"})
+            if d.get("consent") is not True:
+                return self.send_json(400, {"error": "Нужно согласие на обработку данных"})
+            if not rate_ok(self.ip() + ":post", 5, 600):
+                return self.send_json(429, {"error": "Слишком много отправок. Попробуйте позже."})
+            msg = {"id": uuid.uuid4().hex[:12], "name": name, "contact": contact,
+                   "message": message, "date": now_iso()}
+            with lock:
+                items = load("messages.json")
+                items.append(msg)
+                save("messages.json", items)
+            return self.send_json(201, {"ok": True})
+
+        # Админка
+        if p.startswith("/api/admin/"):
+            if not rate_ok(self.ip() + ":admin-check", 300, 600):
+                return self.send_json(429, {"error": "Слишком много запросов. Подождите."})
+            token = self.headers.get("X-Admin-Token", "")
+            if not hmac.compare_digest(token.encode(), ADMIN_PASSWORD.encode()):
+                if not rate_ok(self.ip() + ":admin-fail", 10, 600):
+                    return self.send_json(429, {"error": "Слишком много неудачных попыток. Подождите 10 минут."})
+                return self.send_json(401, {"error": "Неверный пароль"})
+
+            if method == "GET" and p == "/api/admin/reviews":
+                return self.send_json(200, sorted(load("reviews.json"), key=lambda r: r["date"], reverse=True))
+            if method == "GET" and p == "/api/admin/messages":
+                return self.send_json(200, sorted(load("messages.json"), key=lambda r: r["date"], reverse=True))
+
+            # Цены
+            if method == "GET" and p == "/api/admin/prices":
+                return self.send_json(200, dict(load_obj("prices.json", DEFAULT_PRICES), liveRates=live_rates()))
+            if method == "POST" and p == "/api/admin/prices":
+                d = self.read_json()
+                try:
+                    prices = validate_prices(d)
+                except (ValueError, TypeError, KeyError):
+                    return self.send_json(400, {"error": "Проверьте цены: только числа, без пустых полей"})
+                with lock:
+                    path = os.path.join(DATA, "prices.json")
+                    with open(path + ".tmp", "w", encoding="utf-8") as f:
+                        json.dump(prices, f, ensure_ascii=False, indent=2)
+                    os.replace(path + ".tmp", path)
+                return self.send_json(200, prices)
+
+            # Заявки клиентов (что выбрали в конструкторе)
+            if method == "GET" and p == "/api/admin/leads":
+                return self.send_json(200, sorted(load("leads.json"), key=lambda r: r["date"], reverse=True))
+            if method == "DELETE" and p == "/api/admin/leads":
+                with lock:
+                    save("leads.json", [])
+                return self.send_json(200, {"ok": True})
+            m = re.fullmatch(r"/api/admin/leads/([a-f0-9]+)", p)
+            if m and method == "DELETE":
+                with lock:
+                    save("leads.json", [x for x in load("leads.json") if x["id"] != m.group(1)])
+                return self.send_json(200, {"ok": True})
+
+            # Приглашения на отзыв
+            if method == "GET" and p == "/api/admin/invites":
+                return self.send_json(200, sorted(load("invites.json"), key=lambda r: r["created"], reverse=True))
+            if method == "POST" and p == "/api/admin/invites":
+                d = self.read_json() or {}
+                name = clean(d.get("name"), 60)
+                if not name:
+                    return self.send_json(400, {"error": "Укажите имя клиента"})
+                inv = {"id": uuid.uuid4().hex[:12], "token": secrets.token_urlsafe(12), "name": name,
+                       "note": clean(d.get("note"), 200), "created": now_iso(), "used": False}
+                with lock:
+                    items = load("invites.json")
+                    items.append(inv)
+                    save("invites.json", items)
+                return self.send_json(201, inv)
+            m = re.fullmatch(r"/api/admin/invites/([a-f0-9]+)", p)
+            if m and method == "DELETE":
+                with lock:
+                    save("invites.json", [x for x in load("invites.json") if x["id"] != m.group(1)])
+                return self.send_json(200, {"ok": True})
+
+            m = re.fullmatch(r"/api/admin/reviews/([a-f0-9]+)(?:/(approve|hide))?", p)
+            if m:
+                rid, action = m.groups()
+                with lock:
+                    items = load("reviews.json")
+                    found = next((r for r in items if r["id"] == rid), None)
+                    if not found:
+                        return self.send_json(404, {"error": "Отзыв не найден"})
+                    if method == "POST" and action in ("approve", "hide"):
+                        found["status"] = "approved" if action == "approve" else "pending"
+                    elif method == "DELETE" and not action:
+                        items.remove(found)
+                    else:
+                        return self.send_json(405, {"error": "Метод не поддерживается"})
+                    save("reviews.json", items)
+                return self.send_json(200, {"ok": True})
+
+            m = re.fullmatch(r"/api/admin/messages/([a-f0-9]+)", p)
+            if m and method == "DELETE":
+                with lock:
+                    items = load("messages.json")
+                    rest = [x for x in items if x["id"] != m.group(1)]
+                    save("messages.json", rest)
+                return self.send_json(200, {"ok": True})
+
+        return self.send_json(404, {"error": "Не найдено"})
+
+    def log_message(self, fmt, *args):
+        if "/api/" in (args[0] if args else ""):
+            super().log_message(fmt, *args)
+
+
+if __name__ == "__main__":
+    server = ThreadingHTTPServer((HOST, PORT), Handler)
+    print(f"Сайт:     http://localhost:{PORT}")
+    print(f"Админка:  http://localhost:{PORT}/admin.html")
+    if not os.environ.get("ADMIN_PASSWORD"):
+        print(f"Пароль админки хранится в: {os.path.join(DATA, 'admin_password.txt')}")
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass

@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>WebWorks — портфолио и отзывы клиентов</title>
+  <meta name="description" content="WebWorks — портфолио веб-разработки и отзывы клиентов. Посмотрите работы и поделитесь впечатлением о сотрудничестве.">
+  <meta name="theme-color" content="#0b0b10">
+  <!-- Превью ссылки в мессенджерах и соцсетях -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="WebWorks">
+  <meta property="og:title" content="WebWorks — портфолио и отзывы клиентов">
+  <meta property="og:description" content="Посмотрите работы WebWorks и оставьте отзыв о сотрудничестве.">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Когда будет домен — раскомментируйте и впишите свой адрес:
+  <link rel="canonical" href="https://ваш-домен.ru/">
+  <meta property="og:url" content="https://ваш-домен.ru/">
+  <meta property="og:image" content="https://ваш-домен.ru/images/og-cover.jpg">  (картинка 1200×630)
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700;800&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=81">
+  <link rel="icon" id="favicon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230b0b10'/><text x='50' y='66' font-size='48' font-family='Arial' font-weight='900' fill='%23b8ff5c' text-anchor='middle'>W</text></svg>">
+</head>
+<body>
+  <!-- Фон: сияние + сетка + подсветка сетки у курсора + импульсы и плавающий код (canvas) -->
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="code-grid" aria-hidden="true"></div>
+  <div class="code-grid code-grid--glow" aria-hidden="true"></div>
+  <canvas class="code-bg" id="codeBg" aria-hidden="true"></canvas>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <canvas class="cursor-trail" aria-hidden="true"></canvas>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="pre-bg" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <canvas class="pre-rain" id="preRain" aria-hidden="true"></canvas>
+    <div class="pre-mark" data-emblem aria-hidden="true"></div>
+    <!-- Надпись WebWorks с двумя орбитами: задние половины — за буквами, передние — перед ними -->
+    <div class="pre-brand">
+      <svg class="pre-brand__orbit pre-brand__orbit--back" viewBox="0 0 920 260" aria-hidden="true">
+        <defs><linearGradient id="pb-gVP" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#ff6bcb"/></linearGradient></defs>
+        <g transform="rotate(-7 460 130)">
+          <path class="pb-flow" d="M30 130 A430 70 0 0 1 890 130" fill="none" stroke="url(#em-gLT)" stroke-width="4" stroke-opacity=".45" stroke-dasharray="18 12"/>
+          <g><circle r="17" fill="#b8ff5c" opacity=".22"/><circle r="8.5" fill="#b8ff5c"/>
+          <animateMotion dur="5s" repeatCount="indefinite" path="M890 130 A430 70 0 1 1 30 130 A430 70 0 1 1 890 130"/>
+          <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.46;.54;.96;1" dur="5s" repeatCount="indefinite"/></g>
+        </g>
+        <g transform="rotate(8 460 130)">
+          <path class="pb-flow pb-flow--rev" d="M30 130 A430 70 0 0 1 890 130" fill="none" stroke="url(#pb-gVP)" stroke-width="4" stroke-opacity=".45" stroke-dasharray="18 12"/>
+          <g><circle r="17" fill="#ff6bcb" opacity=".22"/><circle r="8.5" fill="#ff6bcb"/>
+          <animateMotion dur="7s" repeatCount="indefinite" path="M890 130 A430 70 0 1 0 30 130 A430 70 0 1 0 890 130"/>
+          <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.46;.54;.96;1" dur="7s" repeatCount="indefinite"/></g>
+        </g>
+      </svg>
+      <div class="preloader__logo">Web<span>Works</span></div>
+      <svg class="pre-brand__orbit pre-brand__orbit--front" viewBox="0 0 920 260" aria-hidden="true">
+        <g transform="rotate(-7 460 130)">
+          <path class="pb-flow" d="M890 130 A430 70 0 0 1 30 130" fill="none" stroke="url(#em-gLT)" stroke-width="4.5" stroke-dasharray="18 12"/>
+          <g><circle r="17" fill="#b8ff5c" opacity=".22"/><circle r="8.5" fill="#b8ff5c"/>
+          <animateMotion dur="5s" repeatCount="indefinite" path="M890 130 A430 70 0 1 1 30 130 A430 70 0 1 1 890 130"/>
+          <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.46;.54;.96;1" dur="5s" repeatCount="indefinite"/></g>
+        </g>
+        <g transform="rotate(8 460 130)">
+          <path class="pb-flow pb-flow--rev" d="M890 130 A430 70 0 0 1 30 130" fill="none" stroke="url(#pb-gVP)" stroke-width="4.5" stroke-dasharray="18 12"/>
+          <g><circle r="17" fill="#ff6bcb" opacity=".22"/><circle r="8.5" fill="#ff6bcb"/>
+          <animateMotion dur="7s" repeatCount="indefinite" path="M890 130 A430 70 0 1 0 30 130 A430 70 0 1 0 890 130"/>
+          <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.46;.54;.96;1" dur="7s" repeatCount="indefinite"/></g>
+        </g>
+      </svg>
+    </div>
+    <!-- Выбор языка: показывается первым, потом — заставка-терминал -->
+    <p class="pre-tagline" id="preTagline" aria-live="polite">Сайты на заказ <em>для вашего бизнеса</em></p>
+    <div class="lang-pick" id="langPick">
+      <p class="lang-pick__title" id="langPickTitle">Choose your language</p>
+      <div class="lang-pick__grid" id="langPickGrid"></div>
+    </div>
+    <div class="term" aria-hidden="true">
+      <div class="term__bar"><span class="browser__dots"><i></i><i></i><i></i></span><span>bash — webworks</span></div>
+      <div class="term__body" id="termBody"></div>
+    </div>
+  </div>
+
+  <!-- Полоска прогресса прокрутки -->
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <a href="#top" class="logo"><i class="logo__mark" data-emblem></i>Web<span>Works</span></a>
+    <nav class="nav" id="nav">
+      <a href="#portfolio" data-i18n="nav.portfolio">Портфолио</a>
+      <a href="#reviews" data-i18n="nav.reviews">Отзывы</a>
+      <a href="#secrets" data-i18n="nav.secrets">Секреты</a>
+      <a href="#calc" data-i18n="nav.calc">Стоимость</a>
+      <a href="#contact" class="nav__cta" data-i18n="nav.write">Написать</a>
+    </nav>
+    <div class="lang" id="lang">
+      <button class="lang__btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false" data-i18n-aria="aria.lang" aria-label="Язык">
+        <span class="flag" id="langFlag" data-flag="ru"></span><b id="langCode">RU</b>
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <ul class="lang__list" id="langList" role="listbox"></ul>
+    </div>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Тема" data-i18n-aria="theme.toggle">
+      <svg class="theme-btn__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+      <svg class="theme-btn__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+    </button>
+    <button class="burger" id="burger" aria-label="Меню" data-i18n-aria="aria.menu"><span></span><span></span></button>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero__orb hero__orb--1"></div>
+      <div class="hero__orb hero__orb--2"></div>
+      <div class="hero__floor" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__text">
+        <p class="eyebrow reveal"><span class="dot"></span> <span data-i18n="hero.eyebrow">Портфолио и отзывы</span></p>
+        <h1 class="hero__title" data-i18n-html="hero.title">
+          <span class="line"><span class="word">Сделано <i class="it">с душой,</i></span></span>
+          <span class="line"><span class="word">проверено</span></span>
+          <span class="line"><span class="word accent">клиентами<em>.</em></span></span>
+        </h1>
+        <p class="hero__lead reveal" data-i18n="hero.lead">Здесь собраны моё портфолио и честные отзывы людей, с которыми я работал. Посмотрите проекты — а если мы уже сотрудничали, поделитесь впечатлением.</p>
+        <div class="hero__actions reveal">
+          <a href="#portfolio" class="btn btn--primary magnetic"><span data-i18n="hero.cta">Смотреть портфолио</span>
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <button class="btn btn--ghost magnetic" data-open-review><span data-i18n="btn.review">Оставить отзыв</span></button>
+        </div>
+        <div class="hero__rating reveal" id="heroRating" hidden>
+          <b id="heroAvg">5,0</b>
+          <div><div class="stars" id="heroStars"></div><small id="heroCount"></small></div>
+        </div>
+        </div>
+
+        <!-- Окно редактора с печатающимся кодом (только на больших экранах) -->
+        <div class="hero__code" aria-hidden="true">
+          <div class="editor" id="editor">
+            <div class="editor__bar">
+              <span class="browser__dots"><i></i><i></i><i></i></span>
+              <span class="editor__tab"><b>JS</b> webworks.js</span>
+            </div>
+            <div class="editor__body">
+              <div class="editor__lines" id="editorLines"></div>
+              <pre class="editor__code"><code id="editorCode"></code></pre>
+            </div>
+            <div class="editor__status"><span class="editor__live"><i></i> Live</span><span>JavaScript</span><span>UTF-8</span></div>
+          </div>
+        </div>
+      </div>
+      <a href="#portfolio" class="scroll-hint" aria-label="Прокрутить вниз" data-i18n-aria="aria.scroll"><span></span></a>
+    </section>
+
+    <!-- World: живой 3D-глобус с городами и «перелётами» -->
+    <section class="section world" id="world">
+      <div class="container world__inner">
+        <div class="world__text">
+          <p class="eyebrow reveal" data-i18n="world.eyebrow">✦ Без границ</p>
+          <h2 class="section__title reveal" data-i18n-html="world.title">Сайты для всей <span class="accent">Европы</span> и мира</h2>
+          <p class="world__lead reveal" data-i18n="world.lead">Работаю удалённо с клиентами из разных стран.</p>
+          <div class="world__stats reveal">
+            <div><b>7</b><span data-i18n="world.l1">языков сайта</span></div>
+            <div><b data-i18n="world.v2">24 ч</b><span data-i18n="world.l2">ответ на заявку</span></div>
+            <div><b>100%</b><span data-i18n="world.l3">адаптивно под телефоны</span></div>
+          </div>
+        </div>
+        <div class="world__globe reveal">
+          <canvas id="globe" role="img" aria-label="Глобус" data-i18n-aria="world.aria"></canvas>
+          <p class="world__hint" data-i18n="world.hint">Покрутите глобус мышью или пальцем</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio (embedded) -->
+    <section class="section pf-collapsed" id="portfolio">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow reveal" data-scramble data-i18n="pf.eyebrow">01 — Портфолио</p>
+            <h2 class="section__title reveal" data-i18n-html="pf.title">Мои <span class="accent">работы</span></h2>
+          </div>
+          <div class="device-switch reveal" role="group" aria-label="Вид" data-i18n-aria="pf.view">
+            <button class="active" data-device="desktop" data-i18n="pf.desktop">Компьютер</button>
+            <button data-device="mobile" data-i18n="pf.mobile">Телефон</button>
+          </div>
+        </div>
+
+        <!-- 3D-галерея проектов (карточки строит скрипт) -->
+        <div class="g3d reveal" id="g3d">
+          <div class="g3d__stage" id="g3dStage"></div>
+          <div class="g3d__controls">
+            <button class="g3d__arrow" id="g3dPrev" type="button" aria-label="Назад" data-i18n-aria="gal.prev">←</button>
+            <div class="g3d__dots" id="g3dDots"></div>
+            <button class="g3d__arrow" id="g3dNext" type="button" aria-label="Вперёд" data-i18n-aria="gal.next">→</button>
+          </div>
+          <p class="g3d__hint" data-i18n="gal.hint">Листайте проекты</p>
+        </div>
+
+        <div class="browser-stage" id="browserStage">
+        <div class="browser is-collapsed" id="browser">
+          <div class="browser__bar">
+            <span class="browser__dots"><i></i><i></i><i></i></span>
+            <span class="browser__url" id="browserUrl">нажмите, чтобы открыть портфолио</span>
+            <button class="browser__close" id="pfClose" type="button" data-i18n="pf.close">✕ Свернуть</button>
+            <a class="browser__open" href="https://vpauk81.github.io/WEBWORKS/" target="_blank" rel="noopener" data-i18n="pf.open">Открыть ↗</a>
+          </div>
+          <div class="browser__screen">
+            <!-- Само портфолио: раскрывается «порталом» из точки клика -->
+            <div class="pf-view">
+              <div class="browser__loader" id="frameLoader"><span></span><p data-i18n="pf.loading">Загружаю портфолио…</p></div>
+              <iframe id="portfolioFrame" title="Портфолио WebWorks" data-i18n-title="pf.frameTitle"
+                      data-src="https://vpauk81.github.io/WEBWORKS/"></iframe>
+            </div>
+
+            <!-- Обложка -->
+            <div class="pf-cover" id="pfCover" role="button" tabindex="0" aria-label="Открыть портфолио" data-i18n-aria="pf.coverAria">
+              <div class="pf-cover__grid" aria-hidden="true"></div>
+              <div class="pf-cover__chips" aria-hidden="true">
+                <span style="--x:9%;--y:16%;--d:0s">AutoService</span>
+                <span style="--x:68%;--y:12%;--d:-2s">Crown &amp; Blade</span>
+                <span style="--x:78%;--y:58%;--d:-4s">VoltForge</span>
+                <span style="--x:6%;--y:64%;--d:-1s">OrderFlow</span>
+                <span style="--x:76%;--y:88%;--d:-3s">ClearForm</span>
+                <span style="--x:20%;--y:86%;--d:-5s">Bloom</span>
+                <span style="--x:36%;--y:6%;--d:-2.5s">ESP32 Studio</span>
+              </div>
+              <div class="pf-cover__center">
+                <span class="pf-play" aria-hidden="true">
+                  <svg class="pf-play__ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/></svg>
+                  <svg class="pf-play__icon" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <h3 class="pf-cover__title" data-i18n-html="pf.coverTitle">Посмотреть <em>моё портфолио</em></h3>
+                <p class="pf-cover__sub" data-i18n="pf.coverSub">7 проектов · сайты, калькуляторы, конфигураторы и системы заказов</p>
+                <p class="pf-cover__hint"><span class="only-mouse" data-i18n="pf.hintMouse">Нажмите — или наведите и задержите курсор</span><span class="only-touch" data-i18n="pf.hintTouch">Нажмите, чтобы открыть</span></p>
+              </div>
+            </div>
+            <span class="pf-ring" aria-hidden="true"></span>
+          </div>
+        </div>
+        </div>
+        <p class="portfolio__hint reveal" data-i18n-html="pf.hint">Портфолио можно листать и нажимать прямо здесь. Уберите курсор с окна — оно свернётся само (или нажмите «✕ Свернуть» / Esc). Удобнее на весь экран? <a href="https://vpauk81.github.io/WEBWORKS/" target="_blank" rel="noopener">Откройте в новой вкладке ↗</a></p>
+      </div>
+    </section>
+
+    <!-- Story: «Как рождается сайт» — собирается при прокрутке -->
+    <section class="story" id="process">
+      <div class="story__track">
+        <div class="story__sticky">
+          <div class="story__bg" aria-hidden="true"><i data-ph="1" class="is-on" style="background-image:url(images/story/step1.jpg)"></i><i data-ph="2" style="background-image:url(images/story/step2.jpg)"></i><i data-ph="3" style="background-image:url(images/story/step3.jpg)"></i><i data-ph="4" style="background-image:url(images/story/step4.jpg)"></i></div>
+          <div class="container story__inner">
+            <div class="story__text">
+              <p class="eyebrow" data-i18n="story.eyebrow">02 — Процесс</p>
+              <h2 class="section__title" data-i18n-html="story.title">Как рождается <span class="accent">сайт</span></h2>
+              <ol class="story__steps">
+                <li class="story__step is-active" data-step="1">
+                  <span class="story__num">01</span>
+                  <div><b data-i18n="story.s1t"></b><p data-i18n="story.s1d"></p></div>
+                </li>
+                <li class="story__step" data-step="2">
+                  <span class="story__num">02</span>
+                  <div><b data-i18n="story.s2t"></b><p data-i18n="story.s2d"></p></div>
+                </li>
+                <li class="story__step" data-step="3">
+                  <span class="story__num">03</span>
+                  <div><b data-i18n="story.s3t"></b><p data-i18n="story.s3d"></p></div>
+                </li>
+                <li class="story__step" data-step="4">
+                  <span class="story__num">04</span>
+                  <div><b data-i18n="story.s4t"></b><p data-i18n="story.s4d"></p></div>
+                </li>
+              </ol>
+              <div class="story__progress"><i id="storyBar"></i></div>
+            </div>
+            <div class="story__visual">
+            <div class="story__mock" id="storyMock" data-stage="1" aria-hidden="true">
+              <div class="mock__bar">
+                <span class="browser__dots"><i></i><i></i><i></i></span>
+                <span class="mock__url">your-brand.eu</span>
+                <span class="mock__live">● Live</span>
+              </div>
+              <div class="mock__page">
+                <div class="mk-nav"><i class="mk-logo"></i><i class="mk-link"></i><i class="mk-link"></i><i class="mk-link"></i><i class="mk-btn"></i></div>
+                <div class="mk-hero">
+                  <div class="mk-hero__text"><i class="mk-h1"></i><i class="mk-h1 short"></i><i class="mk-p"></i><i class="mk-p short"></i><i class="mk-cta"></i></div>
+                  <div class="mk-hero__img"><span></span><span></span></div>
+                </div>
+                <div class="mk-cards">
+                  <div class="mk-card"><i class="mk-ico"></i><i class="mk-line"></i><i class="mk-line short"></i></div>
+                  <div class="mk-card"><i class="mk-ico"></i><i class="mk-line"></i><i class="mk-line short"></i></div>
+                  <div class="mk-card"><i class="mk-ico"></i><i class="mk-line"></i><i class="mk-line short"></i></div>
+                </div>
+                <span class="mk-tag mk-tag--nav">&lt;nav&gt;</span>
+                <span class="mk-tag mk-tag--hero">&lt;section class="hero"&gt;</span>
+                <span class="mk-tag mk-tag--cards">&lt;div class="cards"&gt;</span>
+                <pre class="mk-code"><span><b class="c-t">&lt;header</b> <b class="c-a">class</b>=<b class="c-s">"hero"</b><b class="c-t">&gt;</b></span>
+<span>  <b class="c-t">&lt;h1&gt;</b>Your brand<b class="c-t">&lt;/h1&gt;</b></span>
+<span>  <b class="c-t">&lt;a</b> <b class="c-a">class</b>=<b class="c-s">"btn"</b><b class="c-t">&gt;</b>Order<b class="c-t">&lt;/a&gt;</b></span>
+<span><b class="c-t">&lt;/header&gt;</b></span>
+<span> </span>
+<span><b class="c-a">.btn</b> {</span>
+<span>  <b class="c-k">background</b>: <b class="c-s">#b8ff5c</b>;</span>
+<span>  <b class="c-k">border-radius</b>: <b class="c-n">100px</b>;</span>
+<span>}</span></pre>
+                <div class="mkd">
+                  <div class="mkd-card mkd-pal"><span class="mkd-lbl" data-i18n="mkd.colors">Colors</span><div class="mkd-sw"><span class="mkd-chip" style="--c:#14100d"><b>#14100D</b></span><span class="mkd-chip" style="--c:#8a4b1f"><b>#8A4B1F</b></span><span class="mkd-chip" style="--c:#e08a3c"><b>#E08A3C</b></span><span class="mkd-chip" style="--c:#f6c58c"><b>#F6C58C</b></span><span class="mkd-chip" style="--c:#f6efe6"><b>#F6EFE6</b></span></div></div>
+                  <div class="mkd-card mkd-type"><span class="mkd-lbl" data-i18n="mkd.fonts">Typography</span><span class="mkd-aa">Aa</span><span class="mkd-fn">Playfair Display</span><span class="mkd-aa2">Aa <small>Manrope</small></span></div>
+                  <div class="mkd-card mkd-mood"><span class="mkd-lbl" data-i18n="mkd.mood">Moodboard</span><div class="mkd-ph"><span style="background-image:url(images/story/site-hero.jpg)"></span><span style="background-image:url(images/story/site-c1.jpg)"></span><span style="background-image:url(images/story/site-c3.jpg)"></span></div></div>
+                  <div class="mkd-card mkd-ui"><span class="mkd-lbl" data-i18n="mkd.ui">Components</span>
+                    <div class="mkd-sel"><span class="mkd-btn" data-i18n="mkf.cta">Order online →</span><span class="mkd-h h1"></span><span class="mkd-h h2"></span><span class="mkd-h h3"></span><span class="mkd-h h4"></span><em class="mkd-size">164 × 44</em></div>
+                  </div>
+                  <div class="mkd-cur"><svg viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#ff6bcb" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><span data-i18n="mkd.designer">Designer</span></div>
+                </div>
+                <div class="mkf">
+                  <div class="mkf-nav"><b class="mkf-logo"><i>☕</i>Aroma</b><span data-i18n="mkf.menu">Menu</span><span data-i18n="mkf.about">About</span><span data-i18n="mkf.contact">Contact</span><em class="mkf-btn" data-i18n="mkf.order">Order</em></div>
+                  <div class="mkf-hero">
+                    <i class="mkf-hero__bg"></i>
+                    <div class="mkf-hero__txt"><small data-i18n="mkf.since">Since 2015 · Warsaw</small><h4 data-i18n-html="mkf.title">Coffee made<br><em>with love</em></h4><span class="mkf-cta" data-i18n="mkf.cta">Order online →</span></div>
+                  </div>
+                  <div class="mkf-cards"><figure><img src="images/story/site-c1.jpg" alt="" loading="lazy" decoding="async"><figcaption><span data-i18n="mkf.c1">Latte</span><b>★ 4.9</b></figcaption></figure><figure><img src="images/story/site-c2.jpg" alt="" loading="lazy" decoding="async"><figcaption><span data-i18n="mkf.c2">Fresh beans</span><b>★ 5.0</b></figcaption></figure><figure><img src="images/story/site-c3.jpg" alt="" loading="lazy" decoding="async"><figcaption><span data-i18n="mkf.c3">Bakery</span><b>★ 4.8</b></figcaption></figure></div>
+                </div>
+                <svg class="mk-cursor" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#0b0b10" stroke-width="1.4" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <figure class="story__photo" aria-hidden="true">
+              <div class="story__frames"><img src="images/story/step1.jpg" data-ph="1" class="is-on" alt="" loading="lazy" decoding="async"><img src="images/story/step2.jpg" data-ph="2" alt="" loading="lazy" decoding="async"><img src="images/story/step3.jpg" data-ph="3" alt="" loading="lazy" decoding="async"><img src="images/story/step4.jpg" data-ph="4" alt="" loading="lazy" decoding="async"></div>
+              <figcaption><span id="storyPhNum">01</span><b id="storyPhCap"></b></figcaption>
+            </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow reveal" data-scramble data-i18n="rev.eyebrow">03 — Отзывы</p>
+            <h2 class="section__title reveal" data-i18n-html="rev.title">Что говорят <span class="accent">клиенты</span></h2>
+          </div>
+          <div class="reviews__summary reveal">
+            <div class="reviews__score">
+              <b id="avgRating">—</b>
+              <div><div class="stars" id="avgStars"></div><small id="reviewsCount">Пока нет отзывов</small></div>
+            </div>
+            <button class="btn btn--primary magnetic" data-open-review><span data-i18n="btn.review">Оставить отзыв</span></button>
+          </div>
+        </div>
+        <div class="reviews" id="reviewsList"></div>
+        <div class="reviews__more"><button class="btn btn--ghost" id="moreReviews" hidden><span data-i18n="rev.more">Показать ещё</span></button></div>
+      </div>
+    </section>
+
+    <!-- Secrets -->
+    <section class="section" id="secrets">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow reveal" data-scramble data-i18n="sec.eyebrow">04 — Секреты</p>
+            <h2 class="section__title reveal" data-i18n-html="sec.title">Найдите все <span class="accent">секреты</span></h2>
+          </div>
+          <div class="secrets__score reveal">
+            <div class="secrets__count"><b id="secretsFound">0</b><span>/<i id="secretsTotal">15</i></span></div>
+            <div><small data-i18n="sec.found">найдено секретов</small><div class="secrets__bar"><i id="secretsBar"></i></div></div>
+          </div>
+        </div>
+        <p class="secrets__lead reveal" id="secretsLead" data-i18n="sec.lead">На сайте спрятаны маленькие сюрпризы. Ниже — подсказки, как найти каждый. Или просто нажмите «Попробовать».</p>
+
+        <div class="secrets" id="secretsGrid">
+          <!-- Мини-игра: секретные команды -->
+          <article class="secret secret--wide reveal">
+            <span class="secret__icon">&gt;$</span>
+            <h3 data-i18n="sec.cmdTitle">Секретные команды</h3>
+            <p data-i18n="sec.cmdText">Введите команду в поле — или просто наберите её на клавиатуре в любом месте страницы: внизу появится строка с тем, что вы печатаете. Можно и нажать на команду ниже. Раскладка не важна.</p>
+            <label class="secret__input">
+              <span aria-hidden="true">$</span>
+              <input type="text" id="secretInput" placeholder="введите команду, например party" data-i18n-ph="sec.cmdPh" maxlength="20"
+                     autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Секретная команда" data-i18n-aria="sec.cmdAria">
+            </label>
+            <div class="cmds">
+              <button class="cmd" data-cmd="webworks" data-secret="matrix"><code>webworks</code><small data-i18n="cmd.webworks">матрица из кода</small></button>
+              <button class="cmd" data-cmd="party" data-secret="party"><code>party</code><small data-i18n="cmd.party">конфетти и хлопушки</small></button>
+              <button class="cmd" data-cmd="gravity" data-secret="gravity"><code>gravity</code><small data-i18n="cmd.gravity">всё падает вниз</small></button>
+              <button class="cmd" data-cmd="flip" data-secret="flip"><code>flip</code><small data-i18n="cmd.flip">3D-переворот страницы</small></button>
+              <button class="cmd" data-cmd="snow" data-secret="snow"><code>snow</code><small data-i18n="cmd.snow">снегопад</small></button>
+              <button class="cmd" data-cmd="disco" data-secret="disco"><code>disco</code><small data-i18n="cmd.disco">дискотека</small></button>
+              <button class="cmd" data-cmd="bugs" data-secret="bugs"><code>bugs</code><small data-i18n="cmd.bugs">мини-игра: поймай баги</small></button>
+              <button class="cmd" data-cmd="warp" data-secret="warp"><code>warp</code><small data-i18n="cmd.warp">гиперпрыжок</small></button>
+              <button class="cmd" data-cmd="fireworks" data-secret="fireworks"><code>fireworks</code><small data-i18n="cmd.fireworks">фейерверк</small></button>
+              <button class="cmd" data-cmd="rainbow" data-secret="rainbow"><code>rainbow</code><small data-i18n="cmd.rainbow">радужная волна</small></button>
+            </div>
+            <span class="secret__hint" data-i18n="sec.cmdHint">На телефоне матрицу также запускают 5 быстрых касаний логотипа внизу страницы.</span>
+          </article>
+
+          <article class="secret reveal" data-secret="terminal">
+            <span class="secret__icon">&gt;_</span>
+            <span class="secret__badge" data-i18n="sec.badge">✓ найдено</span>
+            <h3 data-i18n="sec.termTitle">Сборка в терминале</h3>
+            <p data-i18n-html="sec.termText">При первом заходе сайт «собирается» в терминале: <kbd>npm run webworks</kbd>, шкала загрузки и «готово».</p>
+            <button class="btn btn--ghost btn--sm" data-try="terminal"><span data-i18n="sec.again">Повторить</span></button>
+          </article>
+
+          <article class="secret reveal" data-secret="sparks">
+            <span class="secret__icon">✦</span>
+            <span class="secret__badge" data-i18n="sec.badge">✓ найдено</span>
+            <h3 data-i18n="sec.sparksTitle">Искры за курсором</h3>
+            <p data-i18n="sec.sparksText">Поводите мышью по странице — за курсором тянется след из искр, сетка на фоне загорается, а символы кода рядом вспыхивают. На телефоне — проведите пальцем по экрану.</p>
+            <span class="secret__hint" data-i18n="sec.sparksHint">Просто подвигайте мышью или пальцем</span>
+          </article>
+
+          <article class="secret reveal" data-secret="salute">
+            <span class="secret__icon">✺</span>
+            <span class="secret__badge" data-i18n="sec.badge">✓ найдено</span>
+            <h3 data-i18n="sec.saluteTitle">Салют</h3>
+            <p data-i18n="sec.saluteText">Кликните по любой кнопке или ссылке — искры разлетятся во все стороны. На телефоне — просто коснитесь экрана в любом месте.</p>
+            <button class="btn btn--ghost btn--sm" data-try="salute"><span data-i18n="sec.try">Попробовать</span></button>
+          </article>
+
+          <article class="secret reveal" data-secret="scramble">
+            <span class="secret__icon">#!</span>
+            <span class="secret__badge" data-i18n="sec.badge">✓ найдено</span>
+            <h3 data-i18n="sec.scrTitle">Шифровка меню</h3>
+            <p data-i18n="sec.scrText">Наведите мышь на пункты меню вверху страницы — текст на мгновение «перешифруется» случайными символами.</p>
+            <button class="btn btn--ghost btn--sm" data-try="scramble"><span data-i18n="sec.show">Показать</span></button>
+          </article>
+
+          <article class="secret reveal" data-secret="portfolio3d">
+            <span class="secret__icon">⧉</span>
+            <span class="secret__badge" data-i18n="sec.badge">✓ найдено</span>
+            <h3 data-i18n="sec.3dTitle">3D-портфолио</h3>
+            <p data-i18n="sec.3dText">Нажмите «Смотреть портфолио» или медленно прокрутите к разделу «Мои работы» — окно с портфолио провернётся в 3D и встанет на место.</p>
+            <button class="btn btn--ghost btn--sm" data-try="portfolio3d"><span data-i18n="sec.view">Посмотреть</span></button>
+          </article>
+
+          <article class="secret secret--fx reveal" data-secret="warp" style="--fx:#7c9cff">
+            <span class="secret__icon">⟫</span>
+            <span class="secret__badge" data-i18n="sec.badge">✓ найдено</span>
+            <h3 data-i18n="sec.warpTitle">Гиперпрыжок</h3>
+            <p data-i18n-html="sec.warpText">Наберите <kbd>warp</kbd> — сайт уйдёт в прыжок на скорость света: звёзды понесутся навстречу из центра экрана.</p>
+            <button class="btn btn--ghost btn--sm" data-try="warp"><span data-i18n="sec.try">Попробовать</span></button>
+          </article>
+
+          <article class="secret secret--fx reveal" data-secret="fireworks" style="--fx:#ff6bcb">
+            <span class="secret__icon">❋</span>
+            <span class="secret__badge" data-i18n="sec.badge">✓ найдено</span>
+            <h3 data-i18n="sec.fwTitle">Фейерверк</h3>
+            <p data-i18n-html="sec.fwText">Наберите <kbd>fireworks</kbd> — снизу взлетят ракеты и раскроются в небе разноцветными огненными шарами.</p>
+            <button class="btn btn--ghost btn--sm" data-try="fireworks"><span data-i18n="sec.try">Попробовать</span></button>
+          </article>
+
+          <article class="secret secret--fx reveal" data-secret="rainbow" style="--fx:#5cffc8">
+            <span class="secret__icon">∿</span>
+            <span class="secret__badge" data-i18n="sec.badge">✓ найдено</span>
+            <h3 data-i18n="sec.rbTitle">Радужная волна</h3>
+            <p data-i18n-html="sec.rbText">Наберите <kbd>rainbow</kbd> — по странице прокатится радужная волна, и все цвета сайта переливаются по кругу.</p>
+            <button class="btn btn--ghost btn--sm" data-try="rainbow"><span data-i18n="sec.try">Попробовать</span></button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calc: конструктор проекта (без цен) -->
+    <section class="section calc" id="calc">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow reveal" data-scramble data-i18n="calc.eyebrow">05 — Ваш проект</p>
+            <h2 class="section__title reveal" data-i18n-html="calc.title">Соберите свой <span class="accent">проект</span></h2>
+          </div>
+        </div>
+        <p class="calc__lead reveal" data-i18n="calc.lead"></p>
+        <div class="calc__grid reveal">
+          <div class="calc__form">
+            <div class="calc__group">
+              <span class="calc__label" data-i18n="calc.type">Тип сайта</span>
+              <div class="calc__types" id="calcTypes"></div>
+            </div>
+            <div class="calc__row">
+              <label class="calc__range"><span><b data-i18n="calc.pages">Страниц</b><output id="calcPagesOut">5</output></span>
+                <input type="range" id="calcPages" min="1" max="20" value="5"></label>
+              <label class="calc__range"><span><b data-i18n="calc.langs">Языков</b><output id="calcLangsOut">1</output></span>
+                <input type="range" id="calcLangs" min="1" max="7" value="1"></label>
+            </div>
+            <div class="calc__group">
+              <span class="calc__label" data-i18n="calc.features">Дополнительно</span>
+              <div class="calc__feats" id="calcFeats"></div>
+            </div>
+            <label class="calc__urgent"><input type="checkbox" id="calcUrgent"><span class="calc__switch"></span><span data-i18n="calc.urgent">Нужно быстрее</span></label>
+          </div>
+          <aside class="calc__result">
+            <span class="calc__label" data-i18n="calc.timeline">Примерный срок</span>
+            <div class="calc__price"><small>~</small><b id="calcTotal">0</b><span id="calcDayWord"></span></div>
+            <div class="calc__scale">
+              <div class="calc__scale-head"><span data-i18n="calc.scale">Масштаб проекта</span><b id="calcLevel"></b></div>
+              <div class="calc__meter"><i id="calcMeter"></i></div>
+            </div>
+            <span class="calc__label" data-i18n="calc.summary">Ваш проект</span>
+            <ul class="calc__breakdown calc__summary" id="calcBreak"></ul>
+            <span class="calc__label" data-i18n="calc.send">Получить предложение:</span>
+            <div class="calc__send">
+              <button type="button" class="calc__btn" data-send="wa" style="--c:#25D366"><span class="calc__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.2 8.2c.2-.4.4-.4.6-.4h.4c.2 0 .3.1.4.4l.6 1.5c.1.2 0 .4-.1.5l-.4.5c-.1.1-.1.3 0 .5.5.9 1.2 1.6 2.1 2.1.2.1.4.1.5 0l.5-.6c.1-.2.3-.2.5-.1l1.5.7c.2.1.3.2.3.4 0 .4-.2 1.1-1 1.5-.6.3-1.6.3-3.2-.5-1.9-1-3.1-2.8-3.4-3.4-.5-1-.3-2 .2-2.6z" fill="#fff"/></svg></span><span>WhatsApp</span></button>
+              <button type="button" class="calc__btn" data-send="tg" style="--c:#29A9EB"><span class="calc__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.4 4.6 3.9 11c-1 .4-1 1 0 1.3l4.1 1.3 1.6 4.9c.2.5.3.7.7.7s.5-.2.8-.4l2-1.9 4.2 3.1c.8.4 1.3.2 1.5-.7l2.8-13.3c.3-1.1-.4-1.6-1.2-1.4z" fill="#fff"/><path d="m8 13.6 9.4-5.9-7.4 7-.3 3.3z" fill="#bfe3f7"/></svg></span><span>Telegram</span></button>
+              <button type="button" class="calc__btn" data-send="vb" style="--c:#7360F2"><span class="calc__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2c-4.7 0-8 1.4-8 7.3 0 3 .9 4.8 2.6 5.9v3.8l2.8-2.5c.9.1 1.7.2 2.6.2 4.7 0 8-1.4 8-7.4S16.7 3.2 12 3.2z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.3 7.9c.2-.3.4-.4.6-.4h.4c.2 0 .3.1.4.3l.6 1.4c.1.2 0 .4-.1.5l-.4.5c-.1.1-.1.3 0 .5.5.9 1.1 1.5 2 2 .2.1.3.1.5 0l.5-.6c.1-.2.3-.2.5-.1l1.4.7c.2.1.3.2.3.4 0 .4-.2 1-.9 1.4-.6.3-1.5.3-3-.5-1.8-.9-2.9-2.6-3.2-3.2-.5-.9-.3-1.9.4-2.4z" fill="#fff"/><path d="M13.2 6.4a3.8 3.8 0 0 1 3.4 3.4M13.2 8.2a2 2 0 0 1 1.6 1.6" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg></span><span>Viber</span></button>
+              <button type="button" class="calc__btn" data-send="mail" style="--c:#b8ff5c"><span class="calc__ico calc__ico--dark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5" fill="none" stroke="#0b0b10" stroke-width="1.8"/><path d="m4.6 7.2 7.4 5.9 7.4-5.9" fill="none" stroke="#0b0b10" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-i18n="ct.mail">Почта</span></button>
+            </div>
+            <p class="calc__note" data-i18n="calc.note"></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Own: домен и доступы у клиента, поддержка — по желанию и без привязки -->
+    <section class="section own" id="own">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow reveal" data-i18n="own.eyebrow">✦ Честно и прозрачно</p>
+            <h2 class="section__title reveal" data-i18n-html="own.title">Ваш сайт — <span class="accent">только ваш</span></h2>
+          </div>
+        </div>
+        <p class="own__lead reveal" data-i18n="own.lead"></p>
+        <div class="own__cards">
+          <article class="own__card reveal"><span class="own__ico">🌐</span><h3 data-i18n="own.c1t"></h3><p data-i18n="own.c1d"></p></article>
+          <article class="own__card reveal"><span class="own__ico">🔑</span><h3 data-i18n="own.c2t"></h3><p data-i18n="own.c2d"></p></article>
+          <article class="own__card reveal"><span class="own__ico">🛠️</span><h3 data-i18n="own.c3t"></h3><p data-i18n="own.c3d"></p></article>
+        </div>
+        <div class="own__plan reveal">
+          <div class="own__plan-main">
+            <h3 data-i18n="own.planTitle">Ежемесячное сопровождение</h3>
+            <ul class="own__list"><li data-i18n="own.p1"></li><li data-i18n="own.p2"></li><li data-i18n="own.p3"></li><li data-i18n="own.p4"></li><li data-i18n="own.p5"></li><li data-i18n="own.p6"></li></ul>
+          </div>
+          <div class="own__free">
+            <span class="own__badge">🔓 <b data-i18n="own.freeTitle">Без привязки</b></span>
+            <p data-i18n="own.freeText"></p>
+            <a class="btn btn--primary magnetic" id="ownBtn" href="https://wa.me/48786946055" target="_blank" rel="noopener"><span data-i18n="own.btn">Обсудить поддержку</span> ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section cta" id="contact">
+      <div class="container cta__inner">
+        <h2 class="cta__title reveal" data-i18n-html="cta.title">Нужен сайт?<br><span class="accent">Давайте обсудим</span></h2>
+        <p class="cta__lead reveal" data-i18n="cta.lead">Напишите, где вам удобно — отвечу в течение дня.</p>
+        <div class="contacts reveal">
+          <a class="contact-btn" style="--c:#25D366" href="https://wa.me/48786946055" target="_blank" rel="noopener">
+            <span class="contact-btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.2 8.2c.2-.4.4-.4.6-.4h.4c.2 0 .3.1.4.4l.6 1.5c.1.2 0 .4-.1.5l-.4.5c-.1.1-.1.3 0 .5.5.9 1.2 1.6 2.1 2.1.2.1.4.1.5 0l.5-.6c.1-.2.3-.2.5-.1l1.5.7c.2.1.3.2.3.4 0 .4-.2 1.1-1 1.5-.6.3-1.6.3-3.2-.5-1.9-1-3.1-2.8-3.4-3.4-.5-1-.3-2 .2-2.6z" fill="#fff"/></svg></span>
+            <span class="contact-btn__txt"><b>WhatsApp</b><small data-i18n="ct.chat">написать в чат</small></span>
+          </a>
+          <a class="contact-btn" style="--c:#29A9EB" href="https://t.me/+48786946055" target="_blank" rel="noopener">
+            <span class="contact-btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.4 4.6 3.9 11c-1 .4-1 1 0 1.3l4.1 1.3 1.6 4.9c.2.5.3.7.7.7s.5-.2.8-.4l2-1.9 4.2 3.1c.8.4 1.3.2 1.5-.7l2.8-13.3c.3-1.1-.4-1.6-1.2-1.4z" fill="#fff"/><path d="m8 13.6 9.4-5.9-7.4 7-.3 3.3z" fill="#bfe3f7"/></svg></span>
+            <span class="contact-btn__txt"><b>Telegram</b><small data-i18n="ct.chat">написать в чат</small></span>
+          </a>
+          <a class="contact-btn" style="--c:#7360F2" href="viber://chat?number=%2B380679462344" data-viber>
+            <span class="contact-btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2c-4.7 0-8 1.4-8 7.3 0 3 .9 4.8 2.6 5.9v3.8l2.8-2.5c.9.1 1.7.2 2.6.2 4.7 0 8-1.4 8-7.4S16.7 3.2 12 3.2z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.3 7.9c.2-.3.4-.4.6-.4h.4c.2 0 .3.1.4.3l.6 1.4c.1.2 0 .4-.1.5l-.4.5c-.1.1-.1.3 0 .5.5.9 1.1 1.5 2 2 .2.1.3.1.5 0l.5-.6c.1-.2.3-.2.5-.1l1.4.7c.2.1.3.2.3.4 0 .4-.2 1-.9 1.4-.6.3-1.5.3-3-.5-1.8-.9-2.9-2.6-3.2-3.2-.5-.9-.3-1.9.4-2.4z" fill="#fff"/><path d="M13.2 6.4a3.8 3.8 0 0 1 3.4 3.4M13.2 8.2a2 2 0 0 1 1.6 1.6" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg></span>
+            <span class="contact-btn__txt"><b>Viber</b><small data-i18n="ct.chat">написать в чат</small></span>
+          </a>
+          <a class="contact-btn contact-btn--mail" style="--c:#b8ff5c" href="#" data-mail>
+            <span class="contact-btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5" fill="none" stroke="#0b0b10" stroke-width="1.8"/><path d="m4.6 7.2 7.4 5.9 7.4-5.9" fill="none" stroke="#0b0b10" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="contact-btn__txt"><b data-i18n="ct.mail">Почта</b><small data-i18n="ct.mailSub">выбрать, как отправить</small></span>
+          </a>
+        </div>
+        <p class="cta__alt reveal" data-i18n-html="cta.alt">или <a href="https://vpauk81.github.io/WEBWORKS/#contact" target="_blank" rel="noopener">заполните форму заявки ↗</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#top" class="logo" id="footerLogo"><i class="logo__mark" data-emblem></i>Web<span>Works</span></a>
+      <p>© <span id="year">2026</span> WebWorks · <a href="privacy.html" class="footer__link" data-i18n="footer.privacy">Политика конфиденциальности</a> · <a href="#" class="footer__link" data-mail data-i18n="ct.mail">Почта</a>
+        · <a href="#secrets" class="footer__secret" data-i18n="footer.secrets">✦ Секреты сайта</a></p>
+      <a href="#top" class="footer__top" data-i18n="footer.top">Наверх ↑</a>
+    </div>
+  </footer>
+
+  <!-- Выбор, как отправить письмо (адрес подставляется скриптом, на странице не показывается) -->
+  <div class="modal" id="mailModal" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__dialog modal__dialog--mail" role="dialog" aria-modal="true" aria-labelledby="mailTitle">
+      <button class="modal__close" data-close aria-label="Закрыть" data-i18n-aria="aria.close">✕</button>
+      <div class="mail-pick">
+        <p class="eyebrow" data-i18n="ct.mail">Почта</p>
+        <h3 class="form__title" id="mailTitle" data-i18n="mail.title">Как отправить письмо?</h3>
+        <p class="mail-pick__sub" data-i18n="mail.sub">Выберите удобный способ — письмо откроется с уже заполненным адресом и темой.</p>
+        <div class="mail-pick__list">
+          <button class="mail-opt" type="button" data-via="gmail" style="--c:#EA4335"><span class="mail-opt__ico">G</span><span><b>Gmail</b><small data-i18n="mail.inBrowser">в браузере</small></span></button>
+          <button class="mail-opt" type="button" data-via="outlook" style="--c:#0A64D2"><span class="mail-opt__ico">O</span><span><b>Outlook</b><small data-i18n="mail.inBrowser">в браузере</small></span></button>
+          <button class="mail-opt" type="button" data-via="yandex" style="--c:#FC3F1D"><span class="mail-opt__ico">Я</span><span><b data-i18n="mail.yandex">Яндекс Почта</b><small data-i18n="mail.inBrowser">в браузере</small></span></button>
+          <button class="mail-opt" type="button" data-via="mailru" style="--c:#005FF9"><span class="mail-opt__ico">@</span><span><b>Mail.ru</b><small data-i18n="mail.inBrowser">в браузере</small></span></button>
+          <button class="mail-opt" type="button" data-via="app" style="--c:#7c5cff"><span class="mail-opt__ico"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5" fill="none" stroke="#fff" stroke-width="1.8"/><path d="m4.6 7.2 7.4 5.9 7.4-5.9" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span><span><b data-i18n="mail.app">Почтовая программа</b><small data-i18n="mail.appSub">на компьютере или телефоне</small></span></button>
+          <button class="mail-opt" type="button" data-via="copy" style="--c:#3a3a4a"><span class="mail-opt__ico"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="#fff" stroke-width="1.8"/></svg></span><span><b data-i18n="mail.copy">Скопировать адрес</b><small data-i18n="mail.copySub">и вставить в любое письмо</small></span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ассистент «Спроси меня» -->
+  <button class="ask-btn" id="askBtn" type="button" aria-expanded="false"><span class="ask-btn__ico">&gt;_</span><span data-i18n="ask.btn">Спросить</span></button>
+  <div class="ask" id="ask" role="dialog" aria-hidden="true" aria-label="Ассистент" data-i18n-aria="ask.title">
+    <div class="ask__bar">
+      <span class="browser__dots"><i></i><i></i><i></i></span><span class="ask__name">ask — webworks</span>
+      <button class="ask__close" id="askClose" type="button" aria-label="Закрыть" data-i18n-aria="aria.close">✕</button>
+    </div>
+    <div class="ask__log" id="askLog" aria-live="polite"></div>
+    <div class="ask__chips" id="askChips"></div>
+  </div>
+
+  <!-- Секрет: «матричный» дождь из кода -->
+  <div class="matrix" id="matrix" aria-hidden="true">
+    <canvas id="matrixCanvas"></canvas>
+    <div class="matrix__msg"><b data-i18n="matrix.title">Вы нашли секрет</b><span data-i18n="matrix.text">Спасибо, что заглянули так глубоко ✦</span></div>
+  </div>
+
+  <!-- Review modal -->
+  <div class="modal" id="reviewModal" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__dialog modal__dialog--form" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
+      <button class="modal__close" data-close aria-label="Закрыть" data-i18n-aria="aria.close">✕</button>
+      <form class="form form--modal" id="reviewForm" novalidate>
+        <div class="full">
+          <p class="eyebrow" data-i18n="rf.eyebrow">Отзыв</p>
+          <h3 class="form__title" id="reviewTitle" data-i18n="rf.title">Поделитесь впечатлением</h3>
+        </div>
+        <div class="full">
+          <span class="form__label" data-i18n="rf.rating">Ваша оценка</span>
+          <div class="star-input" role="radiogroup" aria-label="Оценка" data-i18n-aria="rf.ratingAria">
+            <input type="radio" id="star5" name="rating" value="5"><label for="star5" title="Отлично" data-i18n-title="rf.s5">★</label>
+            <input type="radio" id="star4" name="rating" value="4"><label for="star4" title="Хорошо" data-i18n-title="rf.s4">★</label>
+            <input type="radio" id="star3" name="rating" value="3"><label for="star3" title="Нормально" data-i18n-title="rf.s3">★</label>
+            <input type="radio" id="star2" name="rating" value="2"><label for="star2" title="Плохо" data-i18n-title="rf.s2">★</label>
+            <input type="radio" id="star1" name="rating" value="1"><label for="star1" title="Ужасно" data-i18n-title="rf.s1">★</label>
+          </div>
+        </div>
+        <label><span data-i18n="rf.name">Имя</span><input type="text" name="name" maxlength="60" required placeholder="Как вас представить" data-i18n-ph="rf.namePh"></label>
+        <label><span data-i18n-html="rf.role">Компания / проект <em>(необязательно)</em></span><input type="text" name="role" maxlength="80" placeholder="Например: AutoService" data-i18n-ph="rf.rolePh"></label>
+        <label class="full"><span data-i18n="rf.text">Отзыв</span><textarea name="text" rows="5" maxlength="1500" required placeholder="Как прошла работа, что понравилось?" data-i18n-ph="rf.textPh"></textarea><small class="form__counter" id="reviewCounter">0 / 1500</small></label>
+        <label class="hp" aria-hidden="true">Сайт<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        <label class="check full"><input type="checkbox" name="consent"><span data-i18n-html="rf.consent">Я согласен(на) на обработку персональных данных и публикацию отзыва (имя, компания, текст) в соответствии с <a href="privacy.html" target="_blank">политикой конфиденциальности</a></span></label>
+        <button class="btn btn--primary full" type="submit"><span data-i18n="rf.submit">Отправить отзыв</span></button>
+        <p class="form__note full" id="reviewNote"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/i18n.js?v=2"></script>
+  <script src="js/i18n-extra.js?v=1"></script>
+  <script src="js/i18n-extra2.js?v=1"></script>
+  <script src="js/i18n-extra3.js?v=1"></script>
+  <script src="js/i18n-extra4.js?v=5"></script>
+  <script src="js/emblems.js?v=18"></script>
+  <script src="js/main.js?v=72"></script>
+</body>
+</html>

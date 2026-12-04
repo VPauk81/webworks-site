@@ -1,0 +1,27 @@
+{
+  "types": {
+    "landing": 250,
+    "business": 500,
+    "corp": 1000,
+    "shop": 1600,
+    "tool": 700
+  },
+  "extraPage": 40,
+  "extraLang": 100,
+  "features": {
+    "form": 80,
+    "calc": 250,
+    "sheets": 150,
+    "pay": 200,
+    "blog": 150,
+    "seo": 120,
+    "wow": 200,
+    "support": null
+  },
+  "urgent": 30,
+  "rates": {
+    "PLN": 4.25,
+    "USD": 1.15
+  },
+  "updated": "2026-12-02T14:26:46+00:00"
+}

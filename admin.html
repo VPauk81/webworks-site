@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Кабинет — WebWorks</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700;800&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .admin { padding: 28px 0 80px; }
+    .admin__bar { display: flex; align-items: center; gap: 16px; padding-bottom: 32px; }
+    .admin__tag { color: var(--muted); font-size: 14px; margin-right: auto; }
+    .admin__login { max-width: 440px; margin: 60px auto; grid-template-columns: 1fr; }
+    .admin__tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; }
+    .admin__tabs button { padding: 10px 18px; border-radius: 100px; border: 1px solid var(--border); font-weight: 600; font-size: 14px; color: var(--muted); transition: all .3s; }
+    .admin__tabs button:hover { color: var(--text); }
+    .admin__tabs button.active { background: var(--text); color: #000; border-color: var(--text); }
+    .admin__tabs i { font-style: normal; margin-left: 6px; padding: 1px 8px; border-radius: 20px; background: var(--accent); color: #000; font-size: 12px; }
+    .admin__list { display: grid; gap: 14px; }
+    .admin__item { padding: 22px 24px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); }
+    .admin__meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+    .admin__item h3 { font-size: 18px; font-weight: 700; }
+    .admin__item small { color: var(--muted); }
+    .admin__item p { margin: 10px 0 16px; white-space: pre-line; overflow-wrap: anywhere; }
+    .admin__actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .btn.danger::before { background: #e5484d; }
+    .btn.danger:hover { color: #fff; }
+    .admin__empty { color: var(--muted); padding: 44px; text-align: center; border: 1px dashed var(--border); border-radius: 18px; }
+    .admin__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+    .admin__head h2 { font-family: "Playfair Display", Georgia, serif; font-weight: 500; font-size: 28px; }
+    .admin__head p { color: var(--muted); font-size: 14px; max-width: 640px; margin-top: 4px; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 100px; font-size: 12.5px; font-weight: 700; background: rgba(255,255,255,.07); color: var(--text); }
+    .badge--send { background: rgba(184,255,92,.16); color: #b8ff5c; }
+    .badge--ok { background: linear-gradient(90deg, #b8ff5c, #5cffc8); color: #0b0b10; }
+    .badge--wait { background: rgba(255,209,102,.15); color: #ffd166; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 12px; }
+    .chips span { padding: 4px 10px; border-radius: 100px; font-size: 13px; border: 1px solid var(--border); color: var(--muted); }
+    .lead__sum { display: flex; gap: 18px; flex-wrap: wrap; align-items: baseline; }
+    .lead__sum b { font-family: "Playfair Display", Georgia, serif; font-weight: 500; font-size: 26px; color: #b8ff5c; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .stats div { padding: 16px 18px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); }
+    .stats b { display: block; font-family: "Playfair Display", Georgia, serif; font-weight: 500; font-size: 28px; }
+    .stats span { color: var(--muted); font-size: 13px; }
+    .card { padding: 24px; border-radius: 18px; background: var(--surface); border: 1px solid var(--border); margin-bottom: 18px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; color: var(--muted); }
+    .field input, .field select { padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border); background: rgba(255,255,255,.04); color: var(--text); font: inherit; font-size: 15px; }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--accent); }
+    .link { display: flex; gap: 8px; margin: 12px 0; }
+    .link input { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: rgba(0,0,0,.25); color: var(--text); font-family: "JetBrains Mono", Consolas, monospace; font-size: 13px; }
+    .share { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 100px; font-size: 13.5px; font-weight: 700; color: #fff; }
+    .share--wa { background: #25D366; } .share--tg { background: #29A9EB; } .share--vb { background: #7360F2; } .share--copy { background: rgba(255,255,255,.1); }
+    .ptable { width: 100%; border-collapse: collapse; }
+    .ptable th { text-align: left; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 700; padding: 0 8px 8px; }
+    .ptable td { padding: 7px 8px; border-top: 1px dashed rgba(255,255,255,.08); font-size: 14.5px; }
+    .ptable td:first-child { color: var(--text); }
+    .ptable input { width: 110px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: rgba(255,255,255,.04); color: var(--text); font: inherit; }
+    .ptable input:focus { outline: none; border-color: var(--accent); }
+    .ptable .conv { color: var(--muted); white-space: nowrap; }
+    .saved { color: #b8ff5c; font-size: 14px; }
+    @media (max-width: 700px) { .grid2 { grid-template-columns: 1fr; } .ptable .conv { display: none; } .ptable input { width: 90px; } }
+  </style>
+</head>
+<body class="admin">
+  <div class="container">
+    <header class="admin__bar">
+      <a href="/" class="logo">Web<span>Works</span></a>
+      <span class="admin__tag">Кабинет</span>
+      <button class="btn btn--ghost btn--sm" id="logout" hidden><span>Выйти</span></button>
+    </header>
+
+    <form id="login" class="form admin__login">
+      <h1 class="form__title">Вход в кабинет</h1>
+      <label><span>Пароль</span><input type="password" name="password" required autocomplete="current-password"></label>
+      <button class="btn btn--primary" type="submit" style="justify-content:center"><span>Войти</span></button>
+      <p class="form__note" id="loginNote"></p>
+    </form>
+
+    <section id="panel" hidden>
+      <div class="admin__tabs" id="tabs">
+        <button data-tab="leads" class="active">📋 Заявки клиентов <i id="cLeads">0</i></button>
+        <button data-tab="invites">💌 Приглашения на отзыв <i id="cInvites">0</i></button>
+        <button data-tab="prices">💶 Цены</button>
+        <button data-tab="pending">⭐ Отзывы ждут проверки <i id="cPending">0</i></button>
+        <button data-tab="approved">✅ Опубликованные отзывы <i id="cApproved">0</i></button>
+      </div>
+      <div id="view"></div>
+    </section>
+  </div>
+  <script src="/js/admin.js?v=2"></script>
+</body>
+</html>

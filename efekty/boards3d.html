@@ -9,6 +9,7 @@ import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { BokehPass } from "three/addons/postprocessing/BokehPass.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
@@ -37,11 +38,11 @@ const camera = new THREE.PerspectiveCamera(34, W / H, 0.1, 200);
 camera.position.set(0, 12.4, 18.4); camera.lookAt(0, 0.6, -1.4);
 
 // lights
-scene.add(new THREE.AmbientLight(0x6a5acd, 0.35));
-const key = new THREE.DirectionalLight(0xffffff, 1.1); key.position.set(4, 12, 6); key.castShadow = true;
+scene.add(new THREE.AmbientLight(0x8f86c8, 0.25)); scene.add(new THREE.HemisphereLight(0xdfe6ff, 0x1a1030, .55));
+const key = new THREE.DirectionalLight(0xfff6ea, 2.1); key.position.set(4, 12, 6); key.castShadow = true;
 key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -12, right: 12, top: 10, bottom: -10 }); scene.add(key);
-const rimPink = new THREE.PointLight(0xff2bd6, 45, 30); rimPink.position.set(-9, 4, -4); scene.add(rimPink);
-const rimCyan = new THREE.PointLight(0x22f5d0, 28, 30); rimCyan.position.set(10, 2.5, -6); scene.add(rimCyan);
+const rimPink = new THREE.PointLight(0xff2bd6, 22, 30); rimPink.position.set(-9, 4, -4); scene.add(rimPink);
+const rimCyan = new THREE.PointLight(0x22f5d0, 16, 30); rimCyan.position.set(10, 2.5, -6); scene.add(rimCyan);
 const fill = new THREE.PointLight(0x7c5cff, 14, 30); fill.position.set(0, 6, 9); scene.add(fill);
 
 // floor + neon grid
@@ -69,8 +70,12 @@ const M = {
   silver: new THREE.MeshStandardMaterial({ color: 0xb8bec8, metalness: 1, roughness: .3, envMapIntensity: .55 }),
   steel: new THREE.MeshStandardMaterial({ color: 0x8d949f, metalness: 1, roughness: .4, envMapIntensity: .5 }),
   white: new THREE.MeshStandardMaterial({ color: 0xf1efe8, roughness: .5 }),
+  solder: new THREE.MeshStandardMaterial({ color: 0xa9aeb5, metalness: .85, roughness: .4, envMapIntensity: .35 }),
   tan: new THREE.MeshStandardMaterial({ color: 0xc9a46a, roughness: .5 }),
 };
+const capMat = () => [new THREE.MeshStandardMaterial({ color: 0x2a2f3a, roughness: .5 }),
+  new THREE.MeshStandardMaterial({ color: 0xc7ccd3, metalness: .9, roughness: .3, envMapIntensity: .6, map: textTex(128, 128, (g) => { g.fillStyle = "#c7ccd3"; g.fillRect(0, 0, 128, 128); g.strokeStyle = "#6b717a"; g.lineWidth = 6; g.beginPath(); g.moveTo(20, 64); g.lineTo(108, 64); g.moveTo(64, 20); g.lineTo(64, 108); g.stroke(); }) }),
+  new THREE.MeshStandardMaterial({ color: 0x111111 })];
 const led = (hex, i = 3.2) => new THREE.MeshStandardMaterial({ color: hex, emissive: hex, emissiveIntensity: i });
 
 function textTex(w, h, draw) {
@@ -79,37 +84,49 @@ function textTex(w, h, draw) {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 
-// PCB top texture: solder mask, traces, pads, silkscreen
-function pcbTex(wu, du, color, label, sub, pads, seed = 1, lp = [.95, .9]) {
-  const S = 120, w = Math.round(wu * S), h = Math.round(du * S);
+// PCB top texture: copper under solder mask, vias, HASL pads, silkscreen (pin names, section titles)
+function shade(hex, k) { const c = new THREE.Color(hex); c.multiplyScalar(k); return "#" + c.getHexString(); }
+function pcbTex(wu, du, color, label, sub, pads, seed = 1, lp = [.95, .9], texts = []) {
+  const S = 150, w = Math.round(wu * S), h = Math.round(du * S);
   let s = seed; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
   return textTex(w, h, (g) => {
     g.fillStyle = color; g.fillRect(0, 0, w, h);
-    // traces
-    g.lineCap = "round"; g.lineJoin = "round";
-    for (let i = 0; i < 70; i++) {
-      g.strokeStyle = `rgba(255,255,255,${0.05 + rnd() * 0.07})`; g.lineWidth = 2 + rnd() * 3;
+    // copper pour shimmer
+    for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(255,255,255,${rnd() * .025})`; g.fillRect(rnd() * w, rnd() * h, 2, 2); }
+    // traces, routed at 0/45/90 degrees, a bit lighter than the mask (copper under green/teal/black)
+    g.lineCap = "round"; g.lineJoin = "round"; const tc = shade(color, 1.35);
+    for (let i = 0; i < 150; i++) {
+      g.strokeStyle = tc; g.globalAlpha = .55 + rnd() * .3; g.lineWidth = rnd() > .85 ? 6 : 2.2;
       let x = rnd() * w, y = rnd() * h; g.beginPath(); g.moveTo(x, y);
-      for (let k = 0; k < 4; k++) { if (rnd() > .5) x += (rnd() - .5) * w * .5; else y += (rnd() - .5) * h * .5; g.lineTo(x, y); }
-      g.stroke();
-      g.fillStyle = "rgba(220,180,90,.55)"; g.beginPath(); g.arc(x, y, 4, 0, 7); g.fill();
+      for (let k = 0; k < 3; k++) {
+        const L = 20 + rnd() * 140, dir = Math.floor(rnd() * 8) * Math.PI / 4;
+        x += Math.cos(dir) * L; y += Math.sin(dir) * L; g.lineTo(x, y);
+      }
+      g.stroke(); g.globalAlpha = 1;
+      g.fillStyle = shade(color, 1.5); g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill();
+      g.fillStyle = "#b8bcc2"; g.beginPath(); g.arc(x, y, 2.4, 0, 7); g.fill();
     }
-    // pads
+    // pads (tinned, HASL) with pin names
     (pads || []).forEach(p => {
       for (let i = 0; i < p.n; i++) {
-        const px = (p.x + (p.dx || 0) * i) * S, py = (p.z + (p.dz || 0) * i) * S;
-        g.fillStyle = "#e3b356"; g.beginPath(); g.arc(px + w / 2, py + h / 2, 11, 0, 7); g.fill();
-        g.fillStyle = "#2a2a2a"; g.beginPath(); g.arc(px + w / 2, py + h / 2, 5, 0, 7); g.fill();
+        const px = (p.x + (p.dx || 0) * i) * S + w / 2, py = (p.z + (p.dz || 0) * i) * S + h / 2;
+        const gr = g.createRadialGradient(px - 3, py - 3, 1, px, py, 13); gr.addColorStop(0, "#d9dce0"); gr.addColorStop(.6, "#a3a8b0"); gr.addColorStop(1, "#6d727a");
+        g.fillStyle = gr; g.beginPath(); g.arc(px, py, 13, 0, 7); g.fill();
+        if (p.names && p.names[i]) {
+          g.save(); g.fillStyle = "rgba(245,245,245,.88)"; g.font = "700 15px Arial"; g.textAlign = "center"; g.textBaseline = "middle";
+          g.translate(px, py + (p.lab || 1) * 26); if (p.rot) g.rotate(p.rot); g.fillText(p.names[i], 0, 0); g.restore();
+        }
       }
     });
-    // silkscreen
-    g.fillStyle = "rgba(235,235,240,.62)";
+    // silkscreen texts
+    g.fillStyle = "rgba(245,245,245,.9)"; g.textBaseline = "middle";
+    texts.forEach(t => { g.save(); g.font = `${t.wt || 700} ${t.size || 22}px Arial`; g.textAlign = t.al || "center"; g.translate(t.x * w, t.y * h); if (t.rot) g.rotate(t.rot); g.fillText(t.t, 0, 0); g.restore(); });
     if (label) {
-      g.font = `800 ${Math.round(Math.min(h * .15, 92))}px Arial, sans-serif`; g.textAlign = "right"; g.textBaseline = "bottom";
+      g.font = `800 ${Math.round(Math.min(h * .14, 96))}px Arial, sans-serif`; g.textAlign = "right"; g.textBaseline = "bottom";
       g.fillText(label, w * lp[0], h * lp[1]);
     }
-    if (sub) { g.font = `600 ${Math.round(Math.min(h * .08, 52))}px Arial`; g.textAlign = "right"; g.textBaseline = "top"; g.fillText(sub, w * lp[0], h * lp[1] + 6); }
-    g.strokeStyle = "rgba(255,255,255,.6)"; g.lineWidth = 3; g.strokeRect(6, 6, w - 12, h - 12);
+    if (sub) { g.font = `600 ${Math.round(Math.min(h * .065, 40))}px Arial`; g.textAlign = "right"; g.textBaseline = "top"; g.fillText(sub, w * lp[0], h * lp[1] + 6); }
+    g.strokeStyle = "rgba(245,245,245,.7)"; g.lineWidth = 3; g.strokeRect(8, 8, w - 16, h - 16);
   });
 }
 
@@ -134,7 +151,13 @@ function pinRow(parent, n, x0, z0, dx, dz, { down = true, female = false } = {})
   const base = box(dx ? n * P : P, .25, dz ? n * P : P, M.black, x0 + dx * (n - 1) / 2, down ? -T / 2 - .125 : top(.25), z0 + dz * (n - 1) / 2, parent);
   const o = new THREE.Object3D();
   for (let i = 0; i < n; i++) { o.position.set(x0 + dx * i, down ? -T / 2 - .4 : T / 2 + .3, z0 + dz * i); o.updateMatrix(); pins.setMatrixAt(i, o.matrix); }
-  pins.castShadow = true; parent.add(pins); return base;
+  pins.castShadow = true; parent.add(pins);
+  if (down) {                                    // solder joints on the top side
+    const j = new THREE.InstancedMesh(new THREE.ConeGeometry(.085, .09, 12), M.solder, n);
+    for (let i = 0; i < n; i++) { o.position.set(x0 + dx * i, T / 2 + .045, z0 + dz * i); o.updateMatrix(); j.setMatrixAt(i, o.matrix); }
+    parent.add(j);
+  }
+  return base;
 }
 function qfp(parent, s, x, z, label) {
   const c = box(s, .12, s, new THREE.MeshStandardMaterial({ color: 0x1a1a1f, roughness: .55, map: label ? textTex(256, 256, (g) => { g.fillStyle = "#1a1a1f"; g.fillRect(0, 0, 256, 256); g.fillStyle = "rgba(255,255,255,.55)"; g.font = "700 30px Arial"; g.textAlign = "center"; g.fillText(label, 128, 135); g.beginPath(); g.arc(40, 40, 12, 0, 7); g.fillStyle = "#0c0c0f"; g.fill(); }) : null }), x, top(.12), z, parent);
@@ -172,6 +195,17 @@ function usbC(parent, x, z, rot = 0) {
   hole.position.set(0, 0, .38); wrap.add(hole);
   return wrap;
 }
+function usbB(parent, x, z) {
+  const b = new THREE.Mesh(new RoundedBoxGeometry(1.6, 1.1, 1.2, 3, .06), M.silver); b.position.set(x, top(1.1), z); b.castShadow = true; parent.add(b);
+  box(.04, .72, .8, new THREE.MeshBasicMaterial({ color: 0x050505 }), x - .81, top(1.1), z, parent);
+  box(.05, .3, .42, M.white, x - .8, top(1.1), z, parent);
+}
+function dcJack(parent, x, z) {
+  const b = new THREE.Mesh(new RoundedBoxGeometry(1.4, 1.05, .9, 3, .08), M.black); b.position.set(x, top(1.05), z); b.castShadow = true; parent.add(b);
+  const hole = new THREE.Mesh(new THREE.CylinderGeometry(.3, .3, .05, 24), new THREE.MeshBasicMaterial({ color: 0x020202 })); hole.rotation.z = Math.PI / 2; hole.position.set(x - .71, top(1.05), z); parent.add(hole);
+  const pin = new THREE.Mesh(new THREE.CylinderGeometry(.08, .08, .06, 12), M.silver); pin.rotation.z = Math.PI / 2; pin.position.set(x - .72, top(1.05), z); parent.add(pin);
+}
+function reg(parent, x, z) { box(.65, .16, .35, M.chip, x, top(.16), z, parent); box(.6, .04, .25, M.silver, x, T / 2 + .02, z - .28, parent); }
 function microUsb(parent, x, z) { box(.75, .28, .55, M.silver, x, top(.28), z, parent); box(.6, .14, .02, new THREE.MeshBasicMaterial({ color: 0x050505 }), x, top(.28), z + .28, parent); }
 
 // ESP module: pcb + shielded can + antenna
@@ -188,8 +222,9 @@ function espModule(parent, x, z, w, d, label, antennaColor = "#0f0f12") {
     })
   }), 0, top(.08), 0, g);
   const can = box(w * .9, .3, d - ant - .1, new THREE.MeshStandardMaterial({
-    color: 0xd5d9df, metalness: .9, roughness: .38, envMapIntensity: .45, map: textTex(512, Math.round(512 * (d - ant) / (w * .9)), (c, cw, ch) => {
+    color: 0xd5d9df, metalness: .9, roughness: .42, envMapIntensity: .45, map: textTex(512, Math.round(512 * (d - ant) / (w * .9)), (c, cw, ch) => {
       c.fillStyle = "#c9ced6"; c.fillRect(0, 0, cw, ch);
+      for (let i = 0; i < 900; i++) { c.fillStyle = `rgba(${Math.random() > .5 ? "255,255,255" : "70,75,85"},${Math.random() * .12})`; c.fillRect(0, Math.random() * ch, cw, 1); }
       c.fillStyle = "#3a3f47"; c.textAlign = "center";
       c.font = `800 ${Math.round(cw * .09)}px Arial`; c.fillText(label, cw / 2, ch * .32);
       c.font = `600 ${Math.round(cw * .05)}px Arial`; c.fillText("WiFi · Bluetooth", cw / 2, ch * .5);
@@ -198,13 +233,17 @@ function espModule(parent, x, z, w, d, label, antennaColor = "#0f0f12") {
       for (let i = 0; i < 20; i++) c.fillRect(cw * .7 + Math.random() * cw * .18, ch * .72 + Math.random() * cw * .18, 8, 8);
     })
   }), 0, T / 2 + .08 + .15, ant / 2 + .02, g);
+  // castellated pads along the module edges
+  const nP = Math.floor((d - ant) / .127), cp = new THREE.InstancedMesh(new THREE.BoxGeometry(.07, .1, .05), M.gold, nP * 2), o = new THREE.Object3D();
+  for (let i = 0; i < nP; i++) for (let sd = 0; sd < 2; sd++) { o.position.set(sd ? w / 2 : -w / 2, T / 2 + .04, -d / 2 + ant + .08 + i * .127); o.updateMatrix(); cp.setMatrixAt(i * 2 + sd, o.matrix); }
+  g.add(cp);
   return g;
 }
 
-function board({ w, d, color, label, sub, pads, seed, lp }) {
+function board({ w, d, color, label, sub, pads, seed, lp, texts }) {
   const g = new THREE.Group();
   const side = new THREE.MeshStandardMaterial({ color: new THREE.Color(color).multiplyScalar(.6), roughness: .6 });
-  const topMat = new THREE.MeshPhysicalMaterial({ map: pcbTex(w, d, color, label, sub, pads, seed, lp), roughness: .38, clearcoat: .7, clearcoatRoughness: .25 });
+  const topMat = new THREE.MeshPhysicalMaterial({ map: pcbTex(w, d, color, label, sub, pads, seed, lp, texts), roughness: .42, clearcoat: .45, clearcoatRoughness: .3 });
   const pcb = new THREE.Mesh(new THREE.BoxGeometry(w, T, d), [side, side, topMat, side, side, side]);
   pcb.castShadow = true; pcb.receiveShadow = true; g.add(pcb);
   return g;
@@ -215,17 +254,17 @@ const hole = (g, x, z) => { const r = new THREE.Mesh(new THREE.TorusGeometry(.14
 const P = .254;
 // Arduino UNO
 function uno() {
-  const w = 6.86, d = 5.34, g = board({ w, d, color: "#00838c", label: "UNO", sub: "ATmega328P · 16 MHz", seed: 3, lp: [.78, .5] });
-  box(1.6, 1.1, 1.2, M.silver, -w / 2 + .55, top(1.1), -d / 2 + 1.35, g);                   // USB-B
-  box(1.4, 1.05, .9, M.black, -w / 2 + .45, top(1.05), d / 2 - 1.0, g);                     // DC jack
+  const w = 6.86, d = 5.34, g = board({ w, d, color: "#00838c", label: "UNO", sub: "", seed: 3, lp: [.8, .55], texts: [{ t: "DIGITAL (PWM~)", x: .63, y: .17, size: 22 }, { t: "POWER", x: .43, y: .82, size: 20 }, { t: "ANALOG IN", x: .78, y: .82, size: 20 }, { t: "ON", x: .9, y: .32, size: 16 }, { t: "L  TX  RX", x: .49, y: .27, size: 15 }, { t: "ICSP", x: .93, y: .46, size: 15, rot: -Math.PI / 2 }, { t: "RESET", x: .1, y: .09, size: 15 }] });
+  usbB(g, -w / 2 + .55, -d / 2 + 1.35); dcJack(g, -w / 2 + .45, d / 2 - 1.0);
   pinRow(g, 10, -.55, -d / 2 + .2, P, 0, { female: true }); pinRow(g, 8, 2.0, -d / 2 + .2, P, 0, { female: true });
   pinRow(g, 8, .25, d / 2 - .2, P, 0, { female: true }); pinRow(g, 6, 2.3, d / 2 - .2, P, 0, { female: true });
   const dip = box(3.6, .32, .75, new THREE.MeshStandardMaterial({ color: 0x1a1a1f, roughness: .6, map: textTex(512, 108, (c) => { c.fillStyle = "#1a1a1f"; c.fillRect(0, 0, 512, 108); c.fillStyle = "rgba(255,255,255,.6)"; c.font = "700 34px Arial"; c.fillText("ATMEGA328P-PU", 120, 64); }) }), 1.4, top(.32) + .1, 1.0, g);
   const legs = new THREE.InstancedMesh(new THREE.BoxGeometry(.06, .26, .05), M.silver, 28); const o = new THREE.Object3D();
   for (let i = 0; i < 14; i++) for (let sd = 0; sd < 2; sd++) { o.position.set(1.4 - 1.65 + i * P, T / 2 + .13, 1.0 + (sd ? .4 : -.4)); o.updateMatrix(); legs.setMatrixAt(i * 2 + sd, o.matrix); }
   g.add(legs);
-  [[-1.5, 1.85], [-1.0, 1.85]].forEach(([x, z]) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(.3, .3, .62, 24), new THREE.MeshStandardMaterial({ color: 0x9aa3ad, metalness: .8, roughness: .35 })); c.position.set(x, top(.62), z); c.castShadow = true; g.add(c); });
+  [[-1.5, 1.85], [-1.0, 1.85]].forEach(([x, z]) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(.3, .3, .62, 32), capMat()); c.position.set(x, top(.62), z); c.castShadow = true; g.add(c); });
   box(.5, .2, .22, M.silver, -1.2, top(.2), .2, g);                                       // crystal
+  reg(g, -2.0, .9);
   qfp(g, .55, -1.6, -.9, ""); button(g, -2.6, -2.15);
   ledAt(g, 2.7, -1.2, 0x39ff6a, 1.2); ledAt(g, .4, -1.1, 0xffa31a, .8); ledAt(g, .4, -.85, 0xffe066); ledAt(g, .4, -.6, 0xffe066);
   pinRow(g, 3, 2.9, .1, 0, P, { down: false }); pinRow(g, 3, 3.15, .1, 0, P, { down: false });
@@ -235,21 +274,20 @@ function uno() {
 }
 // Arduino MEGA 2560
 function mega() {
-  const w = 10.15, d = 5.33, g = board({ w, d, color: "#00838c", label: "MEGA 2560", sub: "ATmega2560 · 54 I/O", seed: 7, lp: [.5, .62] });
-  box(1.6, 1.1, 1.2, M.silver, -w / 2 + .55, top(1.1), -d / 2 + 1.35, g);
-  box(1.4, 1.05, .9, M.black, -w / 2 + .45, top(1.05), d / 2 - 1.0, g);
+  const w = 10.15, d = 5.33, g = board({ w, d, color: "#00838c", label: "MEGA 2560", sub: "", seed: 7, lp: [.5, .68], texts: [{ t: "PWM", x: .4, y: .17, size: 22 }, { t: "COMMUNICATION", x: .76, y: .17, size: 20 }, { t: "POWER", x: .3, y: .83, size: 20 }, { t: "ANALOG IN", x: .62, y: .83, size: 20 }, { t: "DIGITAL", x: .88, y: .55, size: 20, rot: -Math.PI / 2 }] });
+  usbB(g, -w / 2 + .55, -d / 2 + 1.35); dcJack(g, -w / 2 + .45, d / 2 - 1.0);
   pinRow(g, 18, -1.6, -d / 2 + .2, P, 0, { female: true }); pinRow(g, 8, 3.0, -d / 2 + .2, P, 0, { female: true });
   pinRow(g, 16, -.8, d / 2 - .2, P, 0, { female: true });
   pinRow(g, 18, w / 2 - .45, -2.1, 0, P, { female: true }); pinRow(g, 18, w / 2 - .2, -2.1, 0, P, { female: true });
   qfp(g, 1.45, .6, .2, "ATMEGA2560"); qfp(g, .55, -2.6, -.9, ""); button(g, -3.9, -2.15);
   ledAt(g, 3.2, -1.2, 0x39ff6a, 1); ledAt(g, -1.6, -1.2, 0xffa31a);
-  [[-2.9, 1.85], [-2.4, 1.85]].forEach(([x, z]) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(.3, .3, .62, 24), new THREE.MeshStandardMaterial({ color: 0x9aa3ad, metalness: .8, roughness: .35 })); c.position.set(x, top(.62), z); g.add(c); });
+  [[-2.9, 1.85], [-2.4, 1.85]].forEach(([x, z]) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(.3, .3, .62, 32), capMat()); c.position.set(x, top(.62), z); g.add(c); });
   smd(g, 40, .5, .3, [6, 2.4], 5);
   return g;
 }
 // Arduino Nano
 function nano() {
-  const w = 4.5, d = 1.8, g = board({ w, d, color: "#0f5ea8", label: "NANO", sub: "", seed: 13, pads: [{ n: 15, x: -1.78, z: -.76, dx: P }, { n: 15, x: -1.78, z: .76, dx: P }] });
+  const w = 4.5, d = 1.8, g = board({ w, d, color: "#173f86", label: "NANO", sub: "", seed: 13, lp: [.97, .62], pads: [{ n: 15, x: -1.78, z: -.76, dx: P, lab: 1, names: ["D12","D11","D10","D9","D8","D7","D6","D5","D4","D3","D2","GND","RST","RX0","TX1"] }, { n: 15, x: -1.78, z: .76, dx: P, lab: -1, names: ["D13","3V3","REF","A0","A1","A2","A3","A4","A5","A6","A7","5V","RST","GND","VIN"] }] });
   pinRow(g, 15, -1.78, -.76, P, 0); pinRow(g, 15, -1.78, .76, P, 0);
   microUsb(g, -w / 2 + .3, 0); qfp(g, .72, .55, 0, "328P"); button(g, -.4, 0);
   ledAt(g, 1.55, -.35, 0x39ff6a, .8); ledAt(g, 1.55, .3, 0xff3b3b, .6); smd(g, 14, .6, 0, [2.2, .9], 17);
@@ -257,7 +295,7 @@ function nano() {
 }
 // ESP32 DevKit (WROOM)
 function esp32() {
-  const w = 5.15, d = 2.8, g = board({ w, d, color: "#141418", label: "ESP32", sub: "", seed: 19, lp: [.36, .72], pads: [{ n: 19, x: -2.25, z: -1.25, dx: P }, { n: 19, x: -2.25, z: 1.25, dx: P }] });
+  const w = 5.15, d = 2.8, g = board({ w, d, color: "#141418", label: "ESP32", sub: "", seed: 19, lp: [.33, .7], pads: [{ n: 19, x: -2.25, z: -1.25, dx: P, lab: 1, names: ["3V3","EN","VP","VN","D34","D35","D32","D33","D25","D26","D27","D14","D12","D13","GND","VIN","",""] }, { n: 19, x: -2.25, z: 1.25, dx: P, lab: -1, names: ["GND","D23","D22","TX0","RX0","D21","D19","D18","D5","TX2","RX2","D4","D2","D15","GND","3V3"] }] });
   pinRow(g, 19, -2.25, -1.25, P, 0); pinRow(g, 19, -2.25, 1.25, P, 0);
   const m = espModule(g, .9, 0, 1.8, 2.55, "ESP32-WROOM-32"); m.rotation.y = -Math.PI / 2;
   microUsb(g, -w / 2 + .3, 0); button(g, -1.4, -.6); button(g, -1.4, .6);
@@ -266,7 +304,8 @@ function esp32() {
 }
 // ESP32-S3 DevKitC
 function esp32s3() {
-  const w = 6.3, d = 2.55, g = board({ w, d, color: "#101014", label: "S3", sub: "", seed: 29, lp: [.37, .74], pads: [{ n: 22, x: -2.7, z: -1.12, dx: P }, { n: 22, x: -2.7, z: 1.12, dx: P }] });
+  const w = 6.3, d = 2.55, g = board({ w, d, color: "#101014", label: "ESP32-S3", sub: "", seed: 29, lp: [.47, .72], texts: [{ t: "USB", x: .06, y: .14, size: 18 }, { t: "UART", x: .06, y: .86, size: 18 }, { t: "BOOT", x: .27, y: .25, size: 16 }, { t: "RST", x: .27, y: .75, size: 16 }, { t: "RGB", x: .39, y: .36, size: 16 }],
+    pads: [{ n: 22, x: -2.7, z: -1.12, dx: P, lab: 1, names: ["3V3","3V3","RST","4","5","6","7","15","16","17","18","8","3","46","9","10","11","12","13","14","5V","G"] }, { n: 22, x: -2.7, z: 1.12, dx: P, lab: -1, names: ["G","TX","RX","1","2","42","41","40","39","38","37","36","35","0","45","48","47","21","20","19","G","G"] }] });
   pinRow(g, 22, -2.7, -1.12, P, 0); pinRow(g, 22, -2.7, 1.12, P, 0);
   const m = espModule(g, 1.5, 0, 1.8, 2.55, "ESP32-S3-WROOM-1"); m.rotation.y = -Math.PI / 2;
   usbC(g, -w / 2 + .38, -.5, -Math.PI / 2); usbC(g, -w / 2 + .38, .5, -Math.PI / 2);
@@ -280,7 +319,7 @@ function esp32s3() {
 }
 // ESP32-C3 SuperMini
 function c3() {
-  const w = 2.25, d = 1.8, g = board({ w, d, color: "#121216", label: "C3", sub: "", seed: 37, pads: [{ n: 8, x: -.9, z: -.76, dx: P }, { n: 8, x: -.9, z: .76, dx: P }] });
+  const w = 2.25, d = 1.8, g = board({ w, d, color: "#121216", label: "C3", sub: "", seed: 37, pads: [{ n: 8, x: -.9, z: -.76, dx: P, lab: 1, names: ["5V","G","3V3","4","3","2","1","0"] }, { n: 8, x: -.9, z: .76, dx: P, lab: -1, names: ["5","6","7","8","9","10","20","21"] }] });
   pinRow(g, 8, -.9, -.76, P, 0); pinRow(g, 8, -.9, .76, P, 0);
   usbC(g, -w / 2 + .35, 0, -Math.PI / 2); qfp(g, .5, .15, 0, "C3");
   box(.5, .1, .2, new THREE.MeshStandardMaterial({ color: 0x9fa6b0, roughness: .4 }), .85, top(.1), 0, g);
@@ -289,7 +328,7 @@ function c3() {
 }
 // NodeMCU ESP8266
 function nodemcu() {
-  const w = 4.9, d = 2.6, g = board({ w, d, color: "#161619", label: "NodeMCU", sub: "", seed: 41, lp: [.5, .74], pads: [{ n: 15, x: -1.78, z: -1.15, dx: P }, { n: 15, x: -1.78, z: 1.15, dx: P }] });
+  const w = 4.9, d = 2.6, g = board({ w, d, color: "#161619", label: "NodeMCU", sub: "", seed: 41, lp: [.5, .74], pads: [{ n: 15, x: -1.78, z: -1.15, dx: P, lab: 1, names: ["A0","RSV","RSV","SD3","SD2","SD1","CMD","SD0","CLK","GND","3V3","EN","RST","GND","VIN"] }, { n: 15, x: -1.78, z: 1.15, dx: P, lab: -1, names: ["D0","D1","D2","D3","D4","3V3","GND","D5","D6","D7","D8","RX","TX","GND","3V3"] }] });
   pinRow(g, 15, -1.78, -1.15, P, 0); pinRow(g, 15, -1.78, 1.15, P, 0);
   const m = espModule(g, 1.25, 0, 1.6, 2.4, "ESP-12F"); m.rotation.y = -Math.PI / 2;
   microUsb(g, -w / 2 + .3, 0); box(.85, .14, .45, M.chip, -1.1, top(.14), 0, g); button(g, -1.9, -.75); button(g, -1.9, .75);
@@ -298,7 +337,7 @@ function nodemcu() {
 }
 // Wemos D1 mini
 function d1() {
-  const w = 3.45, d = 2.56, g = board({ w, d, color: "#1b4fd1", label: "D1 mini", sub: "", seed: 47, lp: [.97, .97], pads: [{ n: 8, x: -.9, z: -1.1, dx: P }, { n: 8, x: -.9, z: 1.1, dx: P }] });
+  const w = 3.45, d = 2.56, g = board({ w, d, color: "#1b4fd1", label: "D1 mini", sub: "", seed: 47, lp: [.97, .9], pads: [{ n: 8, x: -.9, z: -1.1, dx: P, lab: 1, names: ["RST","A0","D0","D5","D6","D7","D8","3V3"] }, { n: 8, x: -.9, z: 1.1, dx: P, lab: -1, names: ["TX","RX","D1","D2","D3","D4","G","5V"] }] });
   pinRow(g, 8, -.9, -1.1, P, 0); pinRow(g, 8, -.9, 1.1, P, 0);
   const m = espModule(g, .55, 0, 1.6, 2.4, "ESP-12F"); m.rotation.y = -Math.PI / 2;
   microUsb(g, -w / 2 + .3, .3); box(.6, .14, .4, M.chip, -1.0, top(.14), -.4, g); button(g, -1.3, .85);
@@ -364,7 +403,8 @@ stream(B.uno, B.mega, 1.6, streamCols[0], 7); stream(B.c3, B.s3, 1.0, streamCols
 /* ---------- render ---------- */
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
-composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), .55, .45, .92));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), .5, .4, .97));
+composer.addPass(new BokehPass(scene, camera, { focus: camera.position.distanceTo(new THREE.Vector3(.2, 1.4, .3)), aperture: .00025, maxblur: .0025 }));
 composer.addPass(new OutputPass());
 composer.render();
 requestAnimationFrame(() => { composer.render(); window.__done = true; });

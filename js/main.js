@@ -2266,7 +2266,7 @@ ${message()}`);
     const DEMO = "https://vpauk81.github.io/WEBWORKS/demos/";
     // img — путь к скриншоту проекта (например "images/projects/autoservice.jpg"); пусто — анимированная иллюстрация
     const P = [
-      { key: "esp32", name: "ESP32 Firmware Studio", url: "https://luminous-profiterole.netlify.app/", g: ["#0b3b37", "#3ee6b4"], live: true, img: "images/projects/boards-3d.jpg", pos: "50% 55%" },
+      { key: "esp32", name: "ESP32 Firmware Studio", url: "https://luminous-profiterole.netlify.app/", g: ["#0b3b37", "#3ee6b4"], live: true, img: "images/projects/boards-3d.jpg?v=2", pos: "50% 55%" },
       { key: "autoservice", name: "AutoService", url: DEMO + "autoservice/index.html", g: ["#0f2a6b", "#38bdf8"], img: "images/projects/autoservice.jpg", pos: "50% 40%" },
       { key: "barbershop", name: "Crown & Blade", url: DEMO + "barbershop/index.html", g: ["#2e1d0c", "#f59e0b"], img: "images/projects/barbershop.jpg", pos: "50% 55%" },
       { key: "electronics", name: "VoltForge", url: DEMO + "electronics/index.html", g: ["#24205e", "#a78bfa"], img: "images/projects/electronics.jpg", pos: "50% 50%" },

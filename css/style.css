@@ -2400,8 +2400,3 @@ html.lite .pf-play::before, html.lite .pf-cover__chips span, html.lite .hero__fl
 html.lite .pf-cover:hover .pf-cover__chips span { transition: none; }
 html.lite .g3d__stage::before { display: none; }
 html.lite .st-ring { display: none; }
-
-/* ---------- Форма заявки ---------- */
-.calc__order { width: 100%; justify-content: center; margin-bottom: 14px; }
-.order-via { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; }
-.order-via .form__label { width: 100%; margin: 0; }

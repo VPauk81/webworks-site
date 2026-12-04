@@ -400,67 +400,6 @@
     return json;
   }
 
-  /* ---------- Заявка → Google Таблица «Заявки» (та же, что у сайта WEBWORKS) ----------
-     Тот же Google Apps Script: строка в таблице, номер заявки, статусы и письма клиенту.
-     Чтобы было видно, откуда заявка, в конец описания добавляется пометка сайта. */
-  const ORDER_URL = "https://script.google.com/macros/s/AKfycbxcdVTHhxzfBV_wGtIFaM089sVgyTaMsQl_28nspfn6khEd59jac_ONeplNrmmbtZFY8g/exec";
-  const orderModal = $("#orderModal"), orderForm = $("#orderForm"), orderNote = $("#orderNote");
-  const openOrder = (prefill) => {
-    setNote(orderNote, "");
-    const msg = orderForm.elements.message;
-    if (prefill && !msg.value.trim()) msg.value = prefill;
-    openModal(orderModal);
-  };
-  document.addEventListener("click", e => {
-    const a = e.target.closest("[data-open-order]");
-    if (!a) return;
-    e.preventDefault();
-    openOrder();
-  });
-  orderForm.addEventListener("submit", async e => {
-    e.preventDefault();
-    const f = orderForm.elements;
-    if (f.website.value) return;                                   // ловушка для ботов
-    const name = f.name.value.trim(), email = f.email.value.trim(), phone = f.phone.value.trim();
-    const text = f.message.value.trim();
-    if (name.length < 2) return setNote(orderNote, t("of.errName"), true);
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return setNote(orderNote, t("of.errEmail"), true);
-    const digits = phone.replace(/\D/g, "").length;
-    if (phone && (!/^[+0-9 ()\-.]+$/.test(phone) || digits < 5 || digits > 20)) return setNote(orderNote, t("of.errPhone"), true);
-    if (text.length < 10) return setNote(orderNote, t("of.errMsg"), true);
-    if (!f.consent.checked) return setNote(orderNote, t("of.errConsent"), true);
-
-    const site = location.hostname && location.hostname !== "localhost" ? location.hostname : "webworks-site";
-    const body = new URLSearchParams();
-    body.append("data", JSON.stringify({
-      name, email, phone,
-      whatsapp: f.whatsapp.checked, viber: f.viber.checked, telegram: f.telegram.checked,
-      message: `${text}\n\n— ${site} (WebWorks: портфолио и отзывы)`,
-      language: I18N.lang
-    }));
-    const btn = orderForm.querySelector("button[type=submit]");
-    btn.disabled = true;
-    setNote(orderNote, t("of.sending"));
-    const aborter = new AbortController(), timer = setTimeout(() => aborter.abort(), 25000);
-    try {
-      const res = await fetch(ORDER_URL, { method: "POST", body, signal: aborter.signal });
-      const ans = res.ok ? await res.json() : null;
-      if (ans && ans.status === "ok") {
-        orderForm.reset();
-        setNote(orderNote, t("of.ok", { id: ans.orderID ? "№ " + ans.orderID : "" }).replace("  ", " "));
-        setTimeout(closeModals, 4000);
-      } else if (ans && /^email/.test(ans.code || "")) setNote(orderNote, t("of.errEmail"), true);
-      else if (ans && /^phone/.test(ans.code || "")) setNote(orderNote, t("of.errPhone"), true);
-      else if (ans && /rate|limit|too_many|busy/.test(ans.code || "")) setNote(orderNote, t("of.errLimit"), true);
-      else setNote(orderNote, t("of.errSend"), true);
-    } catch {
-      setNote(orderNote, t("of.errSend"), true);
-    } finally {
-      clearTimeout(timer);
-      btn.disabled = false;
-    }
-  });
-
   /* ---------- Reviews ---------- */
   const reviewsList = $("#reviewsList"), moreBtn = $("#moreReviews");
   const PAGE = 6;
@@ -2071,7 +2010,7 @@
     };
     root.querySelector("[data-order-calc]")?.addEventListener("click", () => {
       trackSend("form");
-      openOrder(`${t("of.calcIntro")}
+      if (window.WWInquiry) WWInquiry.open(`${WWInquiry.calcIntro()}
 ${message()}`);
     });
     root.querySelector(".calc__send").addEventListener("click", async e => {

@@ -2473,7 +2473,7 @@ html.light .calc__cost-sum b { background: linear-gradient(90deg, #1b1340, #4a7a
 @media (max-width: 600px) { .g3d__hint { font-size: 16.5px; line-height: 1.45; padding: 0 8px; } }
 
 /* карточки галереи: подпись «Сайт салона красоты» и «Открыть ↗» крупнее и светлее */
-.g3d__info small { font-size: 15px; color: #b4b4c2; letter-spacing: .01em; }
+.g3d__info small { font-size: 17px; font-weight: 600; line-height: 1.3; color: #c9c9d6; letter-spacing: .01em; }
 .g3d__open { font-size: 15px; }
 .g3d__badge { font-size: 12px; padding: 5px 11px; }
-@media (max-width: 600px) { .g3d__info small { font-size: 15.5px; } .g3d__open { font-size: 15.5px; } }
+@media (max-width: 600px) { .g3d__info small { font-size: 17.5px; } .g3d__open { font-size: 16px; } }

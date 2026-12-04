@@ -1,0 +1,9 @@
+# GitHub Pages: эти файлы остаются в репозитории, но НЕ публикуются на сайте
+exclude:
+  - admin.html
+  - js/admin.js
+  - server.py
+  - render.yaml
+  - README.md
+  - "Запуск сайта.bat"
+  - efekty

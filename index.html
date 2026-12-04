@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700;800&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=103">
+  <link rel="stylesheet" href="css/style.css?v=104">
   <link rel="stylesheet" href="css/inquiry.css?v=3">
   <link rel="icon" id="favicon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230b0b10'/><text x='50' y='66' font-size='48' font-family='Arial' font-weight='900' fill='%23b8ff5c' text-anchor='middle'>W</text></svg>">
 </head>
@@ -93,8 +93,8 @@
     <a href="#top" class="logo"><i class="logo__mark" data-emblem></i>Web<span>Works</span></a>
     <nav class="nav" id="nav">
       <a href="#portfolio" data-i18n="nav.portfolio">Портфолио</a>
-      <a href="#reviews" data-i18n="nav.reviews">Отзывы</a>
       <a href="#calc" data-i18n="nav.calc">Стоимость</a>
+      <a href="#reviews" data-i18n="nav.reviews">Отзывы</a>
       <a href="#contact" class="nav__cta" data-i18n="nav.write">Написать</a>
     </nav>
     <div class="lang" id="lang">
@@ -359,34 +359,35 @@
       </div>
     </section>
 
-    <!-- Reviews -->
-    <section class="section" id="reviews">
-      <div class="container">
-        <div class="section__head">
-          <div>
-            <p class="eyebrow reveal" data-scramble data-i18n="rev.eyebrow">03 — Отзывы</p>
-            <h2 class="section__title reveal" data-i18n-html="rev.title">Что говорят <span class="accent">клиенты</span></h2>
-          </div>
-          <div class="reviews__summary reveal">
-            <div class="reviews__score">
-              <b id="avgRating">—</b>
-              <div><div class="stars" id="avgStars"></div><small id="reviewsCount">Пока нет отзывов</small></div>
-            </div>
-            <button class="btn btn--primary magnetic" data-open-review><span data-i18n="btn.review">Оставить отзыв</span></button>
-          </div>
-        </div>
-        <div class="reviews" id="reviewsList"></div>
-        <div class="reviews__more"><button class="btn btn--ghost" id="moreReviews" hidden><span data-i18n="rev.more">Показать ещё</span></button></div>
-      </div>
-    </section>
 
 
     <!-- Calc: конструктор проекта (без цен) -->
-    <section class="section calc" id="calc">
+    <section class="section calc calc--collapsed" id="calc">
+      <div class="story__stage cx-stage is-collapsed" id="calcStage">
+        <div class="pf-cover st-cover cx-cover" id="calcCover" role="button" tabindex="0" aria-label="Открыть: соберите свой проект" data-i18n-aria="cx.aria">
+          <div class="pf-cover__grid" aria-hidden="true"></div>
+          <div class="pf-cover__chips" aria-hidden="true">
+            <span style="--x:4%;--y:14%;--d:0s">🚀 <i data-i18n="cx.c1">Тип сайта</i></span>
+            <span style="--x:74%;--y:14%;--d:-2s">📄 <i data-i18n="cx.c2">Страницы</i></span>
+            <span style="--x:77%;--y:82%;--d:-4s">🌍 <i data-i18n="cx.c3">Языки</i></span>
+            <span style="--x:4%;--y:82%;--d:-1s">💶 <i data-i18n="cx.c4">Цена сразу</i></span>
+          </div>
+          <div class="pf-cover__center">
+            <span class="pf-play" aria-hidden="true">
+              <svg class="pf-play__ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/></svg>
+              <svg class="pf-play__icon" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3 class="pf-cover__title" data-i18n-html="cx.title">Соберите свой <em>проект</em></h3>
+            <p class="pf-cover__sub" data-i18n="cx.sub">Выберите тип сайта, страницы и функции — цена и срок посчитаются сразу</p>
+            <p class="pf-cover__hint"><span class="only-mouse" data-i18n="cx.hintMouse">Нажмите, чтобы открыть</span><span class="only-touch" data-i18n="pf.hintTouch">Нажмите, чтобы открыть</span></p>
+          </div>
+        </div>
+        <button class="browser__close st-close" id="calcClose" type="button" data-i18n="pf.close">✕ Свернуть</button>
+        <div class="story__body cx-body" id="calcBody">
       <div class="container">
         <div class="section__head">
           <div>
-            <p class="eyebrow reveal" data-scramble data-i18n="calc.eyebrow">04 — Ваш проект</p>
+            <p class="eyebrow reveal" data-scramble data-i18n="calc.eyebrow">03 — Ваш проект</p>
             <h2 class="section__title reveal" data-i18n-html="calc.title">Соберите свой <span class="accent">проект</span></h2>
           </div>
         </div>
@@ -444,6 +445,8 @@
           </aside>
         </div>
       </div>
+        </div>
+      </div>
     </section>
 
     <!-- Own: домен и доступы у клиента, поддержка — по желанию и без привязки -->
@@ -472,6 +475,27 @@
             <a class="btn btn--primary magnetic" id="ownBtn" href="https://wa.me/48786946055" target="_blank" rel="noopener"><span data-i18n="own.btn">Обсудить поддержку</span> ↗</a>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow reveal" data-scramble data-i18n="rev.eyebrow">04 — Отзывы</p>
+            <h2 class="section__title reveal" data-i18n-html="rev.title">Что говорят <span class="accent">клиенты</span></h2>
+          </div>
+          <div class="reviews__summary reveal">
+            <div class="reviews__score">
+              <b id="avgRating">—</b>
+              <div><div class="stars" id="avgStars"></div><small id="reviewsCount">Пока нет отзывов</small></div>
+            </div>
+            <button class="btn btn--primary magnetic" data-open-review><span data-i18n="btn.review">Оставить отзыв</span></button>
+          </div>
+        </div>
+        <div class="reviews" id="reviewsList"></div>
+        <div class="reviews__more"><button class="btn btn--ghost" id="moreReviews" hidden><span data-i18n="rev.more">Показать ещё</span></button></div>
       </div>
     </section>
 
@@ -694,9 +718,9 @@
   <script src="js/i18n-extra.js?v=2"></script>
   <script src="js/i18n-extra2.js?v=3"></script>
   <script src="js/i18n-extra3.js?v=1"></script>
-  <script src="js/i18n-extra4.js?v=11"></script>
+  <script src="js/i18n-extra4.js?v=12"></script>
   <script src="js/inquiry.js?v=3"></script>
   <script src="js/emblems.js?v=18"></script>
-  <script src="js/main.js?v=101"></script>
+  <script src="js/main.js?v=102"></script>
 </body>
 </html>

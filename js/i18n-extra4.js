@@ -109,3 +109,15 @@ I18N.add({
   it: { "pr.inline": "Prezzo indicativo", "pr.details": "Calcolo dettagliato" },
   es: { "pr.inline": "Precio aproximado", "pr.details": "Cálculo detallado" }
 });
+
+/* «Ваш проект» свёрнут в карточку; нумерация разделов после переноса «Отзывов» */
+I18N.add({
+  ru: { "calc.eyebrow": "03 — Ваш проект", "rev.eyebrow": "04 — Отзывы", "cx.title": "Соберите свой <em>проект</em>", "cx.sub": "Выберите тип сайта, страницы и функции — цена и срок посчитаются сразу", "cx.aria": "Открыть: соберите свой проект", "cx.hintMouse": "Нажмите, чтобы открыть", "cx.c1": "Тип сайта", "cx.c2": "Страницы", "cx.c3": "Языки", "cx.c4": "Цена сразу" },
+  en: { "calc.eyebrow": "03 — Your project", "rev.eyebrow": "04 — Reviews", "cx.title": "Build your <em>project</em>", "cx.sub": "Pick the site type, pages and features — price and timeline are calculated instantly", "cx.aria": "Open: build your project", "cx.hintMouse": "Click to open", "cx.c1": "Site type", "cx.c2": "Pages", "cx.c3": "Languages", "cx.c4": "Instant price" },
+  pl: { "calc.eyebrow": "03 — Twój projekt", "rev.eyebrow": "04 — Opinie", "cx.title": "Zbuduj swój <em>projekt</em>", "cx.sub": "Wybierz typ strony, podstrony i funkcje — cena i termin policzą się od razu", "cx.aria": "Otwórz: zbuduj swój projekt", "cx.hintMouse": "Kliknij, aby otworzyć", "cx.c1": "Typ strony", "cx.c2": "Podstrony", "cx.c3": "Języki", "cx.c4": "Cena od razu" },
+  de: { "calc.eyebrow": "03 — Ihr Projekt", "rev.eyebrow": "04 — Bewertungen", "cx.title": "Stellen Sie Ihr <em>Projekt</em> zusammen", "cx.sub": "Website-Typ, Seiten und Funktionen wählen — Preis und Dauer werden sofort berechnet", "cx.aria": "Öffnen: Projekt zusammenstellen", "cx.hintMouse": "Zum Öffnen klicken", "cx.c1": "Website-Typ", "cx.c2": "Seiten", "cx.c3": "Sprachen", "cx.c4": "Preis sofort" },
+  fr: { "calc.eyebrow": "03 — Votre projet", "rev.eyebrow": "04 — Avis", "cx.title": "Composez votre <em>projet</em>", "cx.sub": "Choisissez le type de site, les pages et les fonctions — prix et délai calculés aussitôt", "cx.aria": "Ouvrir : composez votre projet", "cx.hintMouse": "Cliquez pour ouvrir", "cx.c1": "Type de site", "cx.c2": "Pages", "cx.c3": "Langues", "cx.c4": "Prix immédiat" },
+  it: { "calc.eyebrow": "03 — Il tuo progetto", "rev.eyebrow": "04 — Recensioni", "cx.title": "Componi il tuo <em>progetto</em>", "cx.sub": "Scegli tipo di sito, pagine e funzioni — prezzo e tempi calcolati subito", "cx.aria": "Apri: componi il tuo progetto", "cx.hintMouse": "Clicca per aprire", "cx.c1": "Tipo di sito", "cx.c2": "Pagine", "cx.c3": "Lingue", "cx.c4": "Prezzo subito" },
+  es: { "calc.eyebrow": "03 — Tu proyecto", "rev.eyebrow": "04 — Reseñas", "cx.title": "Arma tu <em>proyecto</em>", "cx.sub": "Elige el tipo de web, páginas y funciones — precio y plazo se calculan al instante", "cx.aria": "Abrir: arma tu proyecto", "cx.hintMouse": "Haz clic para abrir", "cx.c1": "Tipo de web", "cx.c2": "Páginas", "cx.c3": "Idiomas", "cx.c4": "Precio al instante" }
+});
+

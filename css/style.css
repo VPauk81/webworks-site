@@ -2434,3 +2434,11 @@ html.lite .st-ring { display: none; }
   background: linear-gradient(90deg, #fff, var(--accent) 60%, #5cffc8); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .calc__cost.bump b { animation: calcBump .45s var(--ease); display: inline-block; }
 html.light .calc__cost-sum b { background: linear-gradient(90deg, #1b1340, #4a7a10); -webkit-background-clip: text; background-clip: text; }
+
+/* ===== «Ваш проект»: карточка, раскрывается как «Процесс» ===== */
+.calc.calc--collapsed { padding: clamp(24px, 4vw, 52px) 0; }
+.cx-stage { position: relative; }
+.cx-stage.is-collapsed .cx-body { display: none; }
+.cx-cover { position: absolute; z-index: 5; }
+.cx-stage.is-open { min-height: 0; }
+

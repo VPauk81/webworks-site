@@ -1923,6 +1923,68 @@
     steps.forEach(st => { st.tabIndex = 0; st.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); st.click(); } }); });
   })();
 
+  /* ---------- «Ваш проект»: свёрнут в карточку, раскрывается так же, как «Процесс» ---------- */
+  (function initCalcFold() {
+    const sec = $("#calc"), stageEl = $("#calcStage"), bodyEl = $("#calcBody"), cover = $("#calcCover"), closeBtn = $("#calcClose");
+    if (!stageEl || !cover) return;
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    let busy = false, isOpen = false;
+    const ringAt = (x, y, from, to, dur, easing) => {
+      const ring = document.createElement("i");
+      ring.className = "st-ring"; ring.style.left = x + "px"; ring.style.top = y + "px";
+      stageEl.appendChild(ring);
+      ring.animate([{ transform: `translate(-50%,-50%) scale(${from})`, opacity: from < 1 ? .95 : 0 }, { transform: `translate(-50%,-50%) scale(${to})`, opacity: to < 1 ? .9 : 0 }],
+        { duration: dur, delay: from < 1 ? 200 : 0, easing, fill: "both" }).finished.then(() => ring.remove(), () => ring.remove());
+    };
+    const open = async (x, y, scroll = true) => {
+      if (busy || isOpen) return;
+      busy = true;
+      const cr = cover.getBoundingClientRect(), sr = stageEl.getBoundingClientRect();
+      if (scroll) scrollTo({ top: sr.top + scrollY - 80, behavior: reduceMotion ? "auto" : "smooth" });
+      if (!reduceMotion) spinWin(cover, false, "translateX(-50%) ");
+      stageEl.classList.remove("is-collapsed"); stageEl.classList.add("is-open"); sec.classList.remove("calc--collapsed");
+      isOpen = true;
+      if (!reduceMotion) {
+        bodyEl.animate([{ opacity: 0, transform: "perspective(1500px) rotateY(-70deg) translateY(30px) scale(.94)" }, { opacity: 1, transform: "none" }],
+          { duration: 1000, delay: 650, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" });
+        const cx = x == null ? cr.left + cr.width / 2 : x, cy = y == null ? cr.top + cr.height / 2 : y;
+        ringAt(cx - sr.left, cy - sr.top, .15, Math.max(8, innerWidth / 70), 1100, "cubic-bezier(.15,.7,.25,1)");
+        setTimeout(() => { if (fxBurst) fxBurst(cx, cy); }, 380);
+      }
+      await wait(reduceMotion ? 50 : 1200);
+      busy = false;
+    };
+    const close = async () => {
+      if (busy || !isOpen) return;
+      busy = true;
+      const cr = cover.getBoundingClientRect(), sr = stageEl.getBoundingClientRect();
+      stageEl.classList.remove("is-open"); isOpen = false;
+      if (!reduceMotion) {
+        ringAt(cr.left + cr.width / 2 - sr.left, cr.top + cr.height / 2 - sr.top, Math.max(8, innerWidth / 70), .2, 700, "cubic-bezier(.6,0,.3,1)");
+        const back = spinWin(cover, true, "translateX(-50%) ");
+        await bodyEl.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "perspective(1500px) rotateY(70deg) translateY(30px) scale(.94)" }],
+          { duration: 650, easing: "cubic-bezier(.6,0,.4,1)", fill: "forwards" }).finished.catch(() => {});
+        await back;
+      }
+      stageEl.classList.add("is-collapsed"); sec.classList.add("calc--collapsed");
+      bodyEl.getAnimations().forEach(an => an.cancel());
+      const top = stageEl.getBoundingClientRect().top;
+      if (top < 0 || top > innerHeight - 200) scrollTo({ top: top + scrollY - 140, behavior: reduceMotion ? "auto" : "smooth" });
+      busy = false;
+    };
+    cover.addEventListener("click", e => open(e.clientX, e.clientY));
+    cover.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } });
+    closeBtn.addEventListener("click", close);
+    addEventListener("keydown", e => { if (e.key === "Escape" && isOpen && !$(".modal.open")) close(); });
+    // пункт меню «Стоимость» и ссылки #calc — сразу открывают конструктор
+    document.addEventListener("click", e => {
+      const a = e.target.closest('a[href="#calc"]');
+      if (!a) return;
+      e.preventDefault(); open(null, null, true);
+    });
+    if (location.hash === "#calc") open(null, null, true);
+  })();
+
   /* =========================================================
      3) КОНСТРУКТОР ПРОЕКТА — без цен: срок, масштаб и бриф
      ========================================================= */

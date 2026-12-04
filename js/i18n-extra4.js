@@ -98,3 +98,14 @@ I18N.add({
   it: { "ask.more": "Altre domande ▾", "ask.less": "Nascondi domande ▴" },
   es: { "ask.more": "Más preguntas ▾", "ask.less": "Ocultar preguntas ▴" }
 });
+
+/* Калькулятор: цена видна сразу */
+I18N.add({
+  ru: { "pr.inline": "Ориентировочная цена", "pr.details": "Подробный расчёт" },
+  en: { "pr.inline": "Approximate price", "pr.details": "Detailed breakdown" },
+  pl: { "pr.inline": "Orientacyjna cena", "pr.details": "Szczegółowa wycena" },
+  de: { "pr.inline": "Ungefährer Preis", "pr.details": "Detaillierte Berechnung" },
+  fr: { "pr.inline": "Prix indicatif", "pr.details": "Calcul détaillé" },
+  it: { "pr.inline": "Prezzo indicativo", "pr.details": "Calcolo dettagliato" },
+  es: { "pr.inline": "Precio aproximado", "pr.details": "Cálculo detallado" }
+});

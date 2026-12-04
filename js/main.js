@@ -1968,6 +1968,7 @@
     };
 
     let shown = 0, animRaf = 0, safety = 0;
+    let showCost = () => {};                             // цена в калькуляторе — функция задаётся ниже, вместе с ценами
     const render = () => {
       const r = compute();
       $("#calcPagesOut").textContent = st.pages;
@@ -1990,6 +1991,7 @@
       animRaf = requestAnimationFrame(step);
       safety = setTimeout(() => { cancelAnimationFrame(animRaf); shown = to; totalEl.textContent = to; }, 600);
       priceBox.classList.remove("bump"); void priceBox.offsetWidth; priceBox.classList.add("bump");
+      showCost();
     };
 
     typesBox.addEventListener("click", e => {
@@ -2074,6 +2076,7 @@ ${message()}`);
       PRICE.urgent = (Number(p.urgent) || 0) / 100;
       if (p.rates) { CUR.PLN.rate = p.rates.PLN; CUR.USD.rate = p.rates.USD; }
       if (priceModal.classList.contains("open")) renderPrice();
+      showCost();
     }).catch(() => {});
     // новые цены из кабинета видны сразу: при открытии окна, при возврате на вкладку и раз в 30 секунд
     setTimeout(loadPrices, 0);
@@ -2124,13 +2127,30 @@ ${message()}`);
       } catch (e) {}
     };
     trackSend = (ch) => track("send", ch);
+
+    // цена сразу видна в калькуляторе и меняется при любом выборе; валюта — переключателем рядом
+    const costEl = $("#calcCost"), costBox = root.querySelector(".calc__cost"), curBox = $("#calcCur");
+    let costShown = null;
+    showCost = () => {
+      if (!costEl) return;
+      $$("[data-ccur]", curBox).forEach(b => b.classList.toggle("active", b.dataset.ccur === cur));
+      const txt = money(quote().sum);
+      if (txt === costShown) return;
+      costShown = txt; costEl.textContent = txt;
+      costBox.classList.remove("bump"); void costBox.offsetWidth; costBox.classList.add("bump");
+    };
+    const setCur = (c) => {
+      cur = c;
+      try { localStorage.setItem("ww_cur", cur); } catch (err) {}
+      showCost();
+      if (priceModal.classList.contains("open")) renderPrice();
+    };
+    if (curBox) curBox.addEventListener("click", e => { const b = e.target.closest("[data-ccur]"); if (b) setCur(b.dataset.ccur); });
     $("#priceBtn").addEventListener("click", () => { renderPrice(); openModal(priceModal); loadPrices().then(() => track("price")); });
     $("#priceCur").addEventListener("click", e => {
       const b = e.target.closest("[data-cur]");
       if (!b) return;
-      cur = b.dataset.cur;
-      try { localStorage.setItem("ww_cur", cur); } catch (err) {}
-      renderPrice();
+      setCur(b.dataset.cur);
     });
     $("#priceSend").addEventListener("click", () => {
       const msg = message() + "\n" + t("pr.msg", { price: money(quote().sum) });

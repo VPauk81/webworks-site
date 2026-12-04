@@ -7,6 +7,16 @@
   addEventListener("load", toTop);
   addEventListener("pageshow", e => { if (e.persisted) toTop(); }); // возврат кнопкой «Назад»
 
+  /* ---------- Номер визита (случайный, живёт пока открыта вкладка): общий с портфолио WEBWORKS,
+     чтобы в его таблице посетитель был одной строкой — и примеры из галереи, и окно портфолио ---------- */
+  const WW_VISIT = (() => {
+    try {
+      let v = JSON.parse(sessionStorage.getItem("ww_visit") || "null");
+      if (!v || !v.id) { v = { id: "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10), sent: {} }; sessionStorage.setItem("ww_visit", JSON.stringify(v)); }
+      return v.id;
+    } catch (e) { return ""; }
+  })();
+
   /* ---------- Перевод: тексты берутся из js/i18n.js ---------- */
   const t = (key, vars) => I18N.t(key, vars);
   I18N.apply();
@@ -1168,7 +1178,7 @@
     const pfUrl = (tail = "") => {
       const hi = tail.indexOf("#"), hash = hi >= 0 ? tail.slice(hi) : "";
       const path = (hi >= 0 ? tail.slice(0, hi) : tail).replace(/\?.*$/, "");
-      return `${PF_BASE}${I18N.lang}/${path}?lang=${I18N.lang}&from=site${hash}`;
+      return `${PF_BASE}${I18N.lang}/${path}?lang=${I18N.lang}&from=site${WW_VISIT ? "&vid=" + WW_VISIT : ""}${hash}`;
     };
     let URL_TEXT = `vpauk81.github.io/WEBWORKS/${I18N.lang}`;
     urlEl.textContent = t("pf.urlIdle");
@@ -2449,6 +2459,31 @@ ${message()}`);
     const n = P.length;
     let idx = 0, pos = 0, target = 0, vel = 0, raf = 0, drag = null, swiped = false;
 
+    // статистика: какой пример открыли — в таблицу WEBWORKS (лист Visits, столбец «Смотрели примеры»).
+    // Только с живого адреса, без имени и IP; каждый пример — один раз за визит; ошибка сети сайту не мешает
+    const trackDemo = (url) => {
+      try {
+        const m = String(url).match(/\/demos\/([a-z-]+)\//), demo = m ? m[1] : /netlify\.app/.test(url) ? "live" : "";
+        if (!demo || location.hostname !== "vpauk81.github.io" || navigator.webdriver || /Headless|Lighthouse/i.test(navigator.userAgent)) return;
+        let v = null;
+        try { v = JSON.parse(sessionStorage.getItem("ww_visit") || "null"); } catch (e) {}
+        if (!v || !v.id) v = { id: WW_VISIT || "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10), sent: {} };
+        v.sent = v.sent || {};
+        if (v.sent["demo:" + demo]) return;
+        v.sent["demo:" + demo] = 1;
+        try { sessionStorage.setItem("ww_visit", JSON.stringify(v)); } catch (e) {}
+        const data = { type: "visit", event: "demo_view", demo, visitId: v.id, siteLang: I18N.lang,
+          browserLang: navigator.language || "", referrer: document.referrer || "", pageUrl: location.href,
+          utmSource: "", utmMedium: "", utmCampaign: "", timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+          screen: screen.width + "x" + screen.height, device: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "mobile" : "desktop",
+          userAgent: navigator.userAgent };
+        const body = new URLSearchParams(); body.append("data", JSON.stringify(data));
+        fetch("https://script.google.com/macros/s/AKfycbxcdVTHhxzfBV_wGtIFaM089sVgyTaMsQl_28nspfn6khEd59jac_ONeplNrmmbtZFY8g/exec",
+          { method: "POST", body, keepalive: true }).catch(() => {});
+      } catch (e) {}
+    };
+    stage.addEventListener("click", e => { const a = e.target.closest("[data-open]"); if (a) trackDemo(a.href); }, true);
+
     // работа открывается на языке, выбранном на сайте (?lang=de); если у проекта нет такого языка — на английском
     const urlFor = p => {
       const l = !p.langs || p.langs.includes(I18N.lang) ? I18N.lang : "en";
@@ -2510,7 +2545,7 @@ ${message()}`);
       if (!raf) raf = requestAnimationFrame(tick);
     };
     const go = (i) => { target = Math.round(target) + wrap(i - mod(Math.round(target))); setActive(); kick(); };
-    const openActive = () => window.open(urlFor(P[idx]), "_blank", "noopener");
+    const openActive = () => { trackDemo(P[idx].url); window.open(urlFor(P[idx]), "_blank", "noopener"); };
 
     $("#g3dPrev").addEventListener("click", () => go(idx - 1));
     $("#g3dNext").addEventListener("click", () => go(idx + 1));

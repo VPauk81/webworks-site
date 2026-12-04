@@ -2221,8 +2221,8 @@ html.light .story__bg::after { background: radial-gradient(ellipse 80% 70% at 70
 .pre-tagline.swap { opacity: 0; transform: translateY(8px); filter: blur(3px); }
 @keyframes tagIn { from { opacity: 0; transform: translateY(12px); } }
 @media (max-width: 600px) {
-  .pre-tagline { font-size: 19px; min-height: 2.5em; }
-  .pre-tagline em { white-space: normal; }
+  .pre-tagline { font-size: 19px; min-height: 2.5em; margin-bottom: -10px; }
+  .pre-tagline em { display: block; white-space: normal; }
 }
 @media (max-width: 360px) { .pre-tagline { font-size: 17.5px; } }
 

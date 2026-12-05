@@ -29,11 +29,11 @@ window.I18N = (() => {
       "meta.desc": "WebWorks создаёт быстрые многоязычные сайты для бизнеса в Европе. Портфолио, отзывы клиентов и онлайн-расчёт стоимости проекта.",
       "nav.portfolio": "Портфолио", "nav.reviews": "Отзывы","nav.write": "Написать",
       "aria.menu": "Меню", "aria.lang": "Язык", "aria.close": "Закрыть", "aria.scroll": "Прокрутить вниз",
-      "hero.eyebrow": "Сайты на заказ для вашего бизнеса", "pre.tag": "Сайты на заказ <em>для вашего бизнеса</em>",
+      "hero.eyebrow": "Создание сайтов для бизнеса", "pre.tag": "Сайты на заказ <em>для вашего бизнеса</em>",
       "hero.title": TITLE('Сделано <i class="it">с душой,</i>', "проверено", "клиентами"),
-      "hero.lead": "Здесь собраны моё портфолио и честные отзывы людей, с которыми я работал. Посмотрите проекты — а если мы уже сотрудничали, поделитесь впечатлением.",
+      "hero.lead": "Проектирую и создаю быстрые сайты, удобные на телефоне, для бизнеса в Польше и по всей Европе: лендинги, сайты-визитки и корпоративные сайты, интернет-магазины и онлайн-калькуляторы. На языках ваших клиентов, а домен и все доступы оформлены на вас.",
       "hero.cta": "Смотреть портфолио", "btn.review": "Оставить отзыв",
-      "pf.eyebrow": "01 — Портфолио", "pf.title": 'Мои <span class="accent">работы</span>',
+      "pf.eyebrow": "01 — Портфолио", "pf.title": "Сайты, которые я <span class=\"accent\">сделал</span>",
       "pf.view": "Вид", "pf.desktop": "Компьютер", "pf.mobile": "Телефон",
       "pf.urlIdle": "нажмите, чтобы открыть портфолио", "pf.close": "✕ Свернуть", "pf.open": "Открыть ↗",
       "pf.loading": "Загружаю портфолио…", "pf.frameTitle": "Портфолио WebWorks", "pf.coverAria": "Открыть портфолио",
@@ -100,11 +100,11 @@ window.I18N = (() => {
       "meta.desc": "WebWorks builds fast, multilingual websites for businesses across Europe. See the portfolio, read client reviews and estimate your project cost online.",
       "nav.portfolio": "Portfolio", "nav.reviews": "Reviews","nav.write": "Contact",
       "aria.menu": "Menu", "aria.lang": "Language", "aria.close": "Close", "aria.scroll": "Scroll down",
-      "hero.eyebrow": "Custom websites for your business", "pre.tag": "Custom websites <em>for your business</em>",
+      "hero.eyebrow": "Website development for small businesses", "pre.tag": "Custom websites <em>for your business</em>",
       "hero.title": TITLE('Made <i class="it">with heart,</i>', "trusted", "by clients"),
-      "hero.lead": "Here you'll find my portfolio and honest reviews from the people I've worked with. Explore the projects — and if we've already worked together, share your experience.",
+      "hero.lead": "I design and build fast, mobile-friendly websites for businesses in Poland and across Europe: landing pages, small business and corporate websites, online stores and web calculators. In the languages your customers speak, with the domain and all access in your name.",
       "hero.cta": "View portfolio", "btn.review": "Leave a review",
-      "pf.eyebrow": "01 — Portfolio", "pf.title": 'My <span class="accent">work</span>',
+      "pf.eyebrow": "01 — Portfolio", "pf.title": "Websites I’ve <span class=\"accent\">built</span>",
       "pf.view": "View", "pf.desktop": "Desktop", "pf.mobile": "Mobile",
       "pf.urlIdle": "click to open the portfolio", "pf.close": "✕ Collapse", "pf.open": "Open ↗",
       "pf.loading": "Loading portfolio…", "pf.frameTitle": "WebWorks portfolio", "pf.coverAria": "Open portfolio",
@@ -171,11 +171,11 @@ window.I18N = (() => {
       "meta.desc": "WebWorks tworzy szybkie, wielojęzyczne strony internetowe dla firm w Polsce i Europie. Zobacz portfolio, opinie klientów i oblicz koszt projektu online.",
       "nav.portfolio": "Portfolio", "nav.reviews": "Opinie","nav.write": "Napisz",
       "aria.menu": "Menu", "aria.lang": "Język", "aria.close": "Zamknij", "aria.scroll": "Przewiń w dół",
-      "hero.eyebrow": "Strony internetowe dla Twojej firmy", "pre.tag": "Strony internetowe <em>dla Twojej firmy</em>",
+      "hero.eyebrow": "Tworzenie stron internetowych dla firm", "pre.tag": "Strony internetowe <em>dla Twojej firmy</em>",
       "hero.title": TITLE('Zrobione <i class="it">z sercem,</i>', "sprawdzone", "przez klientów"),
-      "hero.lead": "Tutaj znajdziesz moje portfolio i szczere opinie osób, z którymi pracowałem. Zobacz projekty — a jeśli już współpracowaliśmy, podziel się wrażeniami.",
+      "hero.lead": "Projektuję i tworzę szybkie strony internetowe, wygodne na telefonie, dla firm w Polsce i całej Europie: landing page, strony wizytówki i firmowe, sklepy internetowe i kalkulatory online. W językach Twoich klientów, a domena i wszystkie dostępy są na Ciebie.",
       "hero.cta": "Zobacz portfolio", "btn.review": "Zostaw opinię",
-      "pf.eyebrow": "01 — Portfolio", "pf.title": 'Moje <span class="accent">prace</span>',
+      "pf.eyebrow": "01 — Portfolio", "pf.title": "Strony, które <span class=\"accent\">stworzyłem</span>",
       "pf.view": "Widok", "pf.desktop": "Komputer", "pf.mobile": "Telefon",
       "pf.urlIdle": "kliknij, aby otworzyć portfolio", "pf.close": "✕ Zwiń", "pf.open": "Otwórz ↗",
       "pf.loading": "Ładuję portfolio…", "pf.frameTitle": "Portfolio WebWorks", "pf.coverAria": "Otwórz portfolio",
@@ -242,11 +242,11 @@ window.I18N = (() => {
       "meta.desc": "WebWorks erstellt schnelle, mehrsprachige Websites für Unternehmen in ganz Europa. Portfolio, Kundenbewertungen und Online-Kostenrechner.",
       "nav.portfolio": "Portfolio", "nav.reviews": "Bewertungen","nav.write": "Schreiben",
       "aria.menu": "Menü", "aria.lang": "Sprache", "aria.close": "Schließen", "aria.scroll": "Nach unten scrollen",
-      "hero.eyebrow": "Websites nach Maß für Ihr Business", "pre.tag": "Websites nach Maß <em>für Ihr Business</em>",
+      "hero.eyebrow": "Websites für Unternehmen erstellen lassen", "pre.tag": "Websites nach Maß <em>für Ihr Business</em>",
       "hero.title": TITLE('Gemacht <i class="it">mit Herz,</i>', "geprüft", "von Kunden"),
-      "hero.lead": "Hier finden Sie mein Portfolio und ehrliche Bewertungen von Menschen, mit denen ich gearbeitet habe. Sehen Sie sich die Projekte an — und wenn wir bereits zusammengearbeitet haben, teilen Sie Ihren Eindruck.",
+      "hero.lead": "Ich gestalte und entwickle schnelle, mobilfreundliche Websites für Unternehmen in Polen und ganz Europa: Landingpages, Websites für kleine Unternehmen und Firmenwebsites, Onlineshops und Online-Rechner. In den Sprachen Ihrer Kunden – Domain und alle Zugänge laufen auf Ihren Namen.",
       "hero.cta": "Portfolio ansehen", "btn.review": "Bewertung abgeben",
-      "pf.eyebrow": "01 — Portfolio", "pf.title": 'Meine <span class="accent">Arbeiten</span>',
+      "pf.eyebrow": "01 — Portfolio", "pf.title": "Websites, die ich <span class=\"accent\">erstellt habe</span>",
       "pf.view": "Ansicht", "pf.desktop": "Desktop", "pf.mobile": "Handy",
       "pf.urlIdle": "klicken, um das Portfolio zu öffnen", "pf.close": "✕ Einklappen", "pf.open": "Öffnen ↗",
       "pf.loading": "Portfolio wird geladen…", "pf.frameTitle": "WebWorks-Portfolio", "pf.coverAria": "Portfolio öffnen",
@@ -313,11 +313,11 @@ window.I18N = (() => {
       "meta.desc": "WebWorks crée des sites web rapides et multilingues pour les entreprises en Europe. Portfolio, avis clients et estimation du coût en ligne.",
       "nav.portfolio": "Portfolio", "nav.reviews": "Avis","nav.write": "Écrire",
       "aria.menu": "Menu", "aria.lang": "Langue", "aria.close": "Fermer", "aria.scroll": "Faire défiler vers le bas",
-      "hero.eyebrow": "Sites web sur mesure pour votre entreprise", "pre.tag": "Sites web sur mesure <em>pour votre entreprise</em>",
+      "hero.eyebrow": "Création de sites internet pour entreprises", "pre.tag": "Sites web sur mesure <em>pour votre entreprise</em>",
       "hero.title": TITLE('Fait <i class="it">avec cœur,</i>', "approuvé", "par les clients"),
-      "hero.lead": "Vous trouverez ici mon portfolio et les avis sincères des personnes avec qui j'ai travaillé. Découvrez les projets — et si nous avons déjà collaboré, partagez votre impression.",
+      "hero.lead": "Je conçois et développe des sites web rapides et adaptés au mobile pour les entreprises en Pologne et partout en Europe : landing pages, sites vitrines et sites d’entreprise, boutiques en ligne et calculateurs en ligne. Dans les langues de vos clients, avec le domaine et tous les accès à votre nom.",
       "hero.cta": "Voir le portfolio", "btn.review": "Laisser un avis",
-      "pf.eyebrow": "01 — Portfolio", "pf.title": 'Mes <span class="accent">réalisations</span>',
+      "pf.eyebrow": "01 — Portfolio", "pf.title": "Sites que j’ai <span class=\"accent\">réalisés</span>",
       "pf.view": "Affichage", "pf.desktop": "Ordinateur", "pf.mobile": "Mobile",
       "pf.urlIdle": "cliquez pour ouvrir le portfolio", "pf.close": "✕ Réduire", "pf.open": "Ouvrir ↗",
       "pf.loading": "Chargement du portfolio…", "pf.frameTitle": "Portfolio WebWorks", "pf.coverAria": "Ouvrir le portfolio",
@@ -384,11 +384,11 @@ window.I18N = (() => {
       "meta.desc": "WebWorks realizza siti web veloci e multilingue per aziende in tutta Europa. Portfolio, recensioni dei clienti e preventivo online.",
       "nav.portfolio": "Portfolio", "nav.reviews": "Recensioni","nav.write": "Scrivi",
       "aria.menu": "Menu", "aria.lang": "Lingua", "aria.close": "Chiudi", "aria.scroll": "Scorri giù",
-      "hero.eyebrow": "Siti web su misura per la tua attività", "pre.tag": "Siti web su misura <em>per la tua attività</em>",
+      "hero.eyebrow": "Realizzazione siti web per aziende", "pre.tag": "Siti web su misura <em>per la tua attività</em>",
       "hero.title": TITLE('Fatto <i class="it">con il cuore,</i>', "approvato", "dai clienti"),
-      "hero.lead": "Qui trovi il mio portfolio e le recensioni sincere delle persone con cui ho lavorato. Guarda i progetti — e se abbiamo già collaborato, condividi la tua impressione.",
+      "hero.lead": "Progetto e realizzo siti web veloci e ottimizzati per smartphone per aziende in Polonia e in tutta Europa: landing page, siti vetrina e aziendali, negozi online e calcolatori online. Nelle lingue dei tuoi clienti, con dominio e tutti gli accessi a tuo nome.",
       "hero.cta": "Guarda il portfolio", "btn.review": "Lascia una recensione",
-      "pf.eyebrow": "01 — Portfolio", "pf.title": 'I miei <span class="accent">lavori</span>',
+      "pf.eyebrow": "01 — Portfolio", "pf.title": "Siti che ho <span class=\"accent\">realizzato</span>",
       "pf.view": "Vista", "pf.desktop": "Computer", "pf.mobile": "Telefono",
       "pf.urlIdle": "clicca per aprire il portfolio", "pf.close": "✕ Chiudi", "pf.open": "Apri ↗",
       "pf.loading": "Caricamento del portfolio…", "pf.frameTitle": "Portfolio WebWorks", "pf.coverAria": "Apri il portfolio",
@@ -455,11 +455,11 @@ window.I18N = (() => {
       "meta.desc": "WebWorks crea webs rápidas y multilingües para empresas de toda Europa. Portafolio, reseñas de clientes y presupuesto online.",
       "nav.portfolio": "Portafolio", "nav.reviews": "Reseñas","nav.write": "Escribir",
       "aria.menu": "Menú", "aria.lang": "Idioma", "aria.close": "Cerrar", "aria.scroll": "Desplazar hacia abajo",
-      "hero.eyebrow": "Webs a medida para tu negocio", "pre.tag": "Webs a medida <em>para tu negocio</em>",
+      "hero.eyebrow": "Diseño de páginas web para empresas", "pre.tag": "Webs a medida <em>para tu negocio</em>",
       "hero.title": TITLE('Hecho <i class="it">con alma,</i>', "avalado", "por clientes"),
-      "hero.lead": "Aquí encontrarás mi portafolio y las reseñas sinceras de las personas con las que he trabajado. Mira los proyectos — y si ya hemos colaborado, comparte tu impresión.",
+      "hero.lead": "Diseño y desarrollo páginas web rápidas y adaptadas al móvil para empresas en Polonia y toda Europa: landing pages, páginas web para empresas y webs corporativas, tiendas online y calculadoras online. En los idiomas de tus clientes, con el dominio y todos los accesos a tu nombre.",
       "hero.cta": "Ver portafolio", "btn.review": "Dejar una reseña",
-      "pf.eyebrow": "01 — Portafolio", "pf.title": 'Mis <span class="accent">trabajos</span>',
+      "pf.eyebrow": "01 — Portafolio", "pf.title": "Webs que he <span class=\"accent\">creado</span>",
       "pf.view": "Vista", "pf.desktop": "Ordenador", "pf.mobile": "Móvil",
       "pf.urlIdle": "haz clic para abrir el portafolio", "pf.close": "✕ Contraer", "pf.open": "Abrir ↗",
       "pf.loading": "Cargando portafolio…", "pf.frameTitle": "Portafolio WebWorks", "pf.coverAria": "Abrir portafolio",
@@ -529,16 +529,6 @@ window.I18N = (() => {
   const path = location.pathname.replace(/index\.html$/, "");
   const pathLang = (() => { const m = path.match(/^\/([a-z]{2})\/$/); return m && CODES.includes(m[1]) && m[1] !== MAIN ? m[1] : null; })();
   const isSitePage = path === "/" || !!pathLang;                  // главная или языковая страница (не privacy, не кабинет)
-  // Обновление (F5, «Обновить») языковой страницы /pl/, /de/ … ведёт на главную «/» с окном выбора языка — правило владельца:
-  // браузер не «запоминает» язык. Обычный заход по ссылке, из закладки или из поиска (и поисковые роботы) — без изменений.
-  if (pathLang) {
-    let reload = false;
-    try {
-      const nav = performance.getEntriesByType("navigation")[0];
-      reload = nav ? nav.type === "reload" : !!(performance.navigation && performance.navigation.type === 1);
-    } catch (e) {}
-    if (reload) { document.documentElement.style.visibility = "hidden"; location.replace("/"); }
-  }
   const saved = (() => { try { const s = localStorage.getItem("ww_lang"); return CODES.includes(s) ? s : null; } catch (e) { return null; } })();
   const browserLang = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""])
     .map(x => String(x || "").slice(0, 2).toLowerCase()).find(x => CODES.includes(x)) || MAIN;

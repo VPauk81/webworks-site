@@ -47,7 +47,78 @@
         "@id": "https://webworks-studio.com/#organization",
         "name": "WebWorks",
         "url": "https://webworks-studio.com/",
-        "logo": "https://webworks-studio.com/avatar/webworks-avatar-1024.png"
+        "logo": "https://webworks-studio.com/avatar/webworks-avatar-1024.png",
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Виды сайтов и цены",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Лендинг",
+                "description": "Одна страница, которая показывает ваше предложение и ведёт клиента к заявке, — для рекламы, новой услуги или быстрого старта в интернете."
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": 250,
+                "priceCurrency": "EUR"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Сайт-визитка",
+                "description": "Сайт до 5 страниц: услуги, цены, фото и контакты. Классический выбор для небольшой компании, салона, мастерской или специалиста."
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": 500,
+                "priceCurrency": "EUR"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Корпоративный сайт",
+                "description": "До 10 страниц для компании с несколькими услугами, филиалами или отделами — с понятной структурой, чтобы клиент быстро находил нужное."
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": 1000,
+                "priceCurrency": "EUR"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Интернет-магазин",
+                "description": "Каталог товаров и корзина. Онлайн-оплату, связь с Google Таблицами и дополнительные языки можно добавить опционально."
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": 1600,
+                "priceCurrency": "EUR"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Калькулятор / конфигуратор",
+                "description": "Калькулятор цен, конфигуратор товара или форма заказа прямо на вашем сайте — как конфигуратор и система заказов в моём портфолио."
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": 700,
+                "priceCurrency": "EUR"
+              }
+            }
+          ]
+        }
       },
       {
         "@type": "WebSite",
@@ -80,6 +151,80 @@
         "about": {
           "@id": "https://webworks-studio.com/#organization"
         }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://webworks-studio.com/ru/#faq",
+        "inLanguage": "ru",
+        "isPartOf": {
+          "@id": "https://webworks-studio.com/ru/#webpage"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Сколько стоит сайт?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Цена зависит от задачи — считаю индивидуально и без обязательств. Соберите проект в разделе «Ваш проект» или просто напишите мне: после короткого обсуждения назову точную стоимость."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Какие сроки?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Лендинг — от 5 дней, сайт-визитка — 1–2 недели, интернет-магазин — около месяца. Точный срок назову, когда узнаю объём."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Работаете с другими странами?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Да! Работаю удалённо по всей Европе и не только. Сайт может быть на любом из 7 языков — английском, польском, немецком, французском, итальянском, испанском или русском."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Что нужно от меня?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Немного: рассказать о бизнесе и целях, прислать логотип, тексты и фото, если есть. Остальное — дизайн, код и запуск — беру на себя."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Смогу сам менять сайт?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Да. Сайт полностью ваш: передам все доступы и покажу, как обновлять тексты и фото."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Есть гарантия?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Да: 30 дней бесплатных правок после запуска и ответ на сообщения в течение 24 часов."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Кому принадлежит домен?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Вам. Домен выбираете вы и регистрируете на своё имя — я помогу подобрать и всё настроить. Хостинг и доступы тоже оформляются на вас."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Есть поддержка после запуска?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Да, по желанию — ежемесячное сопровождение: обновления, резервные копии, правки и контроль оплаты домена и хостинга. Отменить можно в любой месяц."
+            }
+          }
+        ]
       }
     ]
   }
@@ -87,7 +232,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700;800&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=113">
+  <link rel="stylesheet" href="/css/style.css?v=114">
   <link rel="stylesheet" href="/css/inquiry.css?v=3">
   <link rel="stylesheet" href="/css/share.css?v=1">
   <!-- иконка сайта — глобус WebWorks (файлы видят мессенджеры, поисковики, iPhone/Android; во вкладке js/emblems.js заменяет её живым глобусом) -->
@@ -197,17 +342,17 @@
       <div class="hero__floor" aria-hidden="true"></div>
       <div class="container hero__inner">
         <div class="hero__text">
-        <p class="eyebrow reveal"><span class="dot"></span> <span data-i18n="hero.eyebrow">Сайты на заказ для вашего бизнеса</span></p>
-        <h1 class="hero__title" data-i18n-html="hero.title"><span class="line"><span class="word">Сделано <i class="it">с душой,</i></span></span> <span class="line"><span class="word">проверено</span></span> <span class="line"><span class="word accent">клиентами<em>.</em></span></span></h1>
-        <p class="hero__lead reveal" data-i18n="hero.lead">Здесь собраны моё портфолио и честные отзывы людей, с которыми я работал. Посмотрите проекты — а если мы уже сотрудничали, поделитесь впечатлением.</p>
+        <h1 class="eyebrow reveal"><span class="dot"></span> <span data-i18n="hero.eyebrow">Создание сайтов для бизнеса</span></h1>
+        <p class="hero__title" data-i18n-html="hero.title"><span class="line"><span class="word">Сделано <i class="it">с душой,</i></span></span> <span class="line"><span class="word">проверено</span></span> <span class="line"><span class="word accent">клиентами<em>.</em></span></span></p>
+        <p class="hero__lead reveal" data-i18n="hero.lead">Проектирую и создаю быстрые сайты, удобные на телефоне, для бизнеса в Польше и по всей Европе: лендинги, сайты-визитки и корпоративные сайты, интернет-магазины и онлайн-калькуляторы. На языках ваших клиентов, а домен и все доступы оформлены на вас.</p>
         <div class="hero__actions reveal">
           <a href="#portfolio" class="btn btn--primary magnetic"><span data-i18n="hero.cta">Смотреть портфолио</span>
             <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <button class="btn btn--ghost magnetic" data-open-review><span data-i18n="btn.review">Оставить отзыв</span></button>
         </div>
-        <div class="hero__rating reveal" id="heroRating" hidden>
+        <div class="hero__rating reveal" id="heroRating">
           <b id="heroAvg">5,0</b>
-          <div><div class="stars" id="heroStars"></div><small id="heroCount"></small></div>
+          <div><div class="stars" id="heroStars"><span class="">★</span><span class="">★</span><span class="">★</span><span class="">★</span><span class="">★</span></div><small id="heroCount">средняя оценка · 1 отзыв</small></div>
         </div>
         </div>
 
@@ -255,7 +400,7 @@
         <div class="section__head">
           <div>
             <p class="eyebrow reveal" data-scramble data-i18n="pf.eyebrow">01 — Портфолио</p>
-            <h2 class="section__title reveal" data-i18n-html="pf.title">Мои <span class="accent">работы</span></h2>
+            <h2 class="section__title reveal" data-i18n-html="pf.title">Сайты, которые я <span class="accent">сделал</span></h2>
           </div>
           <div class="device-switch reveal" role="group" aria-label="Вид" data-i18n-aria="pf.view">
             <button class="active" data-device="desktop" data-i18n="pf.desktop">Компьютер</button>
@@ -265,7 +410,57 @@
 
         <!-- 3D-галерея проектов (карточки строит скрипт) -->
         <div class="g3d reveal" id="g3d">
-          <div class="g3d__stage" id="g3dStage"></div>
+          <div class="g3d__stage" id="g3dStage">
+      <article class="g3d__card" data-i="0" tabindex="0">
+        <div class="g3d__inner" style="--g1:#0b3b37;--g2:#3ee6b4">
+          <div class="g3d__art"><span class="g3d__photo" role="img" aria-label="ESP32 Firmware Studio" style="background-image:url(/images/projects/arduino-mega.jpg);background-position:45% 55%"></span><span class="g3d__badge live" data-badge>Живой проект</span><span class="g3d__shine"></span><span class="g3d__flash"></span></div>
+          <div class="g3d__info"><small data-cat>Магазин прошивок Arduino / ESP32</small><h3>ESP32 Firmware Studio</h3><a class="g3d__open" href="https://luminous-profiterole.netlify.app/?lang=ru&amp;from=site" target="_blank" rel="noopener" draggable="false" data-open>Открыть ↗</a></div>
+          <span class="g3d__dim"></span>
+        </div>
+      </article>
+      <article class="g3d__card" data-i="1" tabindex="0">
+        <div class="g3d__inner" style="--g1:#0f2a6b;--g2:#38bdf8">
+          <div class="g3d__art"><span class="g3d__photo" role="img" aria-label="AutoService" style="background-image:url(/images/projects/autoservice.jpg);background-position:50% 40%"></span><span class="g3d__badge" data-badge>Пример</span><span class="g3d__shine"></span><span class="g3d__flash"></span></div>
+          <div class="g3d__info"><small data-cat>Сайт автосервиса</small><h3>AutoService</h3><a class="g3d__open" href="https://vpauk81.github.io/WEBWORKS/demos/autoservice/index.html?lang=ru&amp;from=site" target="_blank" rel="noopener" draggable="false" data-open>Открыть ↗</a></div>
+          <span class="g3d__dim"></span>
+        </div>
+      </article>
+      <article class="g3d__card" data-i="2" tabindex="0">
+        <div class="g3d__inner" style="--g1:#2e1d0c;--g2:#f59e0b">
+          <div class="g3d__art"><span class="g3d__photo" role="img" aria-label="Crown &amp; Blade" style="background-image:url(/images/projects/barbershop.jpg);background-position:50% 55%"></span><span class="g3d__badge" data-badge>Пример</span><span class="g3d__shine"></span><span class="g3d__flash"></span></div>
+          <div class="g3d__info"><small data-cat>Барбершоп с онлайн-записью</small><h3>Crown &amp; Blade</h3><a class="g3d__open" href="https://vpauk81.github.io/WEBWORKS/demos/barbershop/index.html?lang=ru&amp;from=site" target="_blank" rel="noopener" draggable="false" data-open>Открыть ↗</a></div>
+          <span class="g3d__dim"></span>
+        </div>
+      </article>
+      <article class="g3d__card" data-i="3" tabindex="0">
+        <div class="g3d__inner" style="--g1:#24205e;--g2:#a78bfa">
+          <div class="g3d__art"><span class="g3d__photo" role="img" aria-label="VoltForge" style="background-image:url(/images/projects/electronics.jpg);background-position:50% 50%"></span><span class="g3d__badge" data-badge>Пример</span><span class="g3d__shine"></span><span class="g3d__flash"></span></div>
+          <div class="g3d__info"><small data-cat>Конфигуратор электроники</small><h3>VoltForge</h3><a class="g3d__open" href="https://vpauk81.github.io/WEBWORKS/demos/electronics/index.html?lang=ru&amp;from=site" target="_blank" rel="noopener" draggable="false" data-open>Открыть ↗</a></div>
+          <span class="g3d__dim"></span>
+        </div>
+      </article>
+      <article class="g3d__card" data-i="4" tabindex="0">
+        <div class="g3d__inner" style="--g1:#123d22;--g2:#a3e635">
+          <div class="g3d__art"><span class="g3d__photo" role="img" aria-label="OrderFlow" style="background-image:url(/images/projects/business.jpg);background-position:50% 55%"></span><span class="g3d__badge" data-badge>Пример</span><span class="g3d__shine"></span><span class="g3d__flash"></span></div>
+          <div class="g3d__info"><small data-cat>Система управления заказами</small><h3>OrderFlow</h3><a class="g3d__open" href="https://vpauk81.github.io/WEBWORKS/demos/business-tools/index.html?lang=ru&amp;from=site" target="_blank" rel="noopener" draggable="false" data-open>Открыть ↗</a></div>
+          <span class="g3d__dim"></span>
+        </div>
+      </article>
+      <article class="g3d__card" data-i="5" tabindex="0">
+        <div class="g3d__inner" style="--g1:#0c3b4d;--g2:#67e8f9">
+          <div class="g3d__art"><span class="g3d__photo" role="img" aria-label="ClearForm" style="background-image:url(/images/projects/forms.jpg);background-position:50% 40%"></span><span class="g3d__badge" data-badge>Пример</span><span class="g3d__shine"></span><span class="g3d__flash"></span></div>
+          <div class="g3d__info"><small data-cat>Умные контактные формы</small><h3>ClearForm</h3><a class="g3d__open" href="https://vpauk81.github.io/WEBWORKS/demos/contact-forms/index.html?lang=ru&amp;from=site" target="_blank" rel="noopener" draggable="false" data-open>Открыть ↗</a></div>
+          <span class="g3d__dim"></span>
+        </div>
+      </article>
+      <article class="g3d__card" data-i="6" tabindex="0">
+        <div class="g3d__inner" style="--g1:#5a1159;--g2:#ff6bcb">
+          <div class="g3d__art"><span class="g3d__photo" role="img" aria-label="Bloom" style="background-image:url(/images/projects/beauty.jpg);background-position:40% 35%"></span><span class="g3d__badge" data-badge>Пример</span><span class="g3d__shine"></span><span class="g3d__flash"></span></div>
+          <div class="g3d__info"><small data-cat>Сайт салона красоты</small><h3>Bloom</h3><a class="g3d__open" href="https://vpauk81.github.io/WEBWORKS/demos/women/index.html?lang=ru&amp;from=site" target="_blank" rel="noopener" draggable="false" data-open>Открыть ↗</a></div>
+          <span class="g3d__dim"></span>
+        </div>
+      </article>
+          </div>
           <div class="g3d__controls">
             <button class="g3d__arrow" id="g3dPrev" type="button" aria-label="Предыдущий проект" data-i18n-aria="gal.prev">←</button>
             <div class="g3d__dots" id="g3dDots"></div>
@@ -435,6 +630,31 @@
 
 
 
+    <!-- Услуги и цены: цены «от» — из data/prices.json, сроки — из PLAN в js/main.js (подставляет tools/build_pages.py, обновляет js/main.js) -->
+    <section class="section svc" id="services">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow reveal" data-i18n="svc.eyebrow">✦ Услуги и цены</p>
+            <h2 class="section__title reveal" data-i18n-html="svc.title">Виды сайтов <span class="accent">и цены</span></h2>
+          </div>
+        </div>
+        <p class="own__lead reveal" data-i18n="svc.lead">Каждый сайт проектирую и программирую под ваш бизнес — удобный на телефоне, быстрый, на нужных языках. Стартовые цены и сроки:</p>
+        <div class="own__cards svc__cards">
+          <article class="own__card svc__card reveal"><span class="own__ico" aria-hidden="true">🚀</span><h3 data-i18n="calc.t.landing">Лендинг</h3><span class="svc__sub" data-i18n="calc.ts.landing">1 страница</span><p class="svc__desc" data-i18n="svc.d.landing">Одна страница, которая показывает ваше предложение и ведёт клиента к заявке, — для рекламы, новой услуги или быстрого старта в интернете.</p><div class="svc__meta"><b data-svc-price="landing">от 250 €</b><span data-svc-days="landing">от 5 дней</span></div></article>
+          <article class="own__card svc__card reveal"><span class="own__ico" aria-hidden="true">💼</span><h3 data-i18n="calc.t.business">Сайт-визитка</h3><span class="svc__sub" data-i18n="calc.ts.business">до 5 страниц</span><p class="svc__desc" data-i18n="svc.d.business">Сайт до 5 страниц: услуги, цены, фото и контакты. Классический выбор для небольшой компании, салона, мастерской или специалиста.</p><div class="svc__meta"><b data-svc-price="business">от 500 €</b><span data-svc-days="business">от 8 дней</span></div></article>
+          <article class="own__card svc__card reveal"><span class="own__ico" aria-hidden="true">🏢</span><h3 data-i18n="calc.t.corp">Корпоративный сайт</h3><span class="svc__sub" data-i18n="calc.ts.corp">до 10 страниц</span><p class="svc__desc" data-i18n="svc.d.corp">До 10 страниц для компании с несколькими услугами, филиалами или отделами — с понятной структурой, чтобы клиент быстро находил нужное.</p><div class="svc__meta"><b data-svc-price="corp">от 1000 €</b><span data-svc-days="corp">от 14 дней</span></div></article>
+          <article class="own__card svc__card reveal"><span class="own__ico" aria-hidden="true">🛒</span><h3 data-i18n="calc.t.shop">Интернет-магазин</h3><span class="svc__sub" data-i18n="calc.ts.shop">каталог и корзина</span><p class="svc__desc" data-i18n="svc.d.shop">Каталог товаров и корзина. Онлайн-оплату, связь с Google Таблицами и дополнительные языки можно добавить опционально.</p><div class="svc__meta"><b data-svc-price="shop">от 1600 €</b><span data-svc-days="shop">от 21 дня</span></div></article>
+          <article class="own__card svc__card reveal"><span class="own__ico" aria-hidden="true">🧮</span><h3 data-i18n="calc.t.tool">Калькулятор / конфигуратор</h3><span class="svc__sub" data-i18n="calc.ts.tool">веб-инструмент</span><p class="svc__desc" data-i18n="svc.d.tool">Калькулятор цен, конфигуратор товара или форма заказа прямо на вашем сайте — как конфигуратор и система заказов в моём портфолио.</p><div class="svc__meta"><b data-svc-price="tool">от 700 €</b><span data-svc-days="tool">от 10 дней</span></div></article>
+        </div>
+        <div class="svc__actions reveal">
+          <a href="#calc" class="btn btn--primary magnetic"><span data-i18n="svc.calc">Рассчитать проект</span> →</a>
+          <a href="#contact" class="btn btn--ghost magnetic" data-open-order><span data-i18n="inquiry_open">Оставить заявку</span></a>
+        </div>
+        <p class="svc__note reveal" data-i18n="calc.note">Стоимость считаю индивидуально — после короткого обсуждения и без обязательств.</p>
+      </div>
+    </section>
+
     <!-- Calc: конструктор проекта (без цен) -->
     <section class="section calc calc--collapsed" id="calc">
       <div class="story__stage cx-stage is-collapsed" id="calcStage">
@@ -562,14 +782,48 @@
           </div>
           <div class="reviews__summary reveal">
             <div class="reviews__score">
-              <b id="avgRating">—</b>
-              <div><div class="stars" id="avgStars"></div><small id="reviewsCount" data-i18n="rev.none">Пока нет отзывов</small></div>
+              <b id="avgRating">5,0</b>
+              <div><div class="stars" id="avgStars"><span class="">★</span><span class="">★</span><span class="">★</span><span class="">★</span><span class="">★</span></div><small id="reviewsCount">1 отзыв</small></div>
             </div>
             <button class="btn btn--primary magnetic" data-open-review><span data-i18n="btn.review">Оставить отзыв</span></button>
           </div>
         </div>
-        <div class="reviews" id="reviewsList"></div>
+        <div class="reviews" id="reviewsList">
+      <article class="review reveal">
+        <div class="review__top">
+          <div class="stars" aria-label="Оценка 5 из 5"><span class="">★</span><span class="">★</span><span class="">★</span><span class="">★</span><span class="">★</span></div>
+          <span class="review__date">октябрь 2026 г.</span>
+        </div>
+        <p class="review__text" data-tr="Я заказал создание веб-сайта, посвященного Arduino и ESP32. Я очень доволен результатом. Сайт выглядит профессионально, работает исправно и соответствует моим ожиданиям. Рекомендую!" data-orig="Zleciłem wykonanie strony internetowej dotyczącej Arduino i ESP32. Jestem bardzo zadowolony z efektu. Strona wygląda profesjonalnie, działa sprawnie i spełnia moje oczekiwania. Polecam!">Я заказал создание веб-сайта, посвященного Arduino и ESP32. Я очень доволен результатом. Сайт выглядит профессионально, работает исправно и соответствует моим ожиданиям. Рекомендую!</p>
+        <button type="button" class="review__orig" data-show-orig>Переведено автоматически · показать оригинал</button>
+        <div class="review__author">
+          <span class="review__avatar" style="background:linear-gradient(135deg, #f9a8d4, #ec4899)">M</span>
+          <div><b>Marek K.</b></div>
+        </div>
+      </article></div>
         <div class="reviews__more"><button class="btn btn--ghost" id="moreReviews" hidden><span data-i18n="rev.more">Показать ещё</span></button></div>
+      </div>
+    </section>
+
+    <!-- Частые вопросы -->
+    <section class="section faq" id="faq">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow reveal" data-i18n="faq.eyebrow">✦ Вопросы и ответы</p>
+            <h2 class="section__title reveal" data-i18n-html="faq.title">Частые <span class="accent">вопросы</span></h2>
+          </div>
+        </div>
+        <div class="faq__list">
+          <details class="faq__item reveal"><summary><h3 class="faq__q" data-i18n="ask.q1">Сколько стоит сайт?</h3></summary><p data-i18n="ask.a1">Цена зависит от задачи — считаю индивидуально и без обязательств. Соберите проект в разделе «Ваш проект» или просто напишите мне: после короткого обсуждения назову точную стоимость.</p></details>
+          <details class="faq__item reveal"><summary><h3 class="faq__q" data-i18n="ask.q2">Какие сроки?</h3></summary><p data-i18n="ask.a2">Лендинг — от 5 дней, сайт-визитка — 1–2 недели, интернет-магазин — около месяца. Точный срок назову, когда узнаю объём.</p></details>
+          <details class="faq__item reveal"><summary><h3 class="faq__q" data-i18n="ask.q3">Работаете с другими странами?</h3></summary><p data-i18n="ask.a3">Да! Работаю удалённо по всей Европе и не только. Сайт может быть на любом из 7 языков — английском, польском, немецком, французском, итальянском, испанском или русском.</p></details>
+          <details class="faq__item reveal"><summary><h3 class="faq__q" data-i18n="ask.q4">Что нужно от меня?</h3></summary><p data-i18n="ask.a4">Немного: рассказать о бизнесе и целях, прислать логотип, тексты и фото, если есть. Остальное — дизайн, код и запуск — беру на себя.</p></details>
+          <details class="faq__item reveal"><summary><h3 class="faq__q" data-i18n="ask.q5">Смогу сам менять сайт?</h3></summary><p data-i18n="ask.a5">Да. Сайт полностью ваш: передам все доступы и покажу, как обновлять тексты и фото.</p></details>
+          <details class="faq__item reveal"><summary><h3 class="faq__q" data-i18n="ask.q6">Есть гарантия?</h3></summary><p data-i18n="ask.a6">Да: 30 дней бесплатных правок после запуска и ответ на сообщения в течение 24 часов.</p></details>
+          <details class="faq__item reveal"><summary><h3 class="faq__q" data-i18n="ask.q7">Кому принадлежит домен?</h3></summary><p data-i18n="ask.a7">Вам. Домен выбираете вы и регистрируете на своё имя — я помогу подобрать и всё настроить. Хостинг и доступы тоже оформляются на вас.</p></details>
+          <details class="faq__item reveal"><summary><h3 class="faq__q" data-i18n="ask.q8">Есть поддержка после запуска?</h3></summary><p data-i18n="ask.a8">Да, по желанию — ежемесячное сопровождение: обновления, резервные копии, правки и контроль оплаты домена и хостинга. Отменить можно в любой месяц.</p></details>
+        </div>
       </div>
     </section>
 
@@ -749,7 +1003,7 @@
           <ul class="price__lines" id="priceLines"></ul>
         </div>
         <span class="calc__label" data-i18n="pr.list">Цены от</span>
-        <div class="price__list" id="priceList"></div>
+        <div class="price__list" id="priceList"><ul><li><span>🚀 Лендинг</span><b>от 250 €</b></li><li><span>💼 Сайт-визитка</span><b>от 500 €</b></li><li><span>🏢 Корпоративный сайт</span><b>от 1000 €</b></li><li><span>🛒 Интернет-магазин</span><b>от 1600 €</b></li><li><span>🧮 Калькулятор / конфигуратор</span><b>от 700 €</b></li></ul><ul><li><span>Доп. страница</span><b>+40 €</b></li><li><span>Доп. язык</span><b>+100 €</b></li><li><span>Форма заявок + уведомления</span><b>+80 €</b></li><li><span>Онлайн-калькулятор</span><b>+250 €</b></li><li><span>Google Sheets</span><b>+150 €</b></li><li><span>Онлайн-оплата</span><b>+200 €</b></li><li><span>Блог / новости</span><b>+150 €</b></li><li><span>SEO-настройка</span><b>+120 €</b></li><li><span>«Вау»-анимации</span><b>+200 €</b></li><li><span>Поддержка после запуска</span><b>по договорённости</b></li><li><span>Срочно</span><b>+30%</b></li></ul></div>
         <p class="price__note" id="priceNote"></p>
         <button type="button" class="btn btn--primary price__send" id="priceSend"><span data-i18n="pr.send">Обсудить в WhatsApp</span> ↗</button>
       </div>
@@ -788,14 +1042,14 @@
     </div>
   </div>
 
-  <script src="/js/i18n.js?v=4"></script>
-  <script src="/js/i18n-extra.js?v=2"></script>
-  <script src="/js/i18n-extra2.js?v=3"></script>
+  <script src="/js/i18n.js?v=5"></script>
+  <script src="/js/i18n-extra.js?v=3"></script>
+  <script src="/js/i18n-extra2.js?v=4"></script>
   <script src="/js/i18n-extra3.js?v=1"></script>
-  <script src="/js/i18n-extra4.js?v=14"></script>
+  <script src="/js/i18n-extra4.js?v=15"></script>
   <script src="/js/inquiry.js?v=4"></script>
   <script src="/js/emblems.js?v=18"></script>
-  <script src="/js/main.js?v=119"></script>
+  <script src="/js/main.js?v=120"></script>
   <script src="/js/share.js?v=1"></script>
 </body>
 </html>

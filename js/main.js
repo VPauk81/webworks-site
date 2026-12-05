@@ -2259,7 +2259,13 @@ ${message()}`);
     // цена сразу видна в калькуляторе и меняется при любом выборе; валюта — переключателем рядом
     const costEl = $("#calcCost"), costBox = root.querySelector(".calc__cost"), curBox = $("#calcCur");
     let costShown = null;
+    // раздел «Услуги и цены»: цены «от» и сроки (в HTML их подставляет tools/build_pages.py; здесь — актуальные цены и валюта)
+    const renderSvc = () => {
+      $$("[data-svc-price]").forEach(el => { const v = PRICE.types[el.dataset.svcPrice]; if (v != null) el.textContent = `${t("pr.from")} ${money(conv(v))}`; });
+      $$("[data-svc-days]").forEach(el => { const T = PLAN.types[el.dataset.svcDays]; if (T) el.textContent = I18N.plural("svc.time", T.days); });
+    };
     showCost = () => {
+      renderSvc();
       if (!costEl) return;
       $$("[data-ccur]", curBox).forEach(b => b.classList.toggle("active", b.dataset.ccur === cur));
       const txt = money(quote().sum);

@@ -8,6 +8,8 @@
 Откуда что берётся:
   _src/index.html            шаблон страницы (правьте разметку здесь, а не в index.html / pl/index.html …)
   js/i18n.js, js/i18n-extra*.js, js/inquiry.js   переводы — те же, что использует сайт в браузере
+  data/prices.json, data/reviews-public.json      цены «от» и опубликованные отзывы
+  курс ЕЦБ (api.frankfurter.dev)                  цены в злотых на /pl/ — по тому же курсу, что видит посетитель
 
 Что получается:
   index.html                 English — главная «/»
@@ -36,6 +38,12 @@ TEMPLATE = os.path.join(ROOT, "_src", "index.html")
 # порядок — как <script> в странице: позже подключённый файл дополняет и перекрывает ранние
 I18N_FILES = ["js/i18n.js", "js/i18n-extra.js", "js/i18n-extra2.js", "js/i18n-extra3.js", "js/i18n-extra4.js", "js/inquiry.js"]
 EXTRA_SITEMAP = ["privacy.html"]                       # страницы без языковых версий
+MAIN_JS = "js/main.js"                                 # оттуда: сроки (PLAN), округление валют (CUR), работы (P), цвета аватаров
+PRICES = "data/prices.json"                            # цены «от» — те же, что в калькуляторе и окне цен
+REVIEWS = "data/reviews-public.json"                   # опубликованные (одобренные в кабинете) отзывы
+# курс ЕЦБ — тот же источник, что у калькулятора в js/main.js (loadFx): цены в злотых в HTML = цены у посетителя
+FX_URL = "https://api.frankfurter.dev/v1/latest?from=EUR&to=PLN,USD"
+FX_LANG = "pl"                                         # единственная страница, где цены в HTML не в евро
 
 
 def url_for(lang):
@@ -87,7 +95,7 @@ class JSReader:
         return i
 
     def ident(self, i):
-        m = re.compile(r"[A-Za-z_$][\w$]*").match(self.s, i)
+        m = re.compile(r"(?:[^\W\d]|\$)[\w$]*").match(self.s, i)
         return (m.group(0), m.end()) if m else (None, i)
 
     def escape(self, i):
@@ -217,7 +225,7 @@ class JSReader:
             body = self.skip(j + 2)
             _, end = self.value(body, dict(env, **{p: "" for p in params}))   # найти конец тела
             return ("fn", params, body), end
-        m = re.compile(r"-?\d+(\.\d+)?").match(s, i)
+        m = re.compile(r"-?(?:\d+(?:\.\d+)?|\.\d+)").match(s, i)
         if m:
             return float(m.group(0)), m.end()
         name, j = self.ident(i)
@@ -291,6 +299,242 @@ def load_translations():
     return D
 
 
+# ───────────────────────── Данные сайта: цены, сроки, работы, отзывы ─────────────────────────
+
+def js_const(src, rel, name, env=None, after=None):
+    """Значение «const NAME = …» из JS-файла (первое после строки after, если она задана)."""
+    start = src.index(after) if after else 0
+    m = re.compile(r"\bconst " + re.escape(name) + r" = ").search(src, start)
+    if not m:
+        raise JSError(f"{rel}: не найдено const {name}")
+    v, _ = JSReader(src, rel).value(m.end(), env or {})
+    return v
+
+
+def load_site_data():
+    src = read(os.path.join(ROOT, MAIN_JS))
+    demo = js_const(src, MAIN_JS, "DEMO", after="initGallery")
+    data = {
+        "plan": js_const(src, MAIN_JS, "PLAN", after="initCalc"),
+        "cur": js_const(src, MAIN_JS, "CUR", after="initCalc"),
+        "works": js_const(src, MAIN_JS, "P", {"DEMO": demo}, after="initGallery"),
+        "avatar": js_const(src, MAIN_JS, "avatarColors"),
+        "translit": js_const(src, MAIN_JS, "TRANSLIT"),
+        "page": int(js_const(src, MAIN_JS, "PAGE")),
+    }
+    with open(os.path.join(ROOT, PRICES), encoding="utf-8") as f:
+        data["prices"] = json.load(f)
+    try:
+        with open(os.path.join(ROOT, REVIEWS), encoding="utf-8") as f:
+            data["reviews"] = json.load(f)
+    except FileNotFoundError:
+        data["reviews"] = []
+    data["reviews"].sort(key=lambda r: r.get("date", ""), reverse=True)
+    return data
+
+
+def plural_cat(lang, n):
+    """Категория множественного числа (CLDR) для целых чисел — как Intl.PluralRules в браузере."""
+    if lang == "fr":
+        return "one" if n in (0, 1) else "other"
+    if lang in ("pl", "ru"):
+        a, b = n % 10, n % 100
+        if lang == "ru" and a == 1 and b != 11:
+            return "one"
+        if lang == "pl" and n == 1:
+            return "one"
+        return "few" if 2 <= a <= 4 and not 12 <= b <= 14 else "many"
+    return "one" if n == 1 else "other"
+
+
+def plural(forms, lang, n):
+    """Как I18N.plural: форма по категории, иначе other/many; {n} — число."""
+    forms = forms or {}
+    return str(forms.get(plural_cat(lang, n)) or forms.get("other") or forms.get("many") or "").replace("{n}", str(n))
+
+
+CUR_SIGN = {"EUR": "€", "PLN": "zł", "USD": "$"}
+
+
+def money(lang, cur, v):
+    """Как Intl.NumberFormat(lang, {currency, narrowSymbol, без копеек, без разделителя тысяч})."""
+    sign = CUR_SIGN[cur]
+    if lang == "en":
+        return f"{sign}\u00a0{v}" if cur == "PLN" else f"{sign}{v}"
+    return f"{v}\u00a0{sign}"
+
+
+def page_currency(lang):
+    return "PLN" if lang == "pl" else "EUR"                # как langCur() в js/main.js
+
+
+def convert(site, cur, eur):
+    """Как conv() в js/main.js: курс — ЕЦБ (см. resolve_fx), запасной — из data/prices.json; округление — из CUR."""
+    rate = 1 if cur == "EUR" else float(site.get("fx", {}).get(cur) or site["prices"].get("rates", {}).get(cur) or site["cur"][cur]["rate"])
+    rnd = site["cur"][cur]["round"]
+    return int(_round_half_up(eur * rate / rnd) * rnd)
+
+
+def fetch_fx():
+    """Курс ЕЦБ: ({'PLN': .., 'USD': ..}, 'ГГГГ-ММ-ДД') или (None, '') без связи."""
+    import urllib.request
+    try:
+        req = urllib.request.Request(FX_URL, headers={"User-Agent": "site-build/1.0"})
+        with urllib.request.urlopen(req, timeout=10) as r:
+            d = json.load(r)
+        pln, usd = float(d["rates"]["PLN"]), float(d["rates"]["USD"])
+        if not (0.5 < pln < 50 and 0.1 < usd < 10):           # та же проверка, что в server.py
+            raise ValueError("strange rates")
+        return {"PLN": pln, "USD": usd}, str(d.get("date") or "")
+    except Exception:
+        return None, ""
+
+
+def _fx_amounts(site, rate):
+    """Все суммы в злотых, которые попадают в HTML, при курсе rate."""
+    p = site["prices"]
+    eur = list(p["types"].values()) + [p["extraPage"], p["extraLang"]] + [v for v in p["features"].values() if v is not None]
+    rnd = site["cur"]["PLN"]["round"]
+    return [int(_round_half_up(float(e) * rate / rnd) * rnd) for e in eur]
+
+
+def resolve_fx(site, warnings):
+    """Курс для цен в злотых. Если суммы при новом курсе ЕЦБ те же, что в прошлой сборке, остаётся прошлый курс —
+    страница не меняется каждый день без причины. Без связи — курс прошлой сборки, иначе — из data/prices.json."""
+    old = None
+    try:
+        m = re.search(r'data-fx-pln="([0-9.]+)" data-fx-date="([0-9-]*)"', read(out_path(FX_LANG)))
+        if m:
+            old = (float(m.group(1)), m.group(2))
+    except OSError:
+        pass
+    live, date = fetch_fx()
+    if live and old and _fx_amounts(site, old[0]) == _fx_amounts(site, live["PLN"]):
+        live, date = {"PLN": old[0]}, old[1]
+    if not live:
+        if old:
+            live, date = {"PLN": old[0]}, old[1]
+            warnings.append(f"нет связи с ЕЦБ ({FX_URL}) — злотые по курсу прошлой сборки {old[0]} от {old[1]}")
+        else:
+            live, date = {"PLN": float(site["prices"]["rates"]["PLN"])}, ""
+            warnings.append(f"нет связи с ЕЦБ ({FX_URL}) — злотые по запасному курсу из {PRICES}")
+    site["fx"], site["fx_date"] = {"PLN": live["PLN"]}, date
+
+
+def _round_half_up(x):                                     # Math.round из JavaScript
+    import math
+    return math.floor(x + 0.5)
+
+
+MONTHS = {
+    "en": "January February March April May June July August September October November December".split(),
+    "pl": "styczeń luty marzec kwiecień maj czerwiec lipiec sierpień wrzesień październik listopad grudzień".split(),
+    "ru": "январь февраль март апрель май июнь июль август сентябрь октябрь ноябрь декабрь".split(),
+    "de": "Januar Februar März April Mai Juni Juli August September Oktober November Dezember".split(),
+    "fr": "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split(),
+    "it": "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre".split(),
+    "es": "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split(),
+}
+DATE_FMT = {"ru": "{m} {y} г.", "es": "{m} de {y}"}
+
+
+def month_year(lang, iso):
+    m = re.match(r"(\d{4})-(\d{2})", iso or "")
+    if not m:
+        return ""
+    return DATE_FMT.get(lang, "{m} {y}").format(m=MONTHS[lang][int(m.group(2)) - 1], y=m.group(1))
+
+
+def esc(v):                                                # как esc() в js/main.js
+    return str(v if v is not None else "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;").replace("'", "&#39;")
+
+
+def stars_html(n):
+    return "".join(f'<span class="{"" if i < n else "off"}">★</span>' for i in range(5))
+
+
+def site_values(site, D, lang, t, tp):
+    """Подстановки {{…}} с ценами, сроками, работами и отзывами для страницы языка lang."""
+    v = {}
+    cur = page_currency(lang)
+    # метка курса, по которому посчитаны злотые (по ней же следующая сборка понимает, менялись ли суммы)
+    v["fx_attr"] = f' data-fx-pln="{site["fx"]["PLN"]}" data-fx-date="{site.get("fx_date", "")}"' if cur == "PLN" and site.get("fx") else ""
+    prices, plan = site["prices"], site["plan"]
+    # услуги: иконка, «от …», «от N дней»
+    for k, T in plan["types"].items():
+        v[f"svc_icon_{k}"] = T["icon"]
+        v[f"svc_price_{k}"] = esc(f'{t("pr.from")} {money(lang, cur, convert(site, cur, prices["types"][k]))}')
+        v[f"svc_days_{k}"] = esc(plural(tp("svc.time"), lang, int(T["days"])))
+    # окно цен: тот же список, что строит renderPrice() в js/main.js
+    rows = [f'<li><span>{T["icon"]} {esc(t("calc.t." + k))}</span><b>{esc(t("pr.from"))} {money(lang, cur, convert(site, cur, prices["types"][k]))}</b></li>'
+            for k, T in plan["types"].items() if k in prices["types"]]
+    extra = [f'<li><span>{esc(t("pr.extraPage"))}</span><b>+{money(lang, cur, convert(site, cur, prices["extraPage"]))}</b></li>',
+             f'<li><span>{esc(t("pr.extraLang"))}</span><b>+{money(lang, cur, convert(site, cur, prices["extraLang"]))}</b></li>']
+    for k, val in prices["features"].items():
+        extra.append(f'<li><span>{esc(t("calc.f." + k))}</span><b>{esc(t("pr.support")) if val is None else "+" + money(lang, cur, convert(site, cur, val))}</b></li>')
+    extra.append(f'<li><span>{esc(t("pr.urgent"))}</span><b>+{int(round(float(prices.get("urgent") or 0)))}%</b></li>')
+    v["price_list"] = f'<ul>{"".join(rows)}</ul><ul>{"".join(extra)}</ul>'
+    # работы: карточки галереи (как initGallery в js/main.js; 3D-раскладку потом делает скрипт)
+    cards = []
+    for i, w in enumerate(site["works"]):
+        wl = lang if not w.get("langs") or lang in w["langs"] else "en"
+        url = w["url"] + ("&" if "?" in w["url"] else "?") + f"lang={wl}&from=site"
+        art = (f'<span class="g3d__photo{" is-contain" if w.get("fit") == "contain" else ""}" role="img" aria-label="{esc(w["name"])}" '
+               f'style="background-image:url({esc(w["img"])}){";background-position:" + w["pos"] if w.get("pos") else ""}"></span>') if w.get("img") else ""
+        cards.append(
+            f'\n      <article class="g3d__card" data-i="{i}" tabindex="0">'
+            f'\n        <div class="g3d__inner" style="--g1:{w["g"][0]};--g2:{w["g"][1]}">'
+            f'\n          <div class="g3d__art">{art}<span class="g3d__badge{" live" if w.get("live") else ""}" data-badge>{esc(t("gal.live" if w.get("live") else "gal.demo"))}</span><span class="g3d__shine"></span><span class="g3d__flash"></span></div>'
+            f'\n          <div class="g3d__info"><small data-cat>{esc(t("gal.c." + w["key"]))}</small><h3>{esc(w["name"])}</h3><a class="g3d__open" href="{esc(url)}" target="_blank" rel="noopener" draggable="false" data-open>{esc(t("gal.open"))}</a></div>'
+            f'\n          <span class="g3d__dim"></span>\n        </div>\n      </article>')
+    v["gallery"] = "".join(cards) + "\n          "
+    # отзывы: как loadReviews()/reviewCard() в js/main.js — только опубликованные, ничего не придумываем
+    revs = site["reviews"]
+    if revs:
+        avg = sum(r["rating"] for r in revs) / len(revs)
+        avg_txt = f"{avg:.1f}" if lang == "en" else f"{avg:.1f}".replace(".", ",")
+        count = plural(tp("rev.count"), lang, len(revs))
+        v.update(rev_avg=avg_txt, rev_avg_or_dash=avg_txt, rev_stars=stars_html(int(_round_half_up(avg))), rev_count=esc(count),
+                 hero_count=esc(t("rev.avg").replace("{count}", count)), hero_rating_hidden="")
+        items = []
+        for r in revs[: site["page"]]:
+            name = r["name"]
+            if lang != "ru" and re.search(r"[а-яёіїєґў]", name, re.I):
+                name = "".join((site["translit"].get(ch.lower(), ch) if ch == ch.lower() else
+                                site["translit"].get(ch.lower(), ch)[:1].upper() + site["translit"].get(ch.lower(), ch)[1:])
+                               if ch.lower() in site["translit"] else ch for ch in name)
+            c = site["avatar"][sum(ord(ch) for ch in r["name"]) % len(site["avatar"])]
+            tr = r.get("tr", {}).get(lang) if r.get("lang") and r.get("lang") != lang else ""
+            text = (f'<p class="review__text" data-tr="{esc(tr)}" data-orig="{esc(r["text"])}">{esc(tr)}</p>\n        '
+                    f'<button type="button" class="review__orig" data-show-orig>{esc(t("rev.orig"))}</button>') if tr else f'<p class="review__text">{esc(r["text"])}</p>'
+            role = f'<small>{esc(r["role"])}</small>' if r.get("role") else ""
+            ver = f'<span class="review__verified">✓ {esc(t("rev.verified"))}</span>' if r.get("verified") else ""
+            items.append(f'''
+      <article class="review reveal">
+        <div class="review__top">
+          <div class="stars" aria-label="{esc(t("rev.rateAria").replace("{n}", str(r["rating"])))}">{stars_html(r["rating"])}</div>
+          <span class="review__date">{esc(month_year(lang, r.get("date")))}</span>
+        </div>
+        {text}
+        <div class="review__author">
+          <span class="review__avatar" style="background:linear-gradient(135deg, {c[0]}, {c[1]})">{esc((name.strip()[:1] or "?").upper())}</span>
+          <div><b>{esc(name)}</b>{role}{ver}</div>
+        </div>
+      </article>''')
+        v["reviews_list"] = "".join(items)
+        v["more_hidden"] = "" if len(revs) > site["page"] else " hidden"
+    else:
+        v.update(rev_avg="", rev_avg_or_dash="—", rev_stars=stars_html(0), rev_count=esc(t("rev.none")), hero_count="",
+                 hero_rating_hidden=" hidden", more_hidden=" hidden",
+                 reviews_list=f'''
+        <div class="reviews__empty reveal">
+          <h3>{t("rev.emptyTitle")}</h3>
+          <p>{t("rev.emptyText")}</p>
+          <button class="btn btn--primary" data-open-review><span>{t("rev.emptyBtn")}</span></button>
+        </div>''')
+    return v
+
+
 # ───────────────────────── Разметка шаблона ─────────────────────────
 
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
@@ -347,7 +591,14 @@ def set_attr(tag_text, name, value):
     return tag_text[: -len(close)].rstrip() + f' {name}="{val}"' + close
 
 
-def render(template, D, lang, problems):
+def render(template, D, lang, problems, site):
+    def tp(key):                                           # перевод с формами множественного числа (объект)
+        v = D.get(lang, {}).get(key)
+        if not isinstance(v, dict):
+            problems.append(f"[{lang}] «{key}» — нет форм множественного числа")
+            return {}
+        return v
+
     def t(key):
         v = D.get(lang, {}).get(key)
         if v is None:
@@ -397,11 +648,20 @@ def render(template, D, lang, problems):
         "@context": "https://schema.org",
         "@graph": [
             {"@type": "Organization", "@id": f"{SITE}/#organization", "name": "WebWorks", "url": f"{SITE}/",
-             "logo": f"{SITE}/avatar/webworks-avatar-1024.png"},
+             "logo": f"{SITE}/avatar/webworks-avatar-1024.png",
+             "hasOfferCatalog": {"@type": "OfferCatalog", "name": html.unescape(re.sub(r"<[^>]+>", "", t("svc.title"))),
+                                 "itemListElement": [
+                                     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": t("calc.t." + k), "description": t("svc.d." + k)},
+                                      "priceSpecification": {"@type": "PriceSpecification", "minPrice": convert(site, page_currency(lang), site["prices"]["types"][k]),
+                                                             "priceCurrency": page_currency(lang)}}
+                                     for k in site["plan"]["types"] if k in site["prices"]["types"]]}},
             {"@type": "WebSite", "@id": f"{SITE}/#website", "name": "WebWorks", "url": f"{SITE}/",
              "inLanguage": LANGS, "publisher": {"@id": f"{SITE}/#organization"}},
             {"@type": "WebPage", "@id": f"{url}#webpage", "url": url, "name": title, "description": desc,
              "inLanguage": lang, "isPartOf": {"@id": f"{SITE}/#website"}, "about": {"@id": f"{SITE}/#organization"}},
+            {"@type": "FAQPage", "@id": f"{url}#faq", "inLanguage": lang, "isPartOf": {"@id": f"{url}#webpage"},
+             "mainEntity": [{"@type": "Question", "name": t(f"ask.q{n}"), "acceptedAnswer": {"@type": "Answer", "text": t(f"ask.a{n}")}}
+                            for n in range(1, 9)]},
         ],
     }
     ld = json.dumps(jsonld, ensure_ascii=False, indent=2).replace("</", "<\\/")
@@ -417,6 +677,7 @@ def render(template, D, lang, problems):
         "hreflang": hreflang, "jsonld": ld, "lang_list": lang_list,
         "title": html.escape(title, quote=True), "desc": html.escape(desc, quote=True),
     }
+    values.update(site_values(site, D, lang, t, tp))
     page = re.sub(r"\{\{(\w+)\}\}", lambda m: values[m.group(1)] if m.group(1) in values else m.group(0), page)
     for m in re.finditer(r"\{\{\w+\}\}", page):
         problems.append(f"[{lang}] не заполнено {m.group(0)}")
@@ -484,6 +745,26 @@ def check_page(lang, page, problems, warnings):
     for m in re.finditer(r'(?:src|href)="(?!https?:|/|#|mailto:|tel:|data:|viber:|javascript:)([^"]+)"', page):
         problems.append(f"[{lang}] относительный путь «{m.group(1)}» — на /{lang}/ он не откроется")
     return sc.heads
+
+
+def check_content(lang, page, D, site, problems):
+    """Коммерческое содержимое должно стоять в HTML: услуги с ценами, FAQ, работы, отзывы."""
+    for k in site["plan"]["types"]:
+        m = re.search(r'data-svc-price="' + k + r'">([^<]*)<', page)
+        if not m or not re.search(r"\d", m.group(1)):
+            problems.append(f"[{lang}] нет цены «от» для услуги {k}")
+        m = re.search(r'data-svc-days="' + k + r'">([^<]*)<', page)
+        if not m or not re.search(r"\d", m.group(1)):
+            problems.append(f"[{lang}] нет срока для услуги {k}")
+    if page.count('class="faq__item') != 8 or page.count("<summary>") != 8:
+        problems.append(f"[{lang}] в разделе FAQ должно быть 8 вопросов")
+    if page.count('class="g3d__card"') != len(site["works"]):
+        problems.append(f"[{lang}] в галерее не все работы")
+    none = D[lang].get("rev.none", "")
+    if site["reviews"] and (none and none in page):
+        problems.append(f"[{lang}] «{none}» на странице, хотя отзывы опубликованы")
+    if site["reviews"] and page.count('<article class="review ') != min(len(site["reviews"]), site["page"]):
+        problems.append(f"[{lang}] опубликованные отзывы не попали в HTML")
 
 
 def translation_gaps(D):
@@ -559,11 +840,19 @@ def main():
         print("ОШИБКА: список языков в js/i18n.js не совпадает с LANGS в tools/build_pages.py")
         return 2
 
+    try:
+        site = load_site_data()
+    except (JSError, OSError, ValueError, KeyError) as e:
+        print(f"ОШИБКА чтения данных сайта ({MAIN_JS}, {PRICES}, {REVIEWS}): {e}")
+        return 2
+
     template = read(TEMPLATE)
     problems, warnings, pages = [], [], {}
+    resolve_fx(site, warnings)
     for lang in LANGS:
-        pages[lang] = render(template, D, lang, problems)
+        pages[lang] = render(template, D, lang, problems, site)
         check_page(lang, pages[lang], problems, warnings)
+        check_content(lang, pages[lang], D, site, problems)
     gaps = translation_gaps({k: v for k, v in D.items() if k != "_LANGS"})
 
     changed = []

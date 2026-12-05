@@ -16,6 +16,7 @@ import os
 import re
 import secrets
 import subprocess
+import sys
 import threading
 import time
 import uuid
@@ -249,14 +250,38 @@ def _git(*args):
     return r.returncode, (r.stdout + r.stderr).strip()
 
 
+# Языковые страницы содержат цены «от» и отзывы прямо в HTML (для поисковиков) — после изменений в кабинете
+# их нужно пересобрать (tools/build_pages.py). Пересобираются, только если шаблон и переводы без неотправленных
+# правок: иначе в коммит кабинета попали бы чужие, ещё не готовые изменения.
+PAGE_FILES = ("index.html", "pl/index.html", "ru/index.html", "de/index.html", "fr/index.html", "it/index.html",
+              "es/index.html", "sitemap.xml")
+PAGE_SOURCES = ("_src", "js", "tools")
+
+
+def _rebuild_pages():
+    """Пересобрать языковые страницы. Возвращает файлы для коммита (пусто — пересборка пропущена)."""
+    code, out = _git("status", "--porcelain", "--", *PAGE_SOURCES)
+    if code or out:
+        print("! Страницы не пересобраны: в _src/, js/ или tools/ есть неотправленные правки — "
+              "запустите python tools/build_pages.py и отправьте их вместе с этими правками")
+        return ()
+    r = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "build_pages.py")], cwd=ROOT,
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
+    if r.returncode:
+        print("! Страницы не пересобраны: " + (r.stdout + r.stderr).strip()[-300:])
+        return ()
+    return PAGE_FILES
+
+
 def _do_sync():
     try:
         write_public_reviews()
-        _git("add", "--", *SYNC_FILES)
-        if _git("diff", "--cached", "--quiet", "--", *SYNC_FILES)[0] == 0:
+        files = SYNC_FILES + _rebuild_pages()
+        _git("add", "--", *files)
+        if _git("diff", "--cached", "--quiet", "--", *files)[0] == 0:
             state, msg = "ok", "Изменений для GitHub нет"
         else:
-            code, out = _git("commit", "-m", "Кабинет: обновление цен и отзывов", "--", *SYNC_FILES)
+            code, out = _git("commit", "-m", "Кабинет: обновление цен и отзывов", "--", *files)
             if code:
                 raise RuntimeError(out)
             code, out = _git("pull", "--rebase", "--autostash")   # забираем правки, сделанные на GitHub
@@ -625,8 +650,14 @@ class Handler(SimpleHTTPRequestHandler):
             super().log_message(fmt, *args)
 
 
+class Server(ThreadingHTTPServer):
+    # очередь входящих соединений: по умолчанию 5 — на Windows браузер, открывающий страницу (стили, скрипты,
+    # картинки работ сразу), получает отказ в соединении, и страница загружается не полностью
+    request_queue_size = 64
+
+
 if __name__ == "__main__":
-    server = ThreadingHTTPServer((HOST, PORT), Handler)
+    server = Server((HOST, PORT), Handler)
     print(f"Сайт:     http://localhost:{PORT}")
     print(f"Админка:  http://localhost:{PORT}/admin.html")
     if not os.environ.get("ADMIN_PASSWORD"):

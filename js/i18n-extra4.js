@@ -143,3 +143,92 @@ I18N.add({
   it: { "cur.aria": "Valuta" },
   es: { "cur.aria": "Moneda" }
 });
+
+/* Раздел «Услуги и цены» и раздел «Частые вопросы» (ответы — те же ключи ask.qN и ask.aN, что у ассистента).
+   Цены «от» и сроки подставляются сами: цены — из data/prices.json, сроки — из PLAN в js/main.js. */
+I18N.add({
+  ru: {
+    "svc.eyebrow": "✦ Услуги и цены", "svc.title": 'Виды сайтов <span class="accent">и цены</span>',
+    "svc.lead": "Каждый сайт проектирую и программирую под ваш бизнес — удобный на телефоне, быстрый, на нужных языках. Стартовые цены и сроки:",
+    "svc.d.landing": "Одна страница, которая показывает ваше предложение и ведёт клиента к заявке, — для рекламы, новой услуги или быстрого старта в интернете.",
+    "svc.d.business": "Сайт до 5 страниц: услуги, цены, фото и контакты. Классический выбор для небольшой компании, салона, мастерской или специалиста.",
+    "svc.d.corp": "До 10 страниц для компании с несколькими услугами, филиалами или отделами — с понятной структурой, чтобы клиент быстро находил нужное.",
+    "svc.d.shop": "Каталог товаров и корзина. Онлайн-оплату, связь с Google Таблицами и дополнительные языки можно добавить опционально.",
+    "svc.d.tool": "Калькулятор цен, конфигуратор товара или форма заказа прямо на вашем сайте — как конфигуратор и система заказов в моём портфолио.",
+    "svc.time": { one: "от {n} дня", few: "от {n} дней", many: "от {n} дней", other: "от {n} дня" },
+    "svc.calc": "Рассчитать проект",
+    "faq.eyebrow": "✦ Вопросы и ответы", "faq.title": 'Частые <span class="accent">вопросы</span>'
+  },
+  en: {
+    "svc.eyebrow": "✦ Services & prices", "svc.title": 'Website services <span class="accent">and prices</span>',
+    "svc.lead": "Each site is designed and coded for your business — mobile-friendly, fast and in the languages you need. Starting prices and typical timelines:",
+    "svc.d.landing": "One page that presents your offer and leads visitors to contact you — for an ad campaign, a new service or a quick start online.",
+    "svc.d.business": "A brochure website of up to 5 pages: services, prices, photos and contacts. The classic choice for a small business, a salon, a workshop or a freelancer.",
+    "svc.d.corp": "Up to 10 pages for a company with several services, locations or departments — structured so customers quickly find what they need.",
+    "svc.d.shop": "Product catalog and cart. Online payment, Google Sheets integration and extra languages can be added as options.",
+    "svc.d.tool": "A price calculator, product configurator or order form that runs on your website — like the configurator and order system in my portfolio.",
+    "svc.time": { one: "from {n} day", other: "from {n} days" },
+    "svc.calc": "Calculate your project",
+    "faq.eyebrow": "✦ FAQ", "faq.title": 'Frequently asked <span class="accent">questions</span>'
+  },
+  pl: {
+    "svc.eyebrow": "✦ Usługi i ceny", "svc.title": 'Rodzaje stron <span class="accent">i ceny</span>',
+    "svc.lead": "Każdą stronę projektuję i koduję pod Twoją firmę — wygodna na telefonie, szybka i w potrzebnych językach. Ceny i terminy na start:",
+    "svc.d.landing": "Jedna strona, która przedstawia ofertę i prowadzi klienta do kontaktu — na kampanię reklamową, nową usługę lub szybki start w sieci.",
+    "svc.d.business": "Strona do 5 podstron: usługi, cennik, zdjęcia i kontakt. Klasyczny wybór dla małej firmy, salonu, warsztatu lub specjalisty.",
+    "svc.d.corp": "Do 10 podstron dla firmy z wieloma usługami, oddziałami lub działami — z czytelną strukturą, by klient szybko znalazł to, czego szuka.",
+    "svc.d.shop": "Katalog produktów i koszyk. Płatności online, integrację z Google Sheets i kolejne języki można dodać jako opcje.",
+    "svc.d.tool": "Kalkulator cen, konfigurator produktu lub formularz zamówień działający na Twojej stronie — jak konfigurator i system zamówień w moim portfolio.",
+    "svc.time": { one: "od {n} dnia", few: "od {n} dni", many: "od {n} dni", other: "od {n} dni" },
+    "svc.calc": "Policz swój projekt",
+    "faq.eyebrow": "✦ FAQ", "faq.title": 'Najczęstsze <span class="accent">pytania</span>'
+  },
+  de: {
+    "svc.eyebrow": "✦ Leistungen & Preise", "svc.title": 'Website-Pakete <span class="accent">und Preise</span>',
+    "svc.lead": "Jede Website wird für Ihr Unternehmen gestaltet und programmiert – mobilfreundlich, schnell und in den Sprachen, die Sie brauchen. Einstiegspreise und typische Dauer:",
+    "svc.d.landing": "Eine Seite, die Ihr Angebot zeigt und Besucher zur Kontaktaufnahme führt – für Werbekampagnen, eine neue Leistung oder den schnellen Start online.",
+    "svc.d.business": "Bis zu 5 Seiten: Leistungen, Preise, Fotos und Kontakt. Die klassische Wahl für kleine Unternehmen, Salons, Werkstätten oder Selbstständige.",
+    "svc.d.corp": "Bis zu 10 Seiten für Unternehmen mit mehreren Leistungen, Standorten oder Abteilungen – klar aufgebaut, damit Kunden schnell finden, was sie suchen.",
+    "svc.d.shop": "Produktkatalog und Warenkorb. Online-Zahlung, Google-Sheets-Anbindung und weitere Sprachen sind als Optionen möglich.",
+    "svc.d.tool": "Preisrechner, Produktkonfigurator oder Bestellformular direkt auf Ihrer Website – wie der Konfigurator und das Bestellsystem in meinem Portfolio.",
+    "svc.time": { one: "ab {n} Tag", other: "ab {n} Tagen" },
+    "svc.calc": "Projekt berechnen",
+    "faq.eyebrow": "✦ FAQ", "faq.title": 'Häufige <span class="accent">Fragen</span>'
+  },
+  fr: {
+    "svc.eyebrow": "✦ Services et tarifs", "svc.title": 'Types de sites <span class="accent">et tarifs</span>',
+    "svc.lead": "Chaque site est conçu et codé pour votre entreprise — adapté au mobile, rapide et dans les langues dont vous avez besoin. Prix de départ et délais habituels :",
+    "svc.d.landing": "Une page qui présente votre offre et incite les visiteurs à vous contacter — pour une campagne, un nouveau service ou un lancement rapide.",
+    "svc.d.business": "Jusqu’à 5 pages : services, tarifs, photos et contact. Le choix classique pour une petite entreprise, un salon, un atelier ou un indépendant.",
+    "svc.d.corp": "Jusqu’à 10 pages pour une entreprise avec plusieurs services, sites ou départements — une structure claire pour que vos clients trouvent vite l’essentiel.",
+    "svc.d.shop": "Catalogue produits et panier. Paiement en ligne, intégration Google Sheets et langues supplémentaires en option.",
+    "svc.d.tool": "Calculateur de prix, configurateur de produit ou formulaire de commande sur votre site — comme le configurateur et le système de commandes de mon portfolio.",
+    "svc.time": { one: "dès {n} jour", other: "dès {n} jours" },
+    "svc.calc": "Calculer mon projet",
+    "faq.eyebrow": "✦ FAQ", "faq.title": 'Questions <span class="accent">fréquentes</span>'
+  },
+  it: {
+    "svc.eyebrow": "✦ Servizi e prezzi", "svc.title": 'Tipi di siti <span class="accent">e prezzi</span>',
+    "svc.lead": "Ogni sito è progettato e sviluppato per la tua attività — ottimizzato per smartphone, veloce e nelle lingue che ti servono. Prezzi di partenza e tempi tipici:",
+    "svc.d.landing": "Una pagina che presenta la tua offerta e porta i visitatori a contattarti — per una campagna, un nuovo servizio o un avvio rapido online.",
+    "svc.d.business": "Fino a 5 pagine: servizi, prezzi, foto e contatti. La scelta classica per una piccola impresa, un salone, un’officina o un libero professionista.",
+    "svc.d.corp": "Fino a 10 pagine per un’azienda con più servizi, sedi o reparti — con una struttura chiara, così i clienti trovano subito ciò che cercano.",
+    "svc.d.shop": "Catalogo prodotti e carrello. Pagamento online, integrazione con Google Sheets e altre lingue disponibili come opzioni.",
+    "svc.d.tool": "Calcolatore di prezzi, configuratore di prodotto o modulo d’ordine sul tuo sito — come il configuratore e il sistema ordini del mio portfolio.",
+    "svc.time": { one: "da {n} giorno", other: "da {n} giorni" },
+    "svc.calc": "Calcola il tuo progetto",
+    "faq.eyebrow": "✦ FAQ", "faq.title": 'Domande <span class="accent">frequenti</span>'
+  },
+  es: {
+    "svc.eyebrow": "✦ Servicios y precios", "svc.title": 'Tipos de web <span class="accent">y precios</span>',
+    "svc.lead": "Cada web se diseña y programa para tu negocio: adaptada al móvil, rápida y en los idiomas que necesitas. Precios de partida y plazos habituales:",
+    "svc.d.landing": "Una página que presenta tu oferta y lleva al visitante a contactarte: para una campaña, un nuevo servicio o empezar rápido en internet.",
+    "svc.d.business": "Hasta 5 páginas: servicios, precios, fotos y contacto. La opción clásica para una pequeña empresa, un salón, un taller o un profesional.",
+    "svc.d.corp": "Hasta 10 páginas para una empresa con varios servicios, sedes o departamentos, con una estructura clara para que el cliente encuentre rápido lo que busca.",
+    "svc.d.shop": "Catálogo de productos y carrito. Pago online, integración con Google Sheets e idiomas adicionales como opciones.",
+    "svc.d.tool": "Calculadora de precios, configurador de producto o formulario de pedidos en tu web, como el configurador y el sistema de pedidos de mi portafolio.",
+    "svc.time": { one: "desde {n} día", other: "desde {n} días" },
+    "svc.calc": "Calcula tu proyecto",
+    "faq.eyebrow": "✦ Preguntas frecuentes", "faq.title": 'Preguntas <span class="accent">frecuentes</span>'
+  }
+});

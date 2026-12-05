@@ -47,7 +47,78 @@
         "@id": "https://webworks-studio.com/#organization",
         "name": "WebWorks",
         "url": "https://webworks-studio.com/",
-        "logo": "https://webworks-studio.com/avatar/webworks-avatar-1024.png"
+        "logo": "https://webworks-studio.com/avatar/webworks-avatar-1024.png",
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Website services and prices",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Landing page",
+                "description": "One page that presents your offer and leads visitors to contact you — for an ad campaign, a new service or a quick start online."
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": 250,
+                "priceCurrency": "EUR"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Small business website",
+                "description": "A brochure website of up to 5 pages: services, prices, photos and contacts. The classic choice for a small business, a salon, a workshop or a freelancer."
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": 500,
+                "priceCurrency": "EUR"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Corporate website",
+                "description": "Up to 10 pages for a company with several services, locations or departments — structured so customers quickly find what they need."
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": 1000,
+                "priceCurrency": "EUR"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Online store",
+                "description": "Product catalog and cart. Online payment, Google Sheets integration and extra languages can be added as options."
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": 1600,
+                "priceCurrency": "EUR"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Calculator / configurator",
+                "description": "A price calculator, product configurator or order form that runs on your website — like the configurator and order system in my portfolio."
+              },
+              "priceSpecification": {
+                "@type": "PriceSpecification",
+                "minPrice": 700,
+                "priceCurrency": "EUR"
+              }
+            }
+          ]
+        }
       },
       {
         "@type": "WebSite",
@@ -80,6 +151,80 @@
         "about": {
           "@id": "https://webworks-studio.com/#organization"
         }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://webworks-studio.com/#faq",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@id": "https://webworks-studio.com/#webpage"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How much does a website cost?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It depends on the task — I price individually and with no obligation. Build your project in the “Your project” section or just message me: after a short chat I'll give you the exact price."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How long does it take?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A landing page from 5 days, a small business website 1–2 weeks, an online store about a month. I'll give an exact timeline once I know the scope."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do you work with other countries?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes! I work remotely across Europe and beyond. Your site can be in any of 7 languages — English, Polish, German, French, Italian, Spanish or Russian."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What do you need from me?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not much: tell me about your business and goals, send your logo, texts and photos if you have them. Design, code and launch are on me."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I edit the site myself?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The site is 100% yours: I'll hand over all access and show you how to update texts and photos."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a guarantee?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes: 30 days of free fixes after launch and replies within 24 hours."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who owns the domain?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You do. You choose the domain and register it in your name — I'll help pick it and set everything up. Hosting and access are also in your name."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there support after launch?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, if you want it — a monthly care plan: updates, backups, edits and tracking domain and hosting renewals. You can cancel any month."
+            }
+          }
+        ]
       }
     ]
   }
@@ -87,7 +232,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700;800&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=113">
+  <link rel="stylesheet" href="/css/style.css?v=114">
   <link rel="stylesheet" href="/css/inquiry.css?v=3">
   <link rel="stylesheet" href="/css/share.css?v=1">
   <!-- иконка сайта — глобус WebWorks (файлы видят мессенджеры, поисковики, iPhone/Android; во вкладке js/emblems.js заменяет её живым глобусом) -->
@@ -197,17 +342,17 @@
       <div class="hero__floor" aria-hidden="true"></div>
       <div class="container hero__inner">
         <div class="hero__text">
-        <p class="eyebrow reveal"><span class="dot"></span> <span data-i18n="hero.eyebrow">Custom websites for your business</span></p>
-        <h1 class="hero__title" data-i18n-html="hero.title"><span class="line"><span class="word">Made <i class="it">with heart,</i></span></span> <span class="line"><span class="word">trusted</span></span> <span class="line"><span class="word accent">by clients<em>.</em></span></span></h1>
-        <p class="hero__lead reveal" data-i18n="hero.lead">Here you'll find my portfolio and honest reviews from the people I've worked with. Explore the projects — and if we've already worked together, share your experience.</p>
+        <h1 class="eyebrow reveal"><span class="dot"></span> <span data-i18n="hero.eyebrow">Website development for small businesses</span></h1>
+        <p class="hero__title" data-i18n-html="hero.title"><span class="line"><span class="word">Made <i class="it">with heart,</i></span></span> <span class="line"><span class="word">trusted</span></span> <span class="line"><span class="word accent">by clients<em>.</em></span></span></p>
+        <p class="hero__lead reveal" data-i18n="hero.lead">I design and build fast, mobile-friendly websites for businesses in Poland and across Europe: landing pages, small business and corporate websites, online stores and web calculators. In the languages your customers speak, with the domain and all access in your name.</p>
         <div class="hero__actions reveal">
           <a href="#portfolio" class="btn btn--primary magnetic"><span data-i18n="hero.cta">View portfolio</span>
             <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <button class="btn btn--ghost magnetic" data-open-review><span data-i18n="btn.review">Leave a review</span></button>
         </div>
-        <div class="hero__rating reveal" id="heroRating" hidden>
-          <b id="heroAvg">5,0</b>
-          <div><div class="stars" id="heroStars"></div><small id="heroCount"></small></div>
+        <div class="hero__rating reveal" id="heroRating">
+          <b id="heroAvg">5.0</b>
+          <div><div class="stars" id="heroStars"><span class="">★</span><span class="">★</span><span class="">★</span><span class="">★</span><span class="">★</span></div><small id="heroCount">average rating · 1 review</small></div>
         </div>
         </div>
 
@@ -255,7 +400,7 @@
         <div class="section__head">
           <div>
             <p class="eyebrow reveal" data-scramble data-i18n="pf.eyebrow">01 — Portfolio</p>
-            <h2 class="section__title reveal" data-i18n-html="pf.title">My <span class="accent">work</span></h2>
+            <h2 class="section__title reveal" data-i18n-html="pf.title">Websites I’ve <span class="accent">built</span></h2>
           </div>
           <div class="device-switch reveal" role="group" aria-label="View" data-i18n-aria="pf.view">
             <button class="active" data-device="desktop" data-i18n="pf.desktop">Desktop</button>
@@ -265,7 +410,57 @@
 
         <!-- 3D-галерея проектов (карточки строит скрипт) -->
         <div class="g3d reveal" id="g3d">
-          <div class="g3d__stage" id="g3dStage"></div>
+          <div class="g3d__stage" id="g3dStage">
+      <article class="g3d__card" data-i="0" tabindex="0">
+        <div class="g3d__inner" style="--g1:#0b3b37;--g2:#3ee6b4">
+          <div class="g3d__art"><span class="g3d__photo" role="img" aria-label="ESP32 Firmware Studio" style="background-image:url(/images/projects/arduino-mega.jpg);background-position:45% 55%"></span><span class="g3d__badge live" data-badge>Live project</span><span class="g3d__shine"></span><span class="g3d__flash"></span></div>
+          <div class="g3d__info"><small data-cat>Arduino / ESP32 firmware store</small><h3>ESP32 Firmware Studio</h3><a class="g3d__open" href="https://luminous-profiterole.netlify.app/?lang=en&amp;from=site" target="_blank" rel="noopener" draggable="false" data-open>Open ↗</a></div>
+          <span class="g3d__dim"></span>
+        </div>
+      </article>
+      <article class="g3d__card" data-i="1" tabindex="0">
+        <div class="g3d__inner" style="--g1:#0f2a6b;--g2:#38bdf8">
+          <div class="g3d__art"><span class="g3d__photo" role="img" aria-label="AutoService" style="background-image:url(/images/projects/autoservice.jpg);background-position:50% 40%"></span><span class="g3d__badge" data-badge>Example</span><span class="g3d__shine"></span><span class="g3d__flash"></span></div>
+          <div class="g3d__info"><small data-cat>Car service website</small><h3>AutoService</h3><a class="g3d__open" href="https://vpauk81.github.io/WEBWORKS/demos/autoservice/index.html?lang=en&amp;from=site" target="_blank" rel="noopener" draggable="false" data-open>Open ↗</a></div>
+          <span class="g3d__dim"></span>
+        </div>
+      </article>
+      <article class="g3d__card" data-i="2" tabindex="0">
+        <div class="g3d__inner" style="--g1:#2e1d0c;--g2:#f59e0b">
+          <div class="g3d__art"><span class="g3d__photo" role="img" aria-label="Crown &amp; Blade" style="background-image:url(/images/projects/barbershop.jpg);background-position:50% 55%"></span><span class="g3d__badge" data-badge>Example</span><span class="g3d__shine"></span><span class="g3d__flash"></span></div>
+          <div class="g3d__info"><small data-cat>Barbershop with online booking</small><h3>Crown &amp; Blade</h3><a class="g3d__open" href="https://vpauk81.github.io/WEBWORKS/demos/barbershop/index.html?lang=en&amp;from=site" target="_blank" rel="noopener" draggable="false" data-open>Open ↗</a></div>
+          <span class="g3d__dim"></span>
+        </div>
+      </article>
+      <article class="g3d__card" data-i="3" tabindex="0">
+        <div class="g3d__inner" style="--g1:#24205e;--g2:#a78bfa">
+          <div class="g3d__art"><span class="g3d__photo" role="img" aria-label="VoltForge" style="background-image:url(/images/projects/electronics.jpg);background-position:50% 50%"></span><span class="g3d__badge" data-badge>Example</span><span class="g3d__shine"></span><span class="g3d__flash"></span></div>
+          <div class="g3d__info"><small data-cat>Electronics configurator</small><h3>VoltForge</h3><a class="g3d__open" href="https://vpauk81.github.io/WEBWORKS/demos/electronics/index.html?lang=en&amp;from=site" target="_blank" rel="noopener" draggable="false" data-open>Open ↗</a></div>
+          <span class="g3d__dim"></span>
+        </div>
+      </article>
+      <article class="g3d__card" data-i="4" tabindex="0">
+        <div class="g3d__inner" style="--g1:#123d22;--g2:#a3e635">
+          <div class="g3d__art"><span class="g3d__photo" role="img" aria-label="OrderFlow" style="background-image:url(/images/projects/business.jpg);background-position:50% 55%"></span><span class="g3d__badge" data-badge>Example</span><span class="g3d__shine"></span><span class="g3d__flash"></span></div>
+          <div class="g3d__info"><small data-cat>Order management system</small><h3>OrderFlow</h3><a class="g3d__open" href="https://vpauk81.github.io/WEBWORKS/demos/business-tools/index.html?lang=en&amp;from=site" target="_blank" rel="noopener" draggable="false" data-open>Open ↗</a></div>
+          <span class="g3d__dim"></span>
+        </div>
+      </article>
+      <article class="g3d__card" data-i="5" tabindex="0">
+        <div class="g3d__inner" style="--g1:#0c3b4d;--g2:#67e8f9">
+          <div class="g3d__art"><span class="g3d__photo" role="img" aria-label="ClearForm" style="background-image:url(/images/projects/forms.jpg);background-position:50% 40%"></span><span class="g3d__badge" data-badge>Example</span><span class="g3d__shine"></span><span class="g3d__flash"></span></div>
+          <div class="g3d__info"><small data-cat>Smart contact forms</small><h3>ClearForm</h3><a class="g3d__open" href="https://vpauk81.github.io/WEBWORKS/demos/contact-forms/index.html?lang=en&amp;from=site" target="_blank" rel="noopener" draggable="false" data-open>Open ↗</a></div>
+          <span class="g3d__dim"></span>
+        </div>
+      </article>
+      <article class="g3d__card" data-i="6" tabindex="0">
+        <div class="g3d__inner" style="--g1:#5a1159;--g2:#ff6bcb">
+          <div class="g3d__art"><span class="g3d__photo" role="img" aria-label="Bloom" style="background-image:url(/images/projects/beauty.jpg);background-position:40% 35%"></span><span class="g3d__badge" data-badge>Example</span><span class="g3d__shine"></span><span class="g3d__flash"></span></div>
+          <div class="g3d__info"><small data-cat>Beauty salon website</small><h3>Bloom</h3><a class="g3d__open" href="https://vpauk81.github.io/WEBWORKS/demos/women/index.html?lang=en&amp;from=site" target="_blank" rel="noopener" draggable="false" data-open>Open ↗</a></div>
+          <span class="g3d__dim"></span>
+        </div>
+      </article>
+          </div>
           <div class="g3d__controls">
             <button class="g3d__arrow" id="g3dPrev" type="button" aria-label="Previous project" data-i18n-aria="gal.prev">←</button>
             <div class="g3d__dots" id="g3dDots"></div>
@@ -435,6 +630,31 @@
 
 
 
+    <!-- Услуги и цены: цены «от» — из data/prices.json, сроки — из PLAN в js/main.js (подставляет tools/build_pages.py, обновляет js/main.js) -->
+    <section class="section svc" id="services">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow reveal" data-i18n="svc.eyebrow">✦ Services &amp; prices</p>
+            <h2 class="section__title reveal" data-i18n-html="svc.title">Website services <span class="accent">and prices</span></h2>
+          </div>
+        </div>
+        <p class="own__lead reveal" data-i18n="svc.lead">Each site is designed and coded for your business — mobile-friendly, fast and in the languages you need. Starting prices and typical timelines:</p>
+        <div class="own__cards svc__cards">
+          <article class="own__card svc__card reveal"><span class="own__ico" aria-hidden="true">🚀</span><h3 data-i18n="calc.t.landing">Landing page</h3><span class="svc__sub" data-i18n="calc.ts.landing">1 page</span><p class="svc__desc" data-i18n="svc.d.landing">One page that presents your offer and leads visitors to contact you — for an ad campaign, a new service or a quick start online.</p><div class="svc__meta"><b data-svc-price="landing">from €250</b><span data-svc-days="landing">from 5 days</span></div></article>
+          <article class="own__card svc__card reveal"><span class="own__ico" aria-hidden="true">💼</span><h3 data-i18n="calc.t.business">Small business website</h3><span class="svc__sub" data-i18n="calc.ts.business">up to 5 pages</span><p class="svc__desc" data-i18n="svc.d.business">A brochure website of up to 5 pages: services, prices, photos and contacts. The classic choice for a small business, a salon, a workshop or a freelancer.</p><div class="svc__meta"><b data-svc-price="business">from €500</b><span data-svc-days="business">from 8 days</span></div></article>
+          <article class="own__card svc__card reveal"><span class="own__ico" aria-hidden="true">🏢</span><h3 data-i18n="calc.t.corp">Corporate website</h3><span class="svc__sub" data-i18n="calc.ts.corp">up to 10 pages</span><p class="svc__desc" data-i18n="svc.d.corp">Up to 10 pages for a company with several services, locations or departments — structured so customers quickly find what they need.</p><div class="svc__meta"><b data-svc-price="corp">from €1000</b><span data-svc-days="corp">from 14 days</span></div></article>
+          <article class="own__card svc__card reveal"><span class="own__ico" aria-hidden="true">🛒</span><h3 data-i18n="calc.t.shop">Online store</h3><span class="svc__sub" data-i18n="calc.ts.shop">catalog and cart</span><p class="svc__desc" data-i18n="svc.d.shop">Product catalog and cart. Online payment, Google Sheets integration and extra languages can be added as options.</p><div class="svc__meta"><b data-svc-price="shop">from €1600</b><span data-svc-days="shop">from 21 days</span></div></article>
+          <article class="own__card svc__card reveal"><span class="own__ico" aria-hidden="true">🧮</span><h3 data-i18n="calc.t.tool">Calculator / configurator</h3><span class="svc__sub" data-i18n="calc.ts.tool">web tool</span><p class="svc__desc" data-i18n="svc.d.tool">A price calculator, product configurator or order form that runs on your website — like the configurator and order system in my portfolio.</p><div class="svc__meta"><b data-svc-price="tool">from €700</b><span data-svc-days="tool">from 10 days</span></div></article>
+        </div>
+        <div class="svc__actions reveal">
+          <a href="#calc" class="btn btn--primary magnetic"><span data-i18n="svc.calc">Calculate your project</span> →</a>
+          <a href="#contact" class="btn btn--ghost magnetic" data-open-order><span data-i18n="inquiry_open">Send a request</span></a>
+        </div>
+        <p class="svc__note reveal" data-i18n="calc.note">I price every project individually — after a short chat, with no obligation.</p>
+      </div>
+    </section>
+
     <!-- Calc: конструктор проекта (без цен) -->
     <section class="section calc calc--collapsed" id="calc">
       <div class="story__stage cx-stage is-collapsed" id="calcStage">
@@ -562,14 +782,48 @@
           </div>
           <div class="reviews__summary reveal">
             <div class="reviews__score">
-              <b id="avgRating">—</b>
-              <div><div class="stars" id="avgStars"></div><small id="reviewsCount" data-i18n="rev.none">No reviews yet</small></div>
+              <b id="avgRating">5.0</b>
+              <div><div class="stars" id="avgStars"><span class="">★</span><span class="">★</span><span class="">★</span><span class="">★</span><span class="">★</span></div><small id="reviewsCount">1 review</small></div>
             </div>
             <button class="btn btn--primary magnetic" data-open-review><span data-i18n="btn.review">Leave a review</span></button>
           </div>
         </div>
-        <div class="reviews" id="reviewsList"></div>
+        <div class="reviews" id="reviewsList">
+      <article class="review reveal">
+        <div class="review__top">
+          <div class="stars" aria-label="Rated 5 out of 5"><span class="">★</span><span class="">★</span><span class="">★</span><span class="">★</span><span class="">★</span></div>
+          <span class="review__date">October 2026</span>
+        </div>
+        <p class="review__text" data-tr="I commissioned the creation of a website about Arduino and ESP32. I am very pleased with the result. The website looks professional, works smoothly, and meets my expectations. I highly recommend it!" data-orig="Zleciłem wykonanie strony internetowej dotyczącej Arduino i ESP32. Jestem bardzo zadowolony z efektu. Strona wygląda profesjonalnie, działa sprawnie i spełnia moje oczekiwania. Polecam!">I commissioned the creation of a website about Arduino and ESP32. I am very pleased with the result. The website looks professional, works smoothly, and meets my expectations. I highly recommend it!</p>
+        <button type="button" class="review__orig" data-show-orig>Translated automatically · show original</button>
+        <div class="review__author">
+          <span class="review__avatar" style="background:linear-gradient(135deg, #f9a8d4, #ec4899)">M</span>
+          <div><b>Marek K.</b></div>
+        </div>
+      </article></div>
         <div class="reviews__more"><button class="btn btn--ghost" id="moreReviews" hidden><span data-i18n="rev.more">Show more</span></button></div>
+      </div>
+    </section>
+
+    <!-- Частые вопросы -->
+    <section class="section faq" id="faq">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow reveal" data-i18n="faq.eyebrow">✦ FAQ</p>
+            <h2 class="section__title reveal" data-i18n-html="faq.title">Frequently asked <span class="accent">questions</span></h2>
+          </div>
+        </div>
+        <div class="faq__list">
+          <details class="faq__item reveal"><summary><h3 class="faq__q" data-i18n="ask.q1">How much does a website cost?</h3></summary><p data-i18n="ask.a1">It depends on the task — I price individually and with no obligation. Build your project in the “Your project” section or just message me: after a short chat I'll give you the exact price.</p></details>
+          <details class="faq__item reveal"><summary><h3 class="faq__q" data-i18n="ask.q2">How long does it take?</h3></summary><p data-i18n="ask.a2">A landing page from 5 days, a small business website 1–2 weeks, an online store about a month. I'll give an exact timeline once I know the scope.</p></details>
+          <details class="faq__item reveal"><summary><h3 class="faq__q" data-i18n="ask.q3">Do you work with other countries?</h3></summary><p data-i18n="ask.a3">Yes! I work remotely across Europe and beyond. Your site can be in any of 7 languages — English, Polish, German, French, Italian, Spanish or Russian.</p></details>
+          <details class="faq__item reveal"><summary><h3 class="faq__q" data-i18n="ask.q4">What do you need from me?</h3></summary><p data-i18n="ask.a4">Not much: tell me about your business and goals, send your logo, texts and photos if you have them. Design, code and launch are on me.</p></details>
+          <details class="faq__item reveal"><summary><h3 class="faq__q" data-i18n="ask.q5">Can I edit the site myself?</h3></summary><p data-i18n="ask.a5">Yes. The site is 100% yours: I'll hand over all access and show you how to update texts and photos.</p></details>
+          <details class="faq__item reveal"><summary><h3 class="faq__q" data-i18n="ask.q6">Is there a guarantee?</h3></summary><p data-i18n="ask.a6">Yes: 30 days of free fixes after launch and replies within 24 hours.</p></details>
+          <details class="faq__item reveal"><summary><h3 class="faq__q" data-i18n="ask.q7">Who owns the domain?</h3></summary><p data-i18n="ask.a7">You do. You choose the domain and register it in your name — I'll help pick it and set everything up. Hosting and access are also in your name.</p></details>
+          <details class="faq__item reveal"><summary><h3 class="faq__q" data-i18n="ask.q8">Is there support after launch?</h3></summary><p data-i18n="ask.a8">Yes, if you want it — a monthly care plan: updates, backups, edits and tracking domain and hosting renewals. You can cancel any month.</p></details>
+        </div>
       </div>
     </section>
 
@@ -749,7 +1003,7 @@
           <ul class="price__lines" id="priceLines"></ul>
         </div>
         <span class="calc__label" data-i18n="pr.list">Prices from</span>
-        <div class="price__list" id="priceList"></div>
+        <div class="price__list" id="priceList"><ul><li><span>🚀 Landing page</span><b>from €250</b></li><li><span>💼 Small business website</span><b>from €500</b></li><li><span>🏢 Corporate website</span><b>from €1000</b></li><li><span>🛒 Online store</span><b>from €1600</b></li><li><span>🧮 Calculator / configurator</span><b>from €700</b></li></ul><ul><li><span>Extra page</span><b>+€40</b></li><li><span>Extra language</span><b>+€100</b></li><li><span>Request form + notifications</span><b>+€80</b></li><li><span>Online calculator</span><b>+€250</b></li><li><span>Google Sheets</span><b>+€150</b></li><li><span>Online payment</span><b>+€200</b></li><li><span>Blog / news</span><b>+€150</b></li><li><span>SEO setup</span><b>+€120</b></li><li><span>“Wow” animations</span><b>+€200</b></li><li><span>Support after launch</span><b>by agreement</b></li><li><span>Rush order</span><b>+30%</b></li></ul></div>
         <p class="price__note" id="priceNote"></p>
         <button type="button" class="btn btn--primary price__send" id="priceSend"><span data-i18n="pr.send">Discuss on WhatsApp</span> ↗</button>
       </div>
@@ -788,14 +1042,14 @@
     </div>
   </div>
 
-  <script src="/js/i18n.js?v=4"></script>
-  <script src="/js/i18n-extra.js?v=2"></script>
-  <script src="/js/i18n-extra2.js?v=3"></script>
+  <script src="/js/i18n.js?v=5"></script>
+  <script src="/js/i18n-extra.js?v=3"></script>
+  <script src="/js/i18n-extra2.js?v=4"></script>
   <script src="/js/i18n-extra3.js?v=1"></script>
-  <script src="/js/i18n-extra4.js?v=14"></script>
+  <script src="/js/i18n-extra4.js?v=15"></script>
   <script src="/js/inquiry.js?v=4"></script>
   <script src="/js/emblems.js?v=18"></script>
-  <script src="/js/main.js?v=119"></script>
+  <script src="/js/main.js?v=120"></script>
   <script src="/js/share.js?v=1"></script>
 </body>
 </html>

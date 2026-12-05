@@ -1790,6 +1790,31 @@ html.light .own__plan { background: radial-gradient(ellipse at 15% 0%, rgba(124,
 }
 @media (max-width: 600px) { .own__list { grid-template-columns: 1fr; } }
 
+/* ---------- Услуги и цены — карточки в стиле .own__card ---------- */
+.svc__card { display: flex; flex-direction: column; }
+.svc__sub { display: block; margin: -2px 0 10px; font-size: 12.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.svc__card .svc__desc { flex: 1; }
+.svc__meta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
+.svc__meta b { font-family: "Playfair Display", Georgia, serif; font-weight: 500; font-size: 24px; line-height: 1.1; color: var(--text); }
+.svc__meta span { font-size: 14px; color: var(--muted); }
+.svc__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: clamp(24px, 3vw, 36px); }
+.svc__note { margin-top: 14px; font-size: 14px; color: var(--muted); max-width: 700px; }
+@media (max-width: 600px) { .svc__actions .btn { width: 100%; justify-content: center; } }
+
+/* ---------- Частые вопросы ---------- */
+.faq__list { display: grid; gap: 12px; max-width: 900px; }
+.faq__item { border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); transition: border-color .3s; }
+.faq__item[open] { border-color: rgba(184,255,92,.35); }
+.faq__item summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px clamp(18px, 2.4vw, 26px); cursor: pointer; list-style: none; border-radius: var(--radius); }
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--border); color: var(--accent); font-size: 19px; line-height: 1; transition: transform .3s var(--ease); }
+.faq__item[open] summary::after { transform: rotate(45deg); }
+.faq__item summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (hover: hover) { .faq__item:not([open]):hover { border-color: rgba(184,255,92,.25); } }
+.faq__q { font-size: clamp(16px, 1.2vw, 18px); font-weight: 600; line-height: 1.35; }
+.faq__item p { padding: 0 clamp(18px, 2.4vw, 26px) 20px; max-width: 780px; color: var(--muted); font-size: 15.5px; line-height: 1.6; }
+html.light .faq__item { background: #fff; }
+
 
 /* =========================================================
    3D-галерея v2: живое листание + анимированные иллюстрации

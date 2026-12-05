@@ -659,9 +659,6 @@ def render(template, D, lang, problems, site):
              "inLanguage": LANGS, "publisher": {"@id": f"{SITE}/#organization"}},
             {"@type": "WebPage", "@id": f"{url}#webpage", "url": url, "name": title, "description": desc,
              "inLanguage": lang, "isPartOf": {"@id": f"{SITE}/#website"}, "about": {"@id": f"{SITE}/#organization"}},
-            {"@type": "FAQPage", "@id": f"{url}#faq", "inLanguage": lang, "isPartOf": {"@id": f"{url}#webpage"},
-             "mainEntity": [{"@type": "Question", "name": t(f"ask.q{n}"), "acceptedAnswer": {"@type": "Answer", "text": t(f"ask.a{n}")}}
-                            for n in range(1, 9)]},
         ],
     }
     ld = json.dumps(jsonld, ensure_ascii=False, indent=2).replace("</", "<\\/")
@@ -748,7 +745,8 @@ def check_page(lang, page, problems, warnings):
 
 
 def check_content(lang, page, D, site, problems):
-    """Коммерческое содержимое должно стоять в HTML: услуги с ценами, FAQ, работы, отзывы."""
+    """Коммерческое содержимое должно стоять в HTML: услуги с ценами, работы, отзывы.
+    Раздела FAQ на странице нет (решение владельца): вопросы и ответы — в ассистенте «Спросить»."""
     for k in site["plan"]["types"]:
         m = re.search(r'data-svc-price="' + k + r'">([^<]*)<', page)
         if not m or not re.search(r"\d", m.group(1)):
@@ -756,8 +754,6 @@ def check_content(lang, page, D, site, problems):
         m = re.search(r'data-svc-days="' + k + r'">([^<]*)<', page)
         if not m or not re.search(r"\d", m.group(1)):
             problems.append(f"[{lang}] нет срока для услуги {k}")
-    if page.count('class="faq__item') != 8 or page.count("<summary>") != 8:
-        problems.append(f"[{lang}] в разделе FAQ должно быть 8 вопросов")
     if page.count('class="g3d__card"') != len(site["works"]):
         problems.append(f"[{lang}] в галерее не все работы")
     none = D[lang].get("rev.none", "")

@@ -1,0 +1,39 @@
+/* =====================================================================
+   «Поделиться сайтом»: полоса над подвалом (копировать ссылку / поделиться)
+   и окно выбора мессенджера. Окно использует общие классы .modal и .mail-opt
+   из style.css — выглядит так же, как окно выбора почты. Код: js/share.js.
+   ===================================================================== */
+.share-bar {
+  display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px 14px;
+  padding: 26px 0 30px; margin-bottom: 30px; border-bottom: 1px solid var(--border); text-align: center;
+}
+.share-bar__text { color: var(--muted); font-size: 15px; margin-right: 6px; }
+.share-bar__text b { color: var(--text); font-weight: 700; }
+.share-bar__btns { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.share-bar .btn svg { width: 18px; height: 18px; }
+.share-bar .btn.is-done { border-color: var(--accent); color: var(--accent); }
+
+.modal__dialog--share { width: min(560px, 100%); }
+.share-pick__link {
+  display: flex; align-items: center; gap: 10px; margin: 0 0 18px; padding: 10px 12px 10px 16px;
+  border-radius: 14px; border: 1px solid var(--border); background: rgba(255,255,255,.03);
+}
+.share-pick__link code {
+  flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 13.5px; color: var(--accent);
+}
+.share-pick__link button {
+  flex: none; padding: 7px 12px; border-radius: 10px; font-size: 13px; font-weight: 700;
+  border: 1px solid var(--border); background: rgba(255,255,255,.05); transition: border-color .3s, color .3s;
+}
+.share-pick__link button:hover, .share-pick__link button.is-done { border-color: var(--accent); color: var(--accent); }
+.mail-opt__ico svg { display: block; }
+/* пока окно открыто, кнопка ассистента «>_» (она выше всех окон) не перекрывает варианты */
+body:has(#shareModal.open) .ask-btn { visibility: hidden; }
+
+@media (max-width: 600px) {
+  .share-bar { padding: 22px 0 26px; margin-bottom: 26px; }
+  .share-bar__text { width: 100%; margin: 0; }
+  .share-bar__btns { width: 100%; }
+  .share-bar__btns .btn { flex: 1 1 0; justify-content: center; }
+}

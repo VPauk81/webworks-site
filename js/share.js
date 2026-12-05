@@ -3,7 +3,7 @@
    • «Копировать ссылку» — кладёт адрес сайта в буфер обмена;
    • «Поделиться» — окно выбора: WhatsApp, Telegram, Viber, Facebook, почта, копирование
      и (на телефонах и в браузерах, где это есть) системное меню «Поделиться» со всеми приложениями.
-  Ссылка — на страницу текущего языка: https://webworks-studio.com/, /pl/, /ru/ …
+  Ссылка — всегда главная https://webworks-studio.com/: получатель попадает на окно выбора языка (правило владельца).
   Всё создаётся скриптом (разметки в HTML нет), стили — css/share.css. Язык меняется вместе с сайтом.
 */
 (() => {
@@ -64,7 +64,7 @@
           aria: "Compartir la web" }
   };
   const tr = (k) => (TR[I18N.lang] || TR.en)[k];
-  const url = () => SITE + I18N.urlFor(I18N.lang);
+  const url = () => SITE + "/";
   const enc = encodeURIComponent;
   const canNativeShare = typeof navigator.share === "function";
 

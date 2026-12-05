@@ -3,6 +3,7 @@
   Те же события и тот же формат, что в WEBWORKS (js/script.js, VISIT TRACKING):
     «Я здесь» (pageview) · «Смена языка» (language_view) · «Открыли описание» / «Пишут свои данные» /
     «Отправили заявку» (форма заявки) · «Покинул сайт» (site_left).
+  Пока вкладка открыта — раз в минуту «heartbeat»: в таблице у строки посетителя горит 🟢 (гаснет через 2 мин без сигнала).
   «Открыл пример» (demo_view) отправляет js/main.js — при клике по работе в галерее.
   ID визита — общий с портфолио (sessionStorage «ww_visit», его создаёт js/main.js и передаёт в портфолио как ?vid=…):
   в таблице посетитель — одна строка, даже если он перешёл с этого сайта в портфолио.
@@ -49,7 +50,8 @@
       screen: screen.width + "x" + screen.height,
       device: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "mobile" : "desktop",
       userAgent: navigator.userAgent,
-      diagnostic: LOCAL                        // компьютер владельца: в таблице — одна строка «ДИАГНОСТИКА»
+      diagnostic: LOCAL,                       // компьютер владельца: в таблице — одна строка «ДИАГНОСТИКА»
+      site: "main"                             // главный сайт (у ДИАГНОСТИКИ — значок 🌐; портфолио — 💼)
     };
   };
   const post = (payload) => {
@@ -91,6 +93,12 @@
     new MutationObserver(() => { if (status.classList.contains("is-shown")) send("inquiry_sent"); })
       .observe(status, { attributes: true, attributeFilter: ["class"] });
   }
+
+  /* ---------- «Я ещё на сайте»: пока вкладка открыта и видна — сигнал раз в минуту (в таблице у строки горит 🟢) ---------- */
+  setInterval(() => {
+    if (document.hidden) return;
+    post(Object.assign({ type: "visit", event: "heartbeat", visitId: loadVisit().id }, context()));
+  }, 60000);
 
   /* ---------- «Покинул сайт»: закрыл вкладку, ушёл или свернул браузер ---------- */
   let lastLeft = 0;

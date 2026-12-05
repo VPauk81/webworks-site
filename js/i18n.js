@@ -529,6 +529,16 @@ window.I18N = (() => {
   const path = location.pathname.replace(/index\.html$/, "");
   const pathLang = (() => { const m = path.match(/^\/([a-z]{2})\/$/); return m && CODES.includes(m[1]) && m[1] !== MAIN ? m[1] : null; })();
   const isSitePage = path === "/" || !!pathLang;                  // главная или языковая страница (не privacy, не кабинет)
+  // Обновление (F5, «Обновить») языковой страницы /pl/, /de/ … ведёт на главную «/» с окном выбора языка — правило владельца:
+  // браузер не «запоминает» язык. Обычный заход по ссылке, из закладки или из поиска (и поисковые роботы) — без изменений.
+  if (pathLang) {
+    let reload = false;
+    try {
+      const nav = performance.getEntriesByType("navigation")[0];
+      reload = nav ? nav.type === "reload" : !!(performance.navigation && performance.navigation.type === 1);
+    } catch (e) {}
+    if (reload) { document.documentElement.style.visibility = "hidden"; location.replace("/"); }
+  }
   const saved = (() => { try { const s = localStorage.getItem("ww_lang"); return CODES.includes(s) ? s : null; } catch (e) { return null; } })();
   const browserLang = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""])
     .map(x => String(x || "").slice(0, 2).toLowerCase()).find(x => CODES.includes(x)) || MAIN;

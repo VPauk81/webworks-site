@@ -18,18 +18,18 @@ window.I18N = (() => {
   ];
   const PF = 'href="https://vpauk81.github.io/WEBWORKS/" target="_blank" rel="noopener"';
   const PF_FORM = 'href="#contact" data-open-order';   // форма заявки на этом сайте
-  const PRIV = 'href="privacy.html" target="_blank"';
+  const PRIV = 'href="/privacy.html" target="_blank"';
   const TITLE = (a, b, c) =>
-    `<span class="line"><span class="word">${a}</span></span><span class="line"><span class="word">${b}</span></span><span class="line"><span class="word accent">${c}<em>.</em></span></span>`;
+    `<span class="line"><span class="word">${a}</span></span> <span class="line"><span class="word">${b}</span></span> <span class="line"><span class="word accent">${c}<em>.</em></span></span>`; // пробелы — чтобы поисковик читал «…heart, trusted by…», на вид не влияют
 
   const D = {
     /* ======================= РУССКИЙ ======================= */
     ru: {
-      "meta.title": "WebWorks — портфолио и отзывы клиентов",
-      "meta.desc": "WebWorks — портфолио веб-разработки и отзывы клиентов. Посмотрите работы и поделитесь впечатлением о сотрудничестве.",
+      "meta.title": "Создание сайтов для бизнеса — WebWorks | Портфолио и отзывы",
+      "meta.desc": "WebWorks создаёт быстрые многоязычные сайты для бизнеса в Европе. Портфолио, отзывы клиентов и онлайн-расчёт стоимости проекта.",
       "nav.portfolio": "Портфолио", "nav.reviews": "Отзывы","nav.write": "Написать",
       "aria.menu": "Меню", "aria.lang": "Язык", "aria.close": "Закрыть", "aria.scroll": "Прокрутить вниз",
-      "hero.eyebrow": "Портфолио и отзывы",
+      "hero.eyebrow": "Сайты на заказ для вашего бизнеса", "pre.tag": "Сайты на заказ <em>для вашего бизнеса</em>",
       "hero.title": TITLE('Сделано <i class="it">с душой,</i>', "проверено", "клиентами"),
       "hero.lead": "Здесь собраны моё портфолио и честные отзывы людей, с которыми я работал. Посмотрите проекты — а если мы уже сотрудничали, поделитесь впечатлением.",
       "hero.cta": "Смотреть портфолио", "btn.review": "Оставить отзыв",
@@ -96,11 +96,11 @@ window.I18N = (() => {
 
     /* ======================= ENGLISH ======================= */
     en: {
-      "meta.title": "WebWorks — portfolio and client reviews",
-      "meta.desc": "WebWorks — web development portfolio and client reviews. Explore the work and share your experience of working together.",
+      "meta.title": "Custom Websites for Business — WebWorks | Portfolio & Reviews",
+      "meta.desc": "WebWorks builds fast, multilingual websites for businesses across Europe. See the portfolio, read client reviews and estimate your project cost online.",
       "nav.portfolio": "Portfolio", "nav.reviews": "Reviews","nav.write": "Contact",
       "aria.menu": "Menu", "aria.lang": "Language", "aria.close": "Close", "aria.scroll": "Scroll down",
-      "hero.eyebrow": "Portfolio & reviews",
+      "hero.eyebrow": "Custom websites for your business", "pre.tag": "Custom websites <em>for your business</em>",
       "hero.title": TITLE('Made <i class="it">with heart,</i>', "trusted", "by clients"),
       "hero.lead": "Here you'll find my portfolio and honest reviews from the people I've worked with. Explore the projects — and if we've already worked together, share your experience.",
       "hero.cta": "View portfolio", "btn.review": "Leave a review",
@@ -167,11 +167,11 @@ window.I18N = (() => {
 
     /* ======================= POLSKI ======================= */
     pl: {
-      "meta.title": "WebWorks — portfolio i opinie klientów",
-      "meta.desc": "WebWorks — portfolio tworzenia stron i opinie klientów. Zobacz realizacje i podziel się wrażeniami ze współpracy.",
+      "meta.title": "Strony internetowe dla firm — WebWorks | Portfolio i opinie",
+      "meta.desc": "WebWorks tworzy szybkie, wielojęzyczne strony internetowe dla firm w Polsce i Europie. Zobacz portfolio, opinie klientów i oblicz koszt projektu online.",
       "nav.portfolio": "Portfolio", "nav.reviews": "Opinie","nav.write": "Napisz",
       "aria.menu": "Menu", "aria.lang": "Język", "aria.close": "Zamknij", "aria.scroll": "Przewiń w dół",
-      "hero.eyebrow": "Portfolio i opinie",
+      "hero.eyebrow": "Strony internetowe dla Twojej firmy", "pre.tag": "Strony internetowe <em>dla Twojej firmy</em>",
       "hero.title": TITLE('Zrobione <i class="it">z sercem,</i>', "sprawdzone", "przez klientów"),
       "hero.lead": "Tutaj znajdziesz moje portfolio i szczere opinie osób, z którymi pracowałem. Zobacz projekty — a jeśli już współpracowaliśmy, podziel się wrażeniami.",
       "hero.cta": "Zobacz portfolio", "btn.review": "Zostaw opinię",
@@ -238,11 +238,11 @@ window.I18N = (() => {
 
     /* ======================= DEUTSCH ======================= */
     de: {
-      "meta.title": "WebWorks — Portfolio und Kundenbewertungen",
-      "meta.desc": "WebWorks — Webentwicklungs-Portfolio und Kundenbewertungen. Sehen Sie sich die Arbeiten an und teilen Sie Ihre Erfahrungen mit der Zusammenarbeit.",
+      "meta.title": "Websites für Unternehmen — WebWorks | Portfolio & Bewertungen",
+      "meta.desc": "WebWorks erstellt schnelle, mehrsprachige Websites für Unternehmen in ganz Europa. Portfolio, Kundenbewertungen und Online-Kostenrechner.",
       "nav.portfolio": "Portfolio", "nav.reviews": "Bewertungen","nav.write": "Schreiben",
       "aria.menu": "Menü", "aria.lang": "Sprache", "aria.close": "Schließen", "aria.scroll": "Nach unten scrollen",
-      "hero.eyebrow": "Portfolio & Bewertungen",
+      "hero.eyebrow": "Websites nach Maß für Ihr Business", "pre.tag": "Websites nach Maß <em>für Ihr Business</em>",
       "hero.title": TITLE('Gemacht <i class="it">mit Herz,</i>', "geprüft", "von Kunden"),
       "hero.lead": "Hier finden Sie mein Portfolio und ehrliche Bewertungen von Menschen, mit denen ich gearbeitet habe. Sehen Sie sich die Projekte an — und wenn wir bereits zusammengearbeitet haben, teilen Sie Ihren Eindruck.",
       "hero.cta": "Portfolio ansehen", "btn.review": "Bewertung abgeben",
@@ -309,11 +309,11 @@ window.I18N = (() => {
 
     /* ======================= FRANÇAIS ======================= */
     fr: {
-      "meta.title": "WebWorks — portfolio et avis clients",
-      "meta.desc": "WebWorks — portfolio de développement web et avis clients. Découvrez les réalisations et partagez votre expérience de collaboration.",
+      "meta.title": "Création de sites web pour entreprises — WebWorks | Portfolio",
+      "meta.desc": "WebWorks crée des sites web rapides et multilingues pour les entreprises en Europe. Portfolio, avis clients et estimation du coût en ligne.",
       "nav.portfolio": "Portfolio", "nav.reviews": "Avis","nav.write": "Écrire",
       "aria.menu": "Menu", "aria.lang": "Langue", "aria.close": "Fermer", "aria.scroll": "Faire défiler vers le bas",
-      "hero.eyebrow": "Portfolio et avis",
+      "hero.eyebrow": "Sites web sur mesure pour votre entreprise", "pre.tag": "Sites web sur mesure <em>pour votre entreprise</em>",
       "hero.title": TITLE('Fait <i class="it">avec cœur,</i>', "approuvé", "par les clients"),
       "hero.lead": "Vous trouverez ici mon portfolio et les avis sincères des personnes avec qui j'ai travaillé. Découvrez les projets — et si nous avons déjà collaboré, partagez votre impression.",
       "hero.cta": "Voir le portfolio", "btn.review": "Laisser un avis",
@@ -380,11 +380,11 @@ window.I18N = (() => {
 
     /* ======================= ITALIANO ======================= */
     it: {
-      "meta.title": "WebWorks — portfolio e recensioni dei clienti",
-      "meta.desc": "WebWorks — portfolio di sviluppo web e recensioni dei clienti. Scopri i lavori e racconta la tua esperienza di collaborazione.",
+      "meta.title": "Siti web per aziende — WebWorks | Portfolio e recensioni",
+      "meta.desc": "WebWorks realizza siti web veloci e multilingue per aziende in tutta Europa. Portfolio, recensioni dei clienti e preventivo online.",
       "nav.portfolio": "Portfolio", "nav.reviews": "Recensioni","nav.write": "Scrivi",
       "aria.menu": "Menu", "aria.lang": "Lingua", "aria.close": "Chiudi", "aria.scroll": "Scorri giù",
-      "hero.eyebrow": "Portfolio e recensioni",
+      "hero.eyebrow": "Siti web su misura per la tua attività", "pre.tag": "Siti web su misura <em>per la tua attività</em>",
       "hero.title": TITLE('Fatto <i class="it">con il cuore,</i>', "approvato", "dai clienti"),
       "hero.lead": "Qui trovi il mio portfolio e le recensioni sincere delle persone con cui ho lavorato. Guarda i progetti — e se abbiamo già collaborato, condividi la tua impressione.",
       "hero.cta": "Guarda il portfolio", "btn.review": "Lascia una recensione",
@@ -451,11 +451,11 @@ window.I18N = (() => {
 
     /* ======================= ESPAÑOL ======================= */
     es: {
-      "meta.title": "WebWorks — portafolio y reseñas de clientes",
-      "meta.desc": "WebWorks — portafolio de desarrollo web y reseñas de clientes. Descubre los trabajos y comparte tu experiencia de colaboración.",
+      "meta.title": "Diseño web para empresas — WebWorks | Portafolio y reseñas",
+      "meta.desc": "WebWorks crea webs rápidas y multilingües para empresas de toda Europa. Portafolio, reseñas de clientes y presupuesto online.",
       "nav.portfolio": "Portafolio", "nav.reviews": "Reseñas","nav.write": "Escribir",
       "aria.menu": "Menú", "aria.lang": "Idioma", "aria.close": "Cerrar", "aria.scroll": "Desplazar hacia abajo",
-      "hero.eyebrow": "Portafolio y reseñas",
+      "hero.eyebrow": "Webs a medida para tu negocio", "pre.tag": "Webs a medida <em>para tu negocio</em>",
       "hero.title": TITLE('Hecho <i class="it">con alma,</i>', "avalado", "por clientes"),
       "hero.lead": "Aquí encontrarás mi portafolio y las reseñas sinceras de las personas con las que he trabajado. Mira los proyectos — y si ya hemos colaborado, comparte tu impresión.",
       "hero.cta": "Ver portafolio", "btn.review": "Dejar una reseña",
@@ -522,14 +522,29 @@ window.I18N = (() => {
   };
 
   const CODES = LANGS.map(l => l.code);
-  let lang = (() => {
-    try { const s = localStorage.getItem("ww_lang"); if (CODES.includes(s)) return s; } catch (e) {}
-    const prefs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""])
-      .map(x => String(x || "").slice(0, 2).toLowerCase());
-    return prefs.find(x => CODES.includes(x)) || "ru";
-  })();
+  const MAIN = "en";                                              // язык главной страницы «/»
+  /* У каждого языка свой адрес: «/» — English, «/pl/», «/ru/», «/de/» … — остальные.
+     Страницы с текстом на нужном языке собирает tools/build_pages.py. */
+  const urlFor = (code) => (code === MAIN ? "/" : `/${code}/`);
+  const path = location.pathname.replace(/index\.html$/, "");
+  const pathLang = (() => { const m = path.match(/^\/([a-z]{2})\/$/); return m && CODES.includes(m[1]) && m[1] !== MAIN ? m[1] : null; })();
+  const isSitePage = path === "/" || !!pathLang;                  // главная или языковая страница (не privacy, не кабинет)
+  const saved = (() => { try { const s = localStorage.getItem("ww_lang"); return CODES.includes(s) ? s : null; } catch (e) { return null; } })();
+  const browserLang = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""])
+    .map(x => String(x || "").slice(0, 2).toLowerCase()).find(x => CODES.includes(x)) || MAIN;
+  // язык страницы задаёт её адрес; на «/» — сохранённый выбор посетителя (поисковики его не видят и всегда получают English)
+  let lang = pathLang || (path === "/" && saved) || (isSitePage ? MAIN : (saved || browserLang));
+  // экран выбора языка — только при первом посещении главной «/»
+  const needsPick = path === "/" && !saved;
+  const syncUrl = () => {
+    if (!isSitePage) return;
+    const want = urlFor(lang);
+    if (location.pathname !== want) history.replaceState(history.state, "", want + location.search + location.hash);
+  };
+  if (pathLang) { try { localStorage.setItem("ww_lang", pathLang); } catch (e) {} }
+  syncUrl();
 
-  const raw = (key) => (D[lang] && D[lang][key] !== undefined ? D[lang][key] : D.ru[key]);
+  const raw = (key) => (D[lang] && D[lang][key] !== undefined ? D[lang][key] : D[MAIN] && D[MAIN][key] !== undefined ? D[MAIN][key] : D.ru[key]);
   const t = (key, vars) => {
     let v = raw(key);
     if (v === undefined) return key;
@@ -562,11 +577,12 @@ window.I18N = (() => {
     if (!CODES.includes(code) || code === lang) return;
     lang = code;
     try { localStorage.setItem("ww_lang", code); } catch (e) {}
+    syncUrl();                                                     // адрес меняется на /pl/, /de/ … без перезагрузки
     apply();
     document.dispatchEvent(new CustomEvent("langchange", { detail: { lang } }));
   };
 
   const add = (extra) => { Object.keys(extra).forEach(l => { D[l] = Object.assign(D[l] || {}, extra[l]); }); };
 
-  return { LANGS, t, plural, apply, set, add, get lang() { return lang; } };
+  return { LANGS, MAIN, t, plural, apply, set, add, urlFor, needsPick, browserLang, get lang() { return lang; } };
 })();

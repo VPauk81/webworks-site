@@ -132,3 +132,14 @@ I18N.add({
   es: { "rev.orig": "Traducido automáticamente · ver original", "rev.trShow": "Ver traducción" }
 });
 
+
+/* Подпись для экранных дикторов у переключателя валюты (калькулятор и окно цен) */
+I18N.add({
+  ru: { "cur.aria": "Валюта" },
+  en: { "cur.aria": "Currency" },
+  pl: { "cur.aria": "Waluta" },
+  de: { "cur.aria": "Währung" },
+  fr: { "cur.aria": "Devise" },
+  it: { "cur.aria": "Valuta" },
+  es: { "cur.aria": "Moneda" }
+});

@@ -1188,13 +1188,13 @@ body:not(.loaded) .scroll-hint { opacity: 0; }
   transition: opacity .25s var(--ease), transform .25s var(--ease);
 }
 .lang.open .lang__list { opacity: 1; transform: none; pointer-events: auto; }
-.lang__list button {
+.lang__list button, .lang__list a {
   width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px;
-  font-size: 15px; font-weight: 600; color: var(--text); text-align: left; transition: background .2s;
+  font-size: 15px; font-weight: 600; color: var(--text); text-align: left; text-decoration: none; transition: background .2s;
 }
-.lang__list button small { margin-left: auto; font-size: 11.5px; color: var(--muted); letter-spacing: .06em; }
-.lang__list button.active { background: rgba(184,255,92,.1); color: var(--accent); }
-@media (hover: hover) { .lang__list button:not(.active):hover { background: rgba(255,255,255,.06); } }
+.lang__list button small, .lang__list a small { margin-left: auto; font-size: 11.5px; color: var(--muted); letter-spacing: .06em; }
+.lang__list button.active, .lang__list a.active { background: rgba(184,255,92,.1); color: var(--accent); }
+@media (hover: hover) { .lang__list button:not(.active):hover, .lang__list a:not(.active):hover { background: rgba(255,255,255,.06); } }
 
 .flag { flex: none; display: inline-block; width: 22px; height: 15px; border-radius: 3px; box-shadow: 0 0 0 1px rgba(255,255,255,.18); background-size: cover; background-position: center; }
 .flag[data-flag="ru"] { background: linear-gradient(#fff 0 33.33%, #0039a6 0 66.66%, #d52b1e 0); }
@@ -1738,7 +1738,7 @@ html.light .btn--primary:hover { color: #fff; }
 html.light .btn--ghost:hover { color: #fff; }
 html.light .device-switch button.active { color: #fff; }
 html.light .lang__list { background: rgba(255,255,255,.98); box-shadow: 0 24px 60px rgba(20,18,40,.18); }
-html.light .lang__list button.active { background: rgba(76,154,0,.1); }
+html.light .lang__list button.active, html.light .lang__list a.active { background: rgba(76,154,0,.1); }
 html.light .toast { color: #f2f2f5; }
 html.light .pf-cover { color: #f2f2f5; }
 html.light .pf-cover__sub { color: #b9b6cc; }

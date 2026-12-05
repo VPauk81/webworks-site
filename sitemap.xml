@@ -1,5 +1,92 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://webworks-studio.com/</loc><priority>1.0</priority></url>
-  <url><loc>https://webworks-studio.com/privacy.html</loc><priority>0.3</priority></url>
+<!-- Файл собирается автоматически: python tools/build_pages.py -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://webworks-studio.com/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webworks-studio.com/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://webworks-studio.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webworks-studio.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webworks-studio.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webworks-studio.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://webworks-studio.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webworks-studio.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webworks-studio.com/"/>
+  </url>
+  <url>
+    <loc>https://webworks-studio.com/pl/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webworks-studio.com/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://webworks-studio.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webworks-studio.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webworks-studio.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webworks-studio.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://webworks-studio.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webworks-studio.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webworks-studio.com/"/>
+  </url>
+  <url>
+    <loc>https://webworks-studio.com/ru/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webworks-studio.com/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://webworks-studio.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webworks-studio.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webworks-studio.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webworks-studio.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://webworks-studio.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webworks-studio.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webworks-studio.com/"/>
+  </url>
+  <url>
+    <loc>https://webworks-studio.com/de/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webworks-studio.com/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://webworks-studio.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webworks-studio.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webworks-studio.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webworks-studio.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://webworks-studio.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webworks-studio.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webworks-studio.com/"/>
+  </url>
+  <url>
+    <loc>https://webworks-studio.com/fr/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webworks-studio.com/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://webworks-studio.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webworks-studio.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webworks-studio.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webworks-studio.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://webworks-studio.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webworks-studio.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webworks-studio.com/"/>
+  </url>
+  <url>
+    <loc>https://webworks-studio.com/it/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webworks-studio.com/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://webworks-studio.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webworks-studio.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webworks-studio.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webworks-studio.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://webworks-studio.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webworks-studio.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webworks-studio.com/"/>
+  </url>
+  <url>
+    <loc>https://webworks-studio.com/es/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://webworks-studio.com/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://webworks-studio.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://webworks-studio.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://webworks-studio.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://webworks-studio.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://webworks-studio.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://webworks-studio.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://webworks-studio.com/"/>
+  </url>
+  <url>
+    <loc>https://webworks-studio.com/privacy.html</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
 </urlset>

@@ -274,6 +274,8 @@
       if (document.readyState === "complete") go(); else addEventListener("load", go);
       return;
     }
+    // выбор языка — только при первом посещении главной «/»; на /pl/, /de/ … язык уже задан адресом
+    if (!I18N.needsPick) { bootTerminal(); return; }
     const TITLES = {
       en: "Choose your language", pl: "Wybierz język", de: "Sprache wählen", fr: "Choisissez la langue",
       it: "Scegli la lingua", es: "Elige el idioma", ru: "Выберите язык"
@@ -291,13 +293,13 @@
     const order = I18N.LANGS.map(l => l.code);
     pre.classList.add("picking");
     grid.innerHTML = I18N.LANGS.map(l => `
-      <button type="button" class="lang-pick__btn${l.code === I18N.lang ? " is-current" : ""}" data-pick="${l.code}">
+      <button type="button" class="lang-pick__btn${l.code === I18N.browserLang ? " is-current" : ""}" data-pick="${l.code}">
         <span class="flag" data-flag="${l.code}"></span><span>${l.name}</span>
       </button>`).join("");
 
     // подсказка по очереди на всех языках, а рамка-«курсор» переезжает на кнопку этого языка
     const btns = [...grid.querySelectorAll("[data-pick]")];
-    let ti = Math.max(0, order.indexOf(I18N.lang));
+    let ti = Math.max(0, order.indexOf(I18N.browserLang));   // рамка сначала на языке браузера
     let paused = false, picked = false;
     const show = (i, animate = true) => {
       ti = (i + order.length) % order.length;
@@ -500,7 +502,7 @@
     } catch {
       // без сервера (GitHub Pages) — одобренные отзывы из файла, который кабинет отправляет на GitHub
       try {
-        const res = await fetch("data/reviews-public.json", { cache: "no-store" });
+        const res = await fetch("/data/reviews-public.json", { cache: "no-store" });
         reviews = res.ok ? await res.json() : [];
       } catch { reviews = []; }
     }
@@ -1453,9 +1455,9 @@
       $("#langFlag").dataset.flag = I18N.lang;
       $("#langCode").textContent = I18N.lang.toUpperCase();
       langList.innerHTML = I18N.LANGS.map(l => `
-        <li><button type="button" role="option" data-lang="${l.code}" aria-selected="${l.code === I18N.lang}" class="${l.code === I18N.lang ? "active" : ""}">
+        <li><a href="${I18N.urlFor(l.code)}" hreflang="${l.code}" lang="${l.code}" role="option" data-lang="${l.code}" aria-selected="${l.code === I18N.lang}" class="${l.code === I18N.lang ? "active" : ""}">
           <span class="flag" data-flag="${l.code}"></span><span>${l.name}</span><small>${l.code.toUpperCase()}</small>
-        </button></li>`).join("");
+        </a></li>`).join("");
     };
     renderLang();
     const toggleLang = (open) => {
@@ -1466,7 +1468,8 @@
     langBtn.addEventListener("click", e => { e.stopPropagation(); toggleLang(); });
     langList.addEventListener("click", e => {
       const b = e.target.closest("[data-lang]");
-      if (!b) return;
+      if (!b || e.ctrlKey || e.metaKey || e.shiftKey || e.button > 0) return;   // Ctrl+клик — язык в новой вкладке
+      e.preventDefault();
       I18N.set(b.dataset.lang);
       toggleLang(false);
     });
@@ -2180,7 +2183,7 @@ ${message()}`);
       return fxCache;
     };
     const loadStatic = () => Promise.all([
-      fetch("data/prices.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
+      fetch("/data/prices.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
       loadFx()
     ]).then(([p, fx]) => {
       const live = fx && fx.rates && fx.rates.PLN && fx.rates.USD ? { PLN: fx.rates.PLN, USD: fx.rates.USD } : null;
@@ -2300,15 +2303,15 @@ ${message()}`);
     const stage = $("#g3dStage");
     if (!stage) return;
     const DEMO = "https://vpauk81.github.io/WEBWORKS/demos/";
-    // img — путь к скриншоту проекта (например "images/projects/autoservice.jpg"); пусто — анимированная иллюстрация
+    // img — путь к скриншоту проекта (например "/images/projects/autoservice.jpg"); пусто — анимированная иллюстрация
     const P = [
-      { key: "esp32", name: "ESP32 Firmware Studio", url: "https://luminous-profiterole.netlify.app/", langs: ["ru", "pl", "en", "de"], g: ["#0b3b37", "#3ee6b4"], live: true, img: "images/projects/arduino-mega.jpg", pos: "45% 55%" },
-      { key: "autoservice", name: "AutoService", url: DEMO + "autoservice/index.html", g: ["#0f2a6b", "#38bdf8"], img: "images/projects/autoservice.jpg", pos: "50% 40%" },
-      { key: "barbershop", name: "Crown & Blade", url: DEMO + "barbershop/index.html", g: ["#2e1d0c", "#f59e0b"], img: "images/projects/barbershop.jpg", pos: "50% 55%" },
-      { key: "electronics", name: "VoltForge", url: DEMO + "electronics/index.html", g: ["#24205e", "#a78bfa"], img: "images/projects/electronics.jpg", pos: "50% 50%" },
-      { key: "business", name: "OrderFlow", url: DEMO + "business-tools/index.html", g: ["#123d22", "#a3e635"], img: "images/projects/business.jpg", pos: "50% 55%" },
-      { key: "forms", name: "ClearForm", url: DEMO + "contact-forms/index.html", g: ["#0c3b4d", "#67e8f9"], img: "images/projects/forms.jpg", pos: "50% 40%" },
-      { key: "beauty", name: "Bloom", url: DEMO + "women/index.html", g: ["#5a1159", "#ff6bcb"], img: "images/projects/beauty.jpg", pos: "40% 35%" }
+      { key: "esp32", name: "ESP32 Firmware Studio", url: "https://luminous-profiterole.netlify.app/", langs: ["ru", "pl", "en", "de"], g: ["#0b3b37", "#3ee6b4"], live: true, img: "/images/projects/arduino-mega.jpg", pos: "45% 55%" },
+      { key: "autoservice", name: "AutoService", url: DEMO + "autoservice/index.html", g: ["#0f2a6b", "#38bdf8"], img: "/images/projects/autoservice.jpg", pos: "50% 40%" },
+      { key: "barbershop", name: "Crown & Blade", url: DEMO + "barbershop/index.html", g: ["#2e1d0c", "#f59e0b"], img: "/images/projects/barbershop.jpg", pos: "50% 55%" },
+      { key: "electronics", name: "VoltForge", url: DEMO + "electronics/index.html", g: ["#24205e", "#a78bfa"], img: "/images/projects/electronics.jpg", pos: "50% 50%" },
+      { key: "business", name: "OrderFlow", url: DEMO + "business-tools/index.html", g: ["#123d22", "#a3e635"], img: "/images/projects/business.jpg", pos: "50% 55%" },
+      { key: "forms", name: "ClearForm", url: DEMO + "contact-forms/index.html", g: ["#0c3b4d", "#67e8f9"], img: "/images/projects/forms.jpg", pos: "50% 40%" },
+      { key: "beauty", name: "Bloom", url: DEMO + "women/index.html", g: ["#5a1159", "#ff6bcb"], img: "/images/projects/beauty.jpg", pos: "40% 35%" }
     ];
 
     /* ---------- анимированные SVG-иллюстрации ---------- */

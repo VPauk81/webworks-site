@@ -82,7 +82,8 @@
   }
 
   const money = (v, cur) => v == null ? "—" : new Intl.NumberFormat("ru-RU", { style: "currency", currency: cur || "EUR", currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 }).format(v);
-  const inviteLink = inv => `${location.origin}/?review=${inv.token}`;
+  // ссылка ведёт на страницу того же языка, что и текст письма: English — «/», остальные — «/pl/», «/de/» …
+  const inviteLink = inv => `${location.origin}/${INVITE_MSG[msgLang] && msgLang !== "en" ? msgLang + "/" : ""}?review=${inv.token}`;
   const inviteText = inv => (INVITE_MSG[msgLang] || INVITE_MSG.ru).replace("{name}", inv.name);
 
   /* ---------- Заявки клиентов ---------- */

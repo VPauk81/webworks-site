@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Websites für Unternehmen — WebWorks | Portfolio &amp; Bewertungen</title>
+  <meta name="description" content="WebWorks erstellt schnelle, mehrsprachige Websites für Unternehmen in ganz Europa. Portfolio, Kundenbewertungen und Online-Kostenrechner.">
+  <meta name="theme-color" content="#0b0b10">
+  <link rel="canonical" href="https://webworks-studio.com/de/">
+  <link rel="alternate" hreflang="en" href="https://webworks-studio.com/">
+  <link rel="alternate" hreflang="pl" href="https://webworks-studio.com/pl/">
+  <link rel="alternate" hreflang="ru" href="https://webworks-studio.com/ru/">
+  <link rel="alternate" hreflang="de" href="https://webworks-studio.com/de/">
+  <link rel="alternate" hreflang="fr" href="https://webworks-studio.com/fr/">
+  <link rel="alternate" hreflang="it" href="https://webworks-studio.com/it/">
+  <link rel="alternate" hreflang="es" href="https://webworks-studio.com/es/">
+  <link rel="alternate" hreflang="x-default" href="https://webworks-studio.com/">
+  <!-- Превью ссылки в мессенджерах и соцсетях -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WebWorks">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale:alternate" content="en_GB">
+  <meta property="og:locale:alternate" content="pl_PL">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="fr_FR">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:title" content="Websites für Unternehmen — WebWorks | Portfolio &amp; Bewertungen">
+  <meta property="og:description" content="WebWorks erstellt schnelle, mehrsprachige Websites für Unternehmen in ganz Europa. Portfolio, Kundenbewertungen und Online-Kostenrechner.">
+  <meta property="og:url" content="https://webworks-studio.com/de/">
+  <!-- Когда будет картинка-превью 1200×630 — положите её в images/og-cover.jpg, раскомментируйте строку
+       и замените twitter:card на summary_large_image:
+  <meta property="og:image" content="https://webworks-studio.com/images/og-cover.jpg">
+  -->
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://webworks-studio.com/#organization",
+        "name": "WebWorks",
+        "url": "https://webworks-studio.com/",
+        "logo": "https://webworks-studio.com/avatar/webworks-avatar-1024.png"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://webworks-studio.com/#website",
+        "name": "WebWorks",
+        "url": "https://webworks-studio.com/",
+        "inLanguage": [
+          "en",
+          "pl",
+          "ru",
+          "de",
+          "fr",
+          "it",
+          "es"
+        ],
+        "publisher": {
+          "@id": "https://webworks-studio.com/#organization"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://webworks-studio.com/de/#webpage",
+        "url": "https://webworks-studio.com/de/",
+        "name": "Websites für Unternehmen — WebWorks | Portfolio & Bewertungen",
+        "description": "WebWorks erstellt schnelle, mehrsprachige Websites für Unternehmen in ganz Europa. Portfolio, Kundenbewertungen und Online-Kostenrechner.",
+        "inLanguage": "de",
+        "isPartOf": {
+          "@id": "https://webworks-studio.com/#website"
+        },
+        "about": {
+          "@id": "https://webworks-studio.com/#organization"
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700;800&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css?v=113">
+  <link rel="stylesheet" href="/css/inquiry.css?v=3">
+  <link rel="icon" id="favicon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230b0b10'/><text x='50' y='66' font-size='48' font-family='Arial' font-weight='900' fill='%23b8ff5c' text-anchor='middle'>W</text></svg>">
+</head>
+<body>
+  <!-- Фон: сияние + сетка + подсветка сетки у курсора + импульсы и плавающий код (canvas) -->
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="code-grid" aria-hidden="true"></div>
+  <div class="code-grid code-grid--glow" aria-hidden="true"></div>
+  <canvas class="code-bg" id="codeBg" aria-hidden="true"></canvas>
+  <div class="noise" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <canvas class="cursor-trail" aria-hidden="true"></canvas>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="pre-bg" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <canvas class="pre-rain" id="preRain" aria-hidden="true"></canvas>
+    <div class="pre-mark" data-emblem aria-hidden="true"></div>
+    <!-- Надпись WebWorks с двумя орбитами: задние половины — за буквами, передние — перед ними -->
+    <div class="pre-brand">
+      <svg class="pre-brand__orbit pre-brand__orbit--back" viewBox="0 0 920 260" aria-hidden="true">
+        <defs><linearGradient id="pb-gVP" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#ff6bcb"/></linearGradient></defs>
+        <g transform="rotate(-7 460 130)">
+          <path class="pb-flow" d="M30 130 A430 70 0 0 1 890 130" fill="none" stroke="url(#em-gLT)" stroke-width="4" stroke-opacity=".45" stroke-dasharray="18 12"/>
+          <g><circle r="17" fill="#b8ff5c" opacity=".22"/><circle r="8.5" fill="#b8ff5c"/>
+          <animateMotion dur="5s" repeatCount="indefinite" path="M890 130 A430 70 0 1 1 30 130 A430 70 0 1 1 890 130"/>
+          <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.46;.54;.96;1" dur="5s" repeatCount="indefinite"/></g>
+        </g>
+        <g transform="rotate(8 460 130)">
+          <path class="pb-flow pb-flow--rev" d="M30 130 A430 70 0 0 1 890 130" fill="none" stroke="url(#pb-gVP)" stroke-width="4" stroke-opacity=".45" stroke-dasharray="18 12"/>
+          <g><circle r="17" fill="#ff6bcb" opacity=".22"/><circle r="8.5" fill="#ff6bcb"/>
+          <animateMotion dur="7s" repeatCount="indefinite" path="M890 130 A430 70 0 1 0 30 130 A430 70 0 1 0 890 130"/>
+          <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.46;.54;.96;1" dur="7s" repeatCount="indefinite"/></g>
+        </g>
+      </svg>
+      <div class="preloader__logo">Web<span>Works</span></div>
+      <svg class="pre-brand__orbit pre-brand__orbit--front" viewBox="0 0 920 260" aria-hidden="true">
+        <g transform="rotate(-7 460 130)">
+          <path class="pb-flow" d="M890 130 A430 70 0 0 1 30 130" fill="none" stroke="url(#em-gLT)" stroke-width="4.5" stroke-dasharray="18 12"/>
+          <g><circle r="17" fill="#b8ff5c" opacity=".22"/><circle r="8.5" fill="#b8ff5c"/>
+          <animateMotion dur="5s" repeatCount="indefinite" path="M890 130 A430 70 0 1 1 30 130 A430 70 0 1 1 890 130"/>
+          <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.46;.54;.96;1" dur="5s" repeatCount="indefinite"/></g>
+        </g>
+        <g transform="rotate(8 460 130)">
+          <path class="pb-flow pb-flow--rev" d="M890 130 A430 70 0 0 1 30 130" fill="none" stroke="url(#pb-gVP)" stroke-width="4.5" stroke-dasharray="18 12"/>
+          <g><circle r="17" fill="#ff6bcb" opacity=".22"/><circle r="8.5" fill="#ff6bcb"/>
+          <animateMotion dur="7s" repeatCount="indefinite" path="M890 130 A430 70 0 1 0 30 130 A430 70 0 1 0 890 130"/>
+          <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.46;.54;.96;1" dur="7s" repeatCount="indefinite"/></g>
+        </g>
+      </svg>
+    </div>
+    <!-- Выбор языка: показывается первым, потом — заставка-терминал -->
+    <p class="pre-tagline" id="preTagline" aria-live="polite" data-i18n-html="pre.tag">Websites nach Maß <em>für Ihr Business</em></p>
+    <div class="lang-pick" id="langPick">
+      <p class="lang-pick__title" id="langPickTitle">Choose your language</p>
+      <div class="lang-pick__grid" id="langPickGrid"></div>
+    </div>
+    <div class="term" aria-hidden="true">
+      <div class="term__bar"><span class="browser__dots"><i></i><i></i><i></i></span><span>bash — webworks</span></div>
+      <div class="term__body" id="termBody"></div>
+    </div>
+  </div>
+
+  <!-- Полоска прогресса прокрутки -->
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <a href="#top" class="logo"><i class="logo__mark" data-emblem></i>Web<span>Works</span></a>
+    <nav class="nav" id="nav">
+      <a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a>
+      <a href="#calc" data-i18n="nav.calc">Projekt</a>
+      <a href="#reviews" data-i18n="nav.reviews">Bewertungen</a>
+      <a href="#contact" class="nav__cta" data-i18n="nav.write">Schreiben</a>
+    </nav>
+    <div class="lang" id="lang">
+      <button class="lang__btn" id="langBtn" type="button" aria-haspopup="listbox" aria-expanded="false" data-i18n-aria="aria.lang" aria-label="Sprache">
+        <span class="flag" id="langFlag" data-flag="de"></span><b id="langCode">DE</b>
+        <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <ul class="lang__list" id="langList" role="listbox">
+        <li><a href="/" hreflang="en" lang="en" role="option" data-lang="en" aria-selected="false" class=""><span class="flag" data-flag="en"></span><span>English</span><small>EN</small></a></li>
+        <li><a href="/pl/" hreflang="pl" lang="pl" role="option" data-lang="pl" aria-selected="false" class=""><span class="flag" data-flag="pl"></span><span>Polski</span><small>PL</small></a></li>
+        <li><a href="/de/" hreflang="de" lang="de" role="option" data-lang="de" aria-selected="true" class="active"><span class="flag" data-flag="de"></span><span>Deutsch</span><small>DE</small></a></li>
+        <li><a href="/fr/" hreflang="fr" lang="fr" role="option" data-lang="fr" aria-selected="false" class=""><span class="flag" data-flag="fr"></span><span>Français</span><small>FR</small></a></li>
+        <li><a href="/it/" hreflang="it" lang="it" role="option" data-lang="it" aria-selected="false" class=""><span class="flag" data-flag="it"></span><span>Italiano</span><small>IT</small></a></li>
+        <li><a href="/es/" hreflang="es" lang="es" role="option" data-lang="es" aria-selected="false" class=""><span class="flag" data-flag="es"></span><span>Español</span><small>ES</small></a></li>
+        <li><a href="/ru/" hreflang="ru" lang="ru" role="option" data-lang="ru" aria-selected="false" class=""><span class="flag" data-flag="ru"></span><span>Русский</span><small>RU</small></a></li>
+      </ul>
+    </div>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Helles / dunkles Design" data-i18n-aria="theme.toggle">
+      <svg class="theme-btn__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+      <svg class="theme-btn__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+    </button>
+    <button class="burger" id="burger" aria-label="Menü" data-i18n-aria="aria.menu"><span></span><span></span></button>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero__orb hero__orb--1"></div>
+      <div class="hero__orb hero__orb--2"></div>
+      <div class="hero__floor" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <div class="hero__text">
+        <p class="eyebrow reveal"><span class="dot"></span> <span data-i18n="hero.eyebrow">Websites nach Maß für Ihr Business</span></p>
+        <h1 class="hero__title" data-i18n-html="hero.title"><span class="line"><span class="word">Gemacht <i class="it">mit Herz,</i></span></span> <span class="line"><span class="word">geprüft</span></span> <span class="line"><span class="word accent">von Kunden<em>.</em></span></span></h1>
+        <p class="hero__lead reveal" data-i18n="hero.lead">Hier finden Sie mein Portfolio und ehrliche Bewertungen von Menschen, mit denen ich gearbeitet habe. Sehen Sie sich die Projekte an — und wenn wir bereits zusammengearbeitet haben, teilen Sie Ihren Eindruck.</p>
+        <div class="hero__actions reveal">
+          <a href="#portfolio" class="btn btn--primary magnetic"><span data-i18n="hero.cta">Portfolio ansehen</span>
+            <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <button class="btn btn--ghost magnetic" data-open-review><span data-i18n="btn.review">Bewertung abgeben</span></button>
+        </div>
+        <div class="hero__rating reveal" id="heroRating" hidden>
+          <b id="heroAvg">5,0</b>
+          <div><div class="stars" id="heroStars"></div><small id="heroCount"></small></div>
+        </div>
+        </div>
+
+        <!-- Окно редактора с печатающимся кодом (только на больших экранах) -->
+        <div class="hero__code" aria-hidden="true">
+          <div class="editor" id="editor">
+            <div class="editor__bar">
+              <span class="browser__dots"><i></i><i></i><i></i></span>
+              <span class="editor__tab"><b>JS</b> webworks.js</span>
+            </div>
+            <div class="editor__body">
+              <div class="editor__lines" id="editorLines"></div>
+              <pre class="editor__code"><code id="editorCode"></code></pre>
+            </div>
+            <div class="editor__status"><span class="editor__live"><i></i> Live</span><span>JavaScript</span><span>UTF-8</span></div>
+          </div>
+        </div>
+      </div>
+      <a href="#portfolio" class="scroll-hint" aria-label="Nach unten scrollen" data-i18n-aria="aria.scroll"><span></span></a>
+    </section>
+
+    <!-- World: живой 3D-глобус с городами и «перелётами» -->
+    <section class="section world" id="world">
+      <div class="container world__inner">
+        <div class="world__text">
+          <p class="eyebrow reveal" data-i18n="world.eyebrow">✦ Ohne Grenzen</p>
+          <h2 class="section__title reveal" data-i18n-html="world.title">Websites für ganz <span class="accent">Europa</span> und die Welt</h2>
+          <p class="world__lead reveal" data-i18n="world.lead">Ich arbeite remote mit Kunden aus verschiedenen Ländern: Ihre Website spricht die richtigen Sprachen — mit Kontakten und Details, die Ihren Kunden vertraut sind.</p>
+          <div class="world__stats reveal">
+            <div><b>7</b><span data-i18n="world.l1">Sprachen der Website</span></div>
+            <div><b data-i18n="world.v2">24 Std.</b><span data-i18n="world.l2">Antwort auf Anfragen</span></div>
+            <div><b>100%</b><span data-i18n="world.l3">für Smartphones optimiert</span></div>
+          </div>
+        </div>
+        <div class="world__globe reveal">
+          <canvas id="globe" role="img" aria-label="Globus mit Städten in Europa und der Welt" data-i18n-aria="world.aria"></canvas>
+          <p class="world__hint" data-i18n="world.hint">Drehen Sie den Globus mit Maus oder Finger</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio (embedded) -->
+    <section class="section pf-collapsed" id="portfolio">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow reveal" data-scramble data-i18n="pf.eyebrow">01 — Portfolio</p>
+            <h2 class="section__title reveal" data-i18n-html="pf.title">Meine <span class="accent">Arbeiten</span></h2>
+          </div>
+          <div class="device-switch reveal" role="group" aria-label="Ansicht" data-i18n-aria="pf.view">
+            <button class="active" data-device="desktop" data-i18n="pf.desktop">Desktop</button>
+            <button data-device="mobile" data-i18n="pf.mobile">Handy</button>
+          </div>
+        </div>
+
+        <!-- 3D-галерея проектов (карточки строит скрипт) -->
+        <div class="g3d reveal" id="g3d">
+          <div class="g3d__stage" id="g3dStage"></div>
+          <div class="g3d__controls">
+            <button class="g3d__arrow" id="g3dPrev" type="button" aria-label="Vorheriges Projekt" data-i18n-aria="gal.prev">←</button>
+            <div class="g3d__dots" id="g3dDots"></div>
+            <button class="g3d__arrow" id="g3dNext" type="button" aria-label="Nächstes Projekt" data-i18n-aria="gal.next">→</button>
+          </div>
+          <p class="g3d__hint" data-i18n="gal.hint">Blättern Sie mit Pfeilen oder Wischen — klicken Sie auf eine Karte, um das Beispiel zu öffnen</p>
+        </div>
+
+        <div class="browser-stage" id="browserStage">
+        <div class="browser is-collapsed" id="browser">
+          <div class="browser__bar">
+            <span class="browser__dots"><i></i><i></i><i></i></span>
+            <span class="browser__url" id="browserUrl" data-i18n="pf.urlIdle">klicken, um das Portfolio zu öffnen</span>
+            <button class="browser__close" id="pfClose" type="button" data-i18n="pf.close">✕ Einklappen</button>
+            <a class="browser__open" href="https://vpauk81.github.io/WEBWORKS/" target="_blank" rel="noopener" data-i18n="pf.open">Öffnen ↗</a>
+          </div>
+          <div class="browser__screen">
+            <!-- Само портфолио: раскрывается «порталом» из точки клика -->
+            <div class="pf-view">
+              <div class="browser__loader" id="frameLoader"><span></span><p data-i18n="pf.loading">Portfolio wird geladen…</p></div>
+              <iframe id="portfolioFrame" title="WebWorks-Portfolio" data-i18n-title="pf.frameTitle"
+                      data-src="https://vpauk81.github.io/WEBWORKS/"></iframe>
+            </div>
+
+            <!-- Обложка -->
+            <div class="pf-cover" id="pfCover" role="button" tabindex="0" aria-label="Portfolio öffnen" data-i18n-aria="pf.coverAria">
+              <div class="pf-cover__grid" aria-hidden="true"></div>
+              <div class="pf-cover__chips" aria-hidden="true">
+                <span style="--x:9%;--y:16%;--d:0s">AutoService</span>
+                <span style="--x:68%;--y:12%;--d:-2s">Crown &amp; Blade</span>
+                <span style="--x:78%;--y:58%;--d:-4s">VoltForge</span>
+                <span style="--x:6%;--y:64%;--d:-1s">OrderFlow</span>
+                <span style="--x:76%;--y:88%;--d:-3s">ClearForm</span>
+                <span style="--x:20%;--y:86%;--d:-5s">Bloom</span>
+                <span style="--x:36%;--y:6%;--d:-2.5s">ESP32 Studio</span>
+              </div>
+              <div class="pf-cover__center">
+                <span class="pf-play" aria-hidden="true">
+                  <svg class="pf-play__ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/></svg>
+                  <svg class="pf-play__icon" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <h3 class="pf-cover__title" data-i18n-html="pf.coverTitle"><em>Mein Portfolio</em> ansehen</h3>
+                <p class="pf-cover__sub" data-i18n="pf.coverSub">7 Projekte · Websites, Rechner, Konfiguratoren und Bestellsysteme</p>
+                <p class="pf-cover__hint"><span class="only-mouse" data-i18n="pf.hintMouse">Klicken — oder mit dem Cursor darauf verweilen</span><span class="only-touch" data-i18n="pf.hintTouch">Zum Öffnen tippen</span></p>
+              </div>
+            </div>
+            <span class="pf-ring" aria-hidden="true"></span>
+          </div>
+        </div>
+        </div>
+        <p class="portfolio__hint reveal" data-i18n-html="pf.hint">Das Portfolio lässt sich direkt hier scrollen und anklicken. Bewegen Sie den Cursor aus dem Fenster — es klappt sich von selbst ein (oder „✕ Einklappen“ / Esc). Lieber im Vollbild? <a href="https://vpauk81.github.io/WEBWORKS/" target="_blank" rel="noopener">In neuem Tab öffnen ↗</a></p>
+      </div>
+    </section>
+
+    <!-- Story: «Как рождается сайт» — собирается при прокрутке -->
+    <section class="story story--collapsed" id="process">
+      <div class="story__stage is-collapsed" id="storyStage">
+        <!-- Обложка: компактная карточка, как у портфолио -->
+        <div class="pf-cover st-cover" id="stCover" role="button" tabindex="0" aria-label="Öffnen: So entsteht eine Website" data-i18n-aria="st.coverAria">
+          <div class="pf-cover__grid" aria-hidden="true"></div>
+          <div class="pf-cover__chips" aria-hidden="true">
+            <span style="--x:4%;--y:14%;--d:0s">01 · <i data-i18n="story.s1t">Idee besprechen</i></span>
+            <span style="--x:76%;--y:14%;--d:-2s">02 · <i data-i18n="story.s2t">Design</i></span>
+            <span style="--x:79%;--y:82%;--d:-4s">03 · <i data-i18n="story.s3t">Code</i></span>
+            <span style="--x:4%;--y:82%;--d:-1s">04 · <i data-i18n="story.s4t">Start</i></span>
+          </div>
+          <div class="pf-cover__center">
+            <span class="pf-play" aria-hidden="true">
+              <svg class="pf-play__ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/></svg>
+              <svg class="pf-play__icon" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3 class="pf-cover__title" data-i18n-html="st.coverTitle">So entsteht eine <em>Website</em></h3>
+            <p class="pf-cover__sub" data-i18n="st.coverSub">4 Schritte von der Idee bis zum Start — sehen Sie, wie es abläuft</p>
+            <p class="pf-cover__hint"><span class="only-mouse" data-i18n="pf.hintMouse">Klicken — oder mit dem Cursor darauf verweilen</span><span class="only-touch" data-i18n="pf.hintTouch">Zum Öffnen tippen</span></p>
+          </div>
+        </div>
+        <button class="browser__close st-close" id="stClose" type="button" data-i18n="pf.close">✕ Einklappen</button>
+        <div class="story__body" id="storyBody">
+            <div class="story__track">
+        <div class="story__sticky">
+          <div class="story__bg" aria-hidden="true"><i data-ph="1" class="is-on" style="background-image:url(/images/story/step1.jpg)"></i><i data-ph="2" style="background-image:url(/images/story/step2.jpg)"></i><i data-ph="3" style="background-image:url(/images/story/step3.jpg)"></i><i data-ph="4" style="background-image:url(/images/story/step4.jpg)"></i></div>
+          <div class="container story__inner">
+            <div class="story__text">
+              <p class="eyebrow" data-i18n="story.eyebrow">02 — Prozess</p>
+              <h2 class="section__title" data-i18n-html="story.title">So entsteht eine <span class="accent">Website</span></h2>
+              <ol class="story__steps">
+                <li class="story__step is-active" data-step="1">
+                  <span class="story__num">01</span>
+                  <div><b data-i18n="story.s1t">Idee besprechen</b><p data-i18n="story.s1d">Wir analysieren die Aufgabe und skizzieren die Struktur der künftigen Website.</p></div>
+                </li>
+                <li class="story__step" data-step="2">
+                  <span class="story__num">02</span>
+                  <div><b data-i18n="story.s2t">Design</b><p data-i18n="story.s2d">Ich wähle Farben, Schriften und Bilder — die Website bekommt Charakter.</p></div>
+                </li>
+                <li class="story__step" data-step="3">
+                  <span class="story__num">03</span>
+                  <div><b data-i18n="story.s3t">Code</b><p data-i18n="story.s3d">Umsetzung und Programmierung: schnell, responsiv, in den gewünschten Sprachen.</p></div>
+                </li>
+                <li class="story__step" data-step="4">
+                  <span class="story__num">04</span>
+                  <div><b data-i18n="story.s4t">Start</b><p data-i18n="story.s4d">Ich veröffentliche die Website und verbinde die Domain — die ersten Anfragen kommen.</p></div>
+                </li>
+              </ol>
+              <div class="story__progress"><i id="storyBar"></i></div>
+            </div>
+            <div class="story__visual">
+            <div class="story__mock" id="storyMock" data-stage="1" aria-hidden="true">
+              <div class="mock__bar">
+                <span class="browser__dots"><i></i><i></i><i></i></span>
+                <span class="mock__url">your-brand.eu</span>
+                <span class="mock__live">● Live</span>
+              </div>
+              <div class="mock__page">
+                <div class="mk-nav"><i class="mk-logo"></i><i class="mk-link"></i><i class="mk-link"></i><i class="mk-link"></i><i class="mk-btn"></i></div>
+                <div class="mk-hero">
+                  <div class="mk-hero__text"><i class="mk-h1"></i><i class="mk-h1 short"></i><i class="mk-p"></i><i class="mk-p short"></i><i class="mk-cta"></i></div>
+                  <div class="mk-hero__img"><span></span><span></span></div>
+                </div>
+                <div class="mk-cards">
+                  <div class="mk-card"><i class="mk-ico"></i><i class="mk-line"></i><i class="mk-line short"></i></div>
+                  <div class="mk-card"><i class="mk-ico"></i><i class="mk-line"></i><i class="mk-line short"></i></div>
+                  <div class="mk-card"><i class="mk-ico"></i><i class="mk-line"></i><i class="mk-line short"></i></div>
+                </div>
+                <span class="mk-tag mk-tag--nav">&lt;nav&gt;</span>
+                <span class="mk-tag mk-tag--hero">&lt;section class="hero"&gt;</span>
+                <span class="mk-tag mk-tag--cards">&lt;div class="cards"&gt;</span>
+                <pre class="mk-code"><span><b class="c-t">&lt;header</b> <b class="c-a">class</b>=<b class="c-s">"hero"</b><b class="c-t">&gt;</b></span>
+<span>  <b class="c-t">&lt;h1&gt;</b>Your brand<b class="c-t">&lt;/h1&gt;</b></span>
+<span>  <b class="c-t">&lt;a</b> <b class="c-a">class</b>=<b class="c-s">"btn"</b><b class="c-t">&gt;</b>Order<b class="c-t">&lt;/a&gt;</b></span>
+<span><b class="c-t">&lt;/header&gt;</b></span>
+<span> </span>
+<span><b class="c-a">.btn</b> {</span>
+<span>  <b class="c-k">background</b>: <b class="c-s">#b8ff5c</b>;</span>
+<span>  <b class="c-k">border-radius</b>: <b class="c-n">100px</b>;</span>
+<span>}</span></pre>
+                <div class="mkd">
+                  <div class="mkd-card mkd-pal"><span class="mkd-lbl" data-i18n="mkd.colors">Farben</span><div class="mkd-sw"><span class="mkd-chip" style="--c:#14100d"><b>#14100D</b></span><span class="mkd-chip" style="--c:#8a4b1f"><b>#8A4B1F</b></span><span class="mkd-chip" style="--c:#e08a3c"><b>#E08A3C</b></span><span class="mkd-chip" style="--c:#f6c58c"><b>#F6C58C</b></span><span class="mkd-chip" style="--c:#f6efe6"><b>#F6EFE6</b></span></div></div>
+                  <div class="mkd-card mkd-type"><span class="mkd-lbl" data-i18n="mkd.fonts">Typografie</span><span class="mkd-aa">Aa</span><span class="mkd-fn">Playfair Display</span><span class="mkd-aa2">Aa <small>Manrope</small></span></div>
+                  <div class="mkd-card mkd-mood"><span class="mkd-lbl" data-i18n="mkd.mood">Moodboard</span><div class="mkd-ph"><span style="background-image:url(/images/story/site-hero.jpg)"></span><span style="background-image:url(/images/story/site-c1.jpg)"></span><span style="background-image:url(/images/story/site-c3.jpg)"></span></div></div>
+                  <div class="mkd-card mkd-ui"><span class="mkd-lbl" data-i18n="mkd.ui">Komponenten</span>
+                    <div class="mkd-sel"><span class="mkd-btn" data-i18n="mkf.cta">Online bestellen →</span><span class="mkd-h h1"></span><span class="mkd-h h2"></span><span class="mkd-h h3"></span><span class="mkd-h h4"></span><em class="mkd-size">164 × 44</em></div>
+                  </div>
+                  <div class="mkd-cur"><svg viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#ff6bcb" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><span data-i18n="mkd.designer">Designer</span></div>
+                </div>
+                <div class="mkf">
+                  <div class="mkf-nav"><b class="mkf-logo"><i>☕</i>Aroma</b><span data-i18n="mkf.menu">Menü</span><span data-i18n="mkf.about">Über uns</span><span data-i18n="mkf.contact">Kontakt</span><em class="mkf-btn" data-i18n="mkf.order">Bestellen</em></div>
+                  <div class="mkf-hero">
+                    <i class="mkf-hero__bg"></i>
+                    <div class="mkf-hero__txt"><small data-i18n="mkf.since">Seit 2015 · Warschau</small><h4 data-i18n-html="mkf.title">Kaffee gemacht<br><em>mit Liebe</em></h4><span class="mkf-cta" data-i18n="mkf.cta">Online bestellen →</span></div>
+                  </div>
+                  <div class="mkf-cards"><figure><img src="/images/story/site-c1.jpg" alt="" loading="lazy" decoding="async"><figcaption><span data-i18n="mkf.c1">Latte</span><b>★ 4.9</b></figcaption></figure><figure><img src="/images/story/site-c2.jpg" alt="" loading="lazy" decoding="async"><figcaption><span data-i18n="mkf.c2">Frische Bohnen</span><b>★ 5.0</b></figcaption></figure><figure><img src="/images/story/site-c3.jpg" alt="" loading="lazy" decoding="async"><figcaption><span data-i18n="mkf.c3">Gebäck</span><b>★ 4.8</b></figcaption></figure></div>
+                </div>
+                <svg class="mk-cursor" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#0b0b10" stroke-width="1.4" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+            <figure class="story__photo" aria-hidden="true">
+              <div class="story__frames"><img src="/images/story/step1.jpg" data-ph="1" class="is-on" alt="" loading="lazy" decoding="async"><img src="/images/story/step2.jpg" data-ph="2" alt="" loading="lazy" decoding="async"><img src="/images/story/step3.jpg" data-ph="3" alt="" loading="lazy" decoding="async"><img src="/images/story/step4.jpg" data-ph="4" alt="" loading="lazy" decoding="async"></div>
+              <figcaption><span id="storyPhNum">01</span><b id="storyPhCap"></b></figcaption>
+            </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- Calc: конструктор проекта (без цен) -->
+    <section class="section calc calc--collapsed" id="calc">
+      <div class="story__stage cx-stage is-collapsed" id="calcStage">
+        <div class="pf-cover st-cover cx-cover" id="calcCover" role="button" tabindex="0" aria-label="Öffnen: Projekt zusammenstellen" data-i18n-aria="cx.aria">
+          <div class="pf-cover__grid" aria-hidden="true"></div>
+          <div class="pf-cover__chips" aria-hidden="true">
+            <span style="--x:4%;--y:14%;--d:0s">🚀 <i data-i18n="cx.c1">Website-Typ</i></span>
+            <span style="--x:74%;--y:14%;--d:-2s">📄 <i data-i18n="cx.c2">Seiten</i></span>
+            <span style="--x:77%;--y:82%;--d:-4s">🌍 <i data-i18n="cx.c3">Sprachen</i></span>
+            <span style="--x:4%;--y:82%;--d:-1s">💶 <i data-i18n="cx.c4">Preis sofort</i></span>
+          </div>
+          <div class="pf-cover__center">
+            <span class="pf-play" aria-hidden="true">
+              <svg class="pf-play__ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/></svg>
+              <svg class="pf-play__icon" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3 class="pf-cover__title" data-i18n-html="cx.title">Stellen Sie Ihr <em>Projekt</em> zusammen</h3>
+            <p class="pf-cover__sub" data-i18n="cx.sub">Website-Typ, Seiten und Funktionen wählen — Preis und Dauer werden sofort berechnet</p>
+            <p class="pf-cover__hint"><span class="only-mouse" data-i18n="cx.hintMouse">Zum Öffnen klicken</span><span class="only-touch" data-i18n="pf.hintTouch">Zum Öffnen tippen</span></p>
+          </div>
+        </div>
+        <button class="browser__close st-close" id="calcClose" type="button" data-i18n="pf.close">✕ Einklappen</button>
+        <div class="story__body cx-body" id="calcBody">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow reveal" data-scramble data-i18n="calc.eyebrow">03 — Ihr Projekt</p>
+            <h2 class="section__title reveal" data-i18n-html="calc.title">Stellen Sie Ihr <span class="accent">Projekt</span> zusammen</h2>
+          </div>
+        </div>
+        <p class="calc__lead reveal" data-i18n="calc.lead">Wählen Sie aus, was Sie brauchen, und sehen Sie sofort die ungefähre Dauer. Senden Sie das Briefing — ich erstelle ein persönliches Angebot für Ihre Aufgabe.</p>
+        <div class="calc__grid reveal">
+          <div class="calc__form">
+            <div class="calc__group">
+              <span class="calc__label" data-i18n="calc.type">Art der Website</span>
+              <div class="calc__types" id="calcTypes"></div>
+            </div>
+            <div class="calc__row">
+              <label class="calc__range"><span><b data-i18n="calc.pages">Seiten</b><output id="calcPagesOut">5</output></span>
+                <input type="range" id="calcPages" min="1" max="20" value="5"></label>
+              <label class="calc__range"><span><b data-i18n="calc.langs">Sprachen</b><output id="calcLangsOut">1</output></span>
+                <input type="range" id="calcLangs" min="1" max="7" value="1"></label>
+            </div>
+            <div class="calc__group">
+              <span class="calc__label" data-i18n="calc.features">Extras</span>
+              <div class="calc__feats" id="calcFeats"></div>
+            </div>
+            <label class="calc__urgent"><input type="checkbox" id="calcUrgent"><span class="calc__switch"></span><span data-i18n="calc.urgent">Ich brauche es schneller</span></label>
+          </div>
+          <aside class="calc__result">
+            <div class="calc__cost">
+              <div class="calc__cost-head">
+                <span class="calc__label" data-i18n="pr.inline">Ungefährer Preis</span>
+                <div class="calc__cur" id="calcCur" role="group" aria-label="Währung" data-i18n-aria="cur.aria">
+                  <button type="button" data-ccur="PLN">zł</button><button type="button" data-ccur="EUR">€</button><button type="button" data-ccur="USD">$</button>
+                </div>
+              </div>
+              <div class="calc__cost-sum"><small>≈</small><b id="calcCost">—</b></div>
+            </div>
+            <span class="calc__label" data-i18n="calc.timeline">Ungefähre Dauer</span>
+            <div class="calc__price"><small>~</small><b id="calcTotal">0</b><span id="calcDayWord"></span></div>
+            <div class="calc__scale">
+              <div class="calc__scale-head"><span data-i18n="calc.scale">Projektumfang</span><b id="calcLevel"></b></div>
+              <div class="calc__meter"><i id="calcMeter"></i></div>
+            </div>
+            <span class="calc__label" data-i18n="calc.summary">Ihr Projekt</span>
+            <ul class="calc__breakdown calc__summary" id="calcBreak"></ul>
+            <button type="button" class="calc__pricebtn" id="priceBtn">
+              <span class="calc__pricebtn-ico" aria-hidden="true">💶</span>
+              <span data-i18n="pr.details">Detaillierte Berechnung</span>
+              <span class="calc__pricebtn-cur" aria-hidden="true">zł · € · $</span>
+            </button>
+            <button type="button" class="btn btn--primary calc__order" data-order-calc><span data-i18n="inquiry_open">Anfrage senden</span></button>
+            <span class="calc__label" data-i18n="calc.send">Angebot erhalten:</span>
+            <div class="calc__send">
+              <button type="button" class="calc__btn" data-send="wa" style="--c:#25D366"><span class="calc__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.2 8.2c.2-.4.4-.4.6-.4h.4c.2 0 .3.1.4.4l.6 1.5c.1.2 0 .4-.1.5l-.4.5c-.1.1-.1.3 0 .5.5.9 1.2 1.6 2.1 2.1.2.1.4.1.5 0l.5-.6c.1-.2.3-.2.5-.1l1.5.7c.2.1.3.2.3.4 0 .4-.2 1.1-1 1.5-.6.3-1.6.3-3.2-.5-1.9-1-3.1-2.8-3.4-3.4-.5-1-.3-2 .2-2.6z" fill="#fff"/></svg></span><span>WhatsApp</span></button>
+              <button type="button" class="calc__btn" data-send="tg" style="--c:#29A9EB"><span class="calc__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.4 4.6 3.9 11c-1 .4-1 1 0 1.3l4.1 1.3 1.6 4.9c.2.5.3.7.7.7s.5-.2.8-.4l2-1.9 4.2 3.1c.8.4 1.3.2 1.5-.7l2.8-13.3c.3-1.1-.4-1.6-1.2-1.4z" fill="#fff"/><path d="m8 13.6 9.4-5.9-7.4 7-.3 3.3z" fill="#bfe3f7"/></svg></span><span>Telegram</span></button>
+              <button type="button" class="calc__btn" data-send="vb" style="--c:#7360F2"><span class="calc__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2c-4.7 0-8 1.4-8 7.3 0 3 .9 4.8 2.6 5.9v3.8l2.8-2.5c.9.1 1.7.2 2.6.2 4.7 0 8-1.4 8-7.4S16.7 3.2 12 3.2z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.3 7.9c.2-.3.4-.4.6-.4h.4c.2 0 .3.1.4.3l.6 1.4c.1.2 0 .4-.1.5l-.4.5c-.1.1-.1.3 0 .5.5.9 1.1 1.5 2 2 .2.1.3.1.5 0l.5-.6c.1-.2.3-.2.5-.1l1.4.7c.2.1.3.2.3.4 0 .4-.2 1-.9 1.4-.6.3-1.5.3-3-.5-1.8-.9-2.9-2.6-3.2-3.2-.5-.9-.3-1.9.4-2.4z" fill="#fff"/><path d="M13.2 6.4a3.8 3.8 0 0 1 3.4 3.4M13.2 8.2a2 2 0 0 1 1.6 1.6" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg></span><span>Viber</span></button>
+              <button type="button" class="calc__btn" data-send="mail" style="--c:#b8ff5c"><span class="calc__ico calc__ico--dark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5" fill="none" stroke="#0b0b10" stroke-width="1.8"/><path d="m4.6 7.2 7.4 5.9 7.4-5.9" fill="none" stroke="#0b0b10" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-i18n="ct.mail">E-Mail</span></button>
+            </div>
+            <p class="calc__note" data-i18n="calc.note">Den Preis kalkuliere ich individuell — nach einem kurzen Gespräch und unverbindlich.</p>
+          </aside>
+        </div>
+      </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Own: домен и доступы у клиента, поддержка — по желанию и без привязки -->
+    <section class="section own" id="own">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow reveal" data-i18n="own.eyebrow">✦ Ehrlich und transparent</p>
+            <h2 class="section__title reveal" data-i18n-html="own.title">Ihre Website gehört <span class="accent">nur Ihnen</span></h2>
+          </div>
+        </div>
+        <p class="own__lead reveal" data-i18n="own.lead">Domain, Hosting und alle Zugänge laufen auf Ihren Namen. Ich helfe bei Auswahl und Einrichtung — und betreue die Website auf Wunsch weiter für Sie.</p>
+        <div class="own__cards">
+          <article class="own__card reveal"><span class="own__ico">🌐</span><h3 data-i18n="own.c1t">Sie wählen die Domain</h3><p data-i18n="own.c1d">Ich helfe bei der Namenswahl und registriere sie auf Ihren Namen. Die Domain ist Ihr Eigentum, Sie zahlen direkt an den Registrar.</p></article>
+          <article class="own__card reveal"><span class="own__ico">🔑</span><h3 data-i18n="own.c2t">Alle Zugänge bei Ihnen</h3><p data-i18n="own.c2d">Hosting, Domain, Code und Admin-Bereich laufen auf Sie. Die Website lässt sich jederzeit zu jedem Entwickler umziehen.</p></article>
+          <article class="own__card reveal"><span class="own__ico">🛠️</span><h3 data-i18n="own.c3t">Betreuung — nach Wunsch</h3><p data-i18n="own.c3d">Ich kann die Website für Sie betreuen: Updates, Backups, Änderungen und Überwachung der Domain- und Hosting-Zahlungen.</p></article>
+        </div>
+        <div class="own__plan reveal">
+          <div class="own__plan-main">
+            <h3 data-i18n="own.planTitle">Monatliche Betreuung</h3>
+            <ul class="own__list"><li data-i18n="own.p1">Updates und Sicherheit</li><li data-i18n="own.p2">Backups</li><li data-i18n="own.p3">Kleine Text- und Bildänderungen</li><li data-i18n="own.p4">Überwachung der Domain- und Hosting-Zahlungen</li><li data-i18n="own.p5">Prüfen, ob die Website läuft</li><li data-i18n="own.p6">Antwort innerhalb von 24 Stunden</li></ul>
+          </div>
+          <div class="own__free">
+            <span class="own__badge">🔓 <b data-i18n="own.freeTitle">Keine Bindung</b></span>
+            <p data-i18n="own.freeText">Die Betreuung ist ein separater Service, monatlich kündbar. Alle Zugänge bleiben bei Ihnen, der Preis wird individuell vereinbart.</p>
+            <a class="btn btn--primary magnetic" id="ownBtn" href="https://wa.me/48786946055" target="_blank" rel="noopener"><span data-i18n="own.btn">Betreuung besprechen</span> ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <p class="eyebrow reveal" data-scramble data-i18n="rev.eyebrow">04 — Bewertungen</p>
+            <h2 class="section__title reveal" data-i18n-html="rev.title">Was <span class="accent">Kunden</span> sagen</h2>
+          </div>
+          <div class="reviews__summary reveal">
+            <div class="reviews__score">
+              <b id="avgRating">—</b>
+              <div><div class="stars" id="avgStars"></div><small id="reviewsCount" data-i18n="rev.none">Noch keine Bewertungen</small></div>
+            </div>
+            <button class="btn btn--primary magnetic" data-open-review><span data-i18n="btn.review">Bewertung abgeben</span></button>
+          </div>
+        </div>
+        <div class="reviews" id="reviewsList"></div>
+        <div class="reviews__more"><button class="btn btn--ghost" id="moreReviews" hidden><span data-i18n="rev.more">Mehr anzeigen</span></button></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section cta" id="contact">
+      <div class="container cta__inner">
+        <h2 class="cta__title reveal" data-i18n-html="cta.title">Brauchen Sie eine Website?<br><span class="accent">Lassen Sie uns reden</span></h2>
+        <p class="cta__lead reveal" data-i18n="cta.lead">Schreiben Sie mir, wo es Ihnen passt — ich antworte innerhalb eines Tages.</p>
+        <div class="contacts reveal">
+          <a class="contact-btn" style="--c:#25D366" href="https://wa.me/48786946055" target="_blank" rel="noopener">
+            <span class="contact-btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.2 8.2c.2-.4.4-.4.6-.4h.4c.2 0 .3.1.4.4l.6 1.5c.1.2 0 .4-.1.5l-.4.5c-.1.1-.1.3 0 .5.5.9 1.2 1.6 2.1 2.1.2.1.4.1.5 0l.5-.6c.1-.2.3-.2.5-.1l1.5.7c.2.1.3.2.3.4 0 .4-.2 1.1-1 1.5-.6.3-1.6.3-3.2-.5-1.9-1-3.1-2.8-3.4-3.4-.5-1-.3-2 .2-2.6z" fill="#fff"/></svg></span>
+            <span class="contact-btn__txt"><b>WhatsApp</b><small data-i18n="ct.chat">Nachricht schreiben</small></span>
+          </a>
+          <a class="contact-btn" style="--c:#29A9EB" href="https://t.me/+48786946055" target="_blank" rel="noopener">
+            <span class="contact-btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.4 4.6 3.9 11c-1 .4-1 1 0 1.3l4.1 1.3 1.6 4.9c.2.5.3.7.7.7s.5-.2.8-.4l2-1.9 4.2 3.1c.8.4 1.3.2 1.5-.7l2.8-13.3c.3-1.1-.4-1.6-1.2-1.4z" fill="#fff"/><path d="m8 13.6 9.4-5.9-7.4 7-.3 3.3z" fill="#bfe3f7"/></svg></span>
+            <span class="contact-btn__txt"><b>Telegram</b><small data-i18n="ct.chat">Nachricht schreiben</small></span>
+          </a>
+          <a class="contact-btn" style="--c:#7360F2" href="viber://chat?number=%2B380679462344" data-viber>
+            <span class="contact-btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2c-4.7 0-8 1.4-8 7.3 0 3 .9 4.8 2.6 5.9v3.8l2.8-2.5c.9.1 1.7.2 2.6.2 4.7 0 8-1.4 8-7.4S16.7 3.2 12 3.2z" fill="none" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.3 7.9c.2-.3.4-.4.6-.4h.4c.2 0 .3.1.4.3l.6 1.4c.1.2 0 .4-.1.5l-.4.5c-.1.1-.1.3 0 .5.5.9 1.1 1.5 2 2 .2.1.3.1.5 0l.5-.6c.1-.2.3-.2.5-.1l1.4.7c.2.1.3.2.3.4 0 .4-.2 1-.9 1.4-.6.3-1.5.3-3-.5-1.8-.9-2.9-2.6-3.2-3.2-.5-.9-.3-1.9.4-2.4z" fill="#fff"/><path d="M13.2 6.4a3.8 3.8 0 0 1 3.4 3.4M13.2 8.2a2 2 0 0 1 1.6 1.6" fill="none" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/></svg></span>
+            <span class="contact-btn__txt"><b>Viber</b><small data-i18n="ct.chat">Nachricht schreiben</small></span>
+          </a>
+          <a class="contact-btn contact-btn--mail" style="--c:#b8ff5c" href="#" data-mail>
+            <span class="contact-btn__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5" fill="none" stroke="#0b0b10" stroke-width="1.8"/><path d="m4.6 7.2 7.4 5.9 7.4-5.9" fill="none" stroke="#0b0b10" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="contact-btn__txt"><b data-i18n="ct.mail">E-Mail</b><small data-i18n="ct.mailSub">Versandart wählen</small></span>
+          </a>
+        </div>
+        <div class="cta__or reveal"><span data-i18n="inquiry_or">oder</span></div>
+        <button type="button" class="form-cta reveal" data-open-order>
+          <span class="form-cta__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 3.5h6v2.5H9z"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg></span>
+          <span class="form-cta__text"><b data-i18n="inquiry_btn_title">Anfrageformular ausfüllen</b></span>
+          <span class="form-cta__arrow" aria-hidden="true">→</span>
+        </button>
+        <!-- Форма заявки — как на WEBWORKS (код: js/inquiry.js, оформление: css/inquiry.css).
+             Заявки уходят в общую Google Таблицу «Заявки». -->
+      <div class="inquiry-form" id="projectForm">
+        <div class="inquiry-head">
+          <div class="inquiry-devices" aria-hidden="true">
+            <div class="dev dev-tablet"><img src="/images/projects/barbershop.jpg" alt="" loading="lazy" decoding="async"></div>
+            <div class="dev dev-laptop"><img src="/images/projects/autoservice.jpg" alt="" loading="lazy" decoding="async"><span class="dev-base"></span></div>
+            <div class="dev dev-phone"><img src="/images/projects/business.jpg" alt="" loading="lazy" decoding="async"></div>
+          </div>
+          <span class="inquiry-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 3 10 14"/><path d="M21 3 14.5 21l-4.5-7-7-4.5z"/></svg></span>
+          <div class="inquiry-headtext">
+            <h3 data-i18n="inquiry_title">Erzählen Sie mir von Ihrem Projekt</h3>
+        <p class="inquiry-intro" data-i18n="inquiry_intro">Schreiben Sie in der Sprache, die Ihnen am leichtesten fällt — beschreiben Sie, was Sie brauchen, und ich antworte per E-Mail innerhalb von 24 Stunden.</p>
+          </div>
+        </div>
+        <div class="inquiry-body">
+
+        <div class="order-field" id="inquiryNameField">
+          <label for="inquiryName" data-i18n="inquiry_label_name">Ihr Name</label>
+          <div class="field-with-check">
+            <input type="text" id="inquiryName" autocomplete="name" aria-required="true" data-i18n-ph="inquiry_ph_name" placeholder="Max Mustermann">
+            <span class="field-check" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <div class="order-field" id="inquiryEmailField">
+          <label for="inquiryEmail" data-i18n="inquiry_label_email">Ihre E-Mail</label>
+          <div class="field-with-check">
+            <input type="email" id="inquiryEmail" autocomplete="email" inputmode="email" aria-required="true" aria-describedby="inquiryEmailInlineError" data-i18n-ph="inquiry_ph_email" placeholder="name@mail.com">
+            <span class="field-check" aria-hidden="true"></span>
+          </div>
+          <span class="email-inline-error" id="inquiryEmailInlineError" data-i18n="inquiry_err_email_latin">Geben Sie die Adresse in lateinischen Buchstaben ein, z. B. name@mail.com</span>
+        </div>
+
+        <div class="order-field" id="inquiryPhoneField">
+          <label for="inquiryPhoneNumber" data-i18n="inquiry_label_phone">Telefon (optional)</label>
+          <div class="phone-row">
+            <div class="country-select-wrap" id="inquiryCountrySelectBox">
+              <button type="button" class="country-select-btn" id="inquiryCountrySelectBtn" aria-haspopup="listbox" aria-expanded="false">
+                <img class="country-flag-img" id="inquiryCountrySelectFlagImg" src="" alt="">
+                <span id="inquiryCountrySelectCodeText">+48</span>
+                <span class="country-select-arrow">▼</span>
+              </button>
+              <div class="country-select-dropdown" id="inquiryCountrySelectDropdown" role="listbox"></div>
+            </div>
+            <div class="field-with-check phone-field-wrap">
+              <input type="tel" id="inquiryPhoneNumber" inputmode="tel" placeholder="_ _ _&#160;&#160;_ _ _&#160;&#160;_ _ _">
+              <span class="field-check" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="messenger-field" id="inquiryMessengerField">
+          <label data-i18n="inquiry_messenger_question">Messenger auf dieser Nummer:</label>
+          <div class="messenger-options">
+            <label class="messenger-opt messenger-opt-wa"><input type="checkbox" id="inquiryWhatsapp"><span class="messenger-icon"><svg viewBox="0 0 24 24"><path fill="white" d="M20.52 3.48A11.8 11.8 0 0 0 12.06 0C5.43 0 .07 5.36.07 11.99c0 2.12.55 4.2 1.6 6.04L0 24l6.16-1.62a12 12 0 0 0 5.9 1.5h.01c6.63 0 11.99-5.36 11.99-11.99 0-3.2-1.25-6.21-3.54-8.41ZM12.07 21.8c-1.87 0-3.7-.5-5.3-1.44l-.38-.23-3.65.96.97-3.56-.25-.37A9.8 9.8 0 0 1 2.2 12c0-5.42 4.41-9.83 9.83-9.83 2.62 0 5.08 1.02 6.93 2.88a9.75 9.75 0 0 1 2.9 6.95c0 5.42-4.41 9.8-9.79 9.8z"/></svg></span><span class="messenger-label">WhatsApp</span></label>
+            <label class="messenger-opt messenger-opt-vb"><input type="checkbox" id="inquiryViber"><span class="messenger-icon"><svg viewBox="0 0 24 24"><path fill="white" d="M12 0C5.37 0 0 5.37 0 12c0 6.63 5.37 12 12 12s12-5.37 12-12C24 5.37 18.63 0 12 0zm5.6 16.5c-.3.8-1.6 1.5-2.5 1.6-.6.1-1.3.2-4.2-1-3.7-1.6-6-5.3-6.2-5.5-.2-.3-1.5-2-1.5-3.8 0-1.8.9-2.7 1.2-3 .3-.3.7-.4 1-.4h.7c.2 0 .5-.1.8.6.3.7 1.1 2.7 1.2 2.9.1.2.1.5 0 .7-.2.3-.3.5-.6.8-.3.3-.5.6-.2 1.2.3.6 1.4 2.3 3 3.8 2 1.8 3.7 2.4 4.3 2.7.6.3.9.3 1.2.1.3-.2 1.4-1.6 1.7-2.1.3-.5.6-.4 1-.2.4.2 2.5 1.2 2.9 1.4.4.2.7.3.8.5.1.2.1 1.1-.2 1.9z"/></svg></span><span class="messenger-label">Viber</span></label>
+            <label class="messenger-opt messenger-opt-tg"><input type="checkbox" id="inquiryTelegram"><span class="messenger-icon"><svg viewBox="0 0 24 24"><path fill="white" d="M9.04 15.47 8.9 19.5c.57 0 .82-.24 1.12-.53l2.7-2.58 5.6 4.1c1.03.57 1.76.27 2.02-.95l3.7-17.3c.34-1.55-.56-2.16-1.56-1.79L1.9 9.1C.4 9.67.42 10.5 1.63 10.9l5.92 1.85L20.3 4.8c.63-.38 1.2-.17.72.26"/></svg></span><span class="messenger-label">Telegram</span></label>
+            <label class="messenger-opt messenger-opt-none"><input type="checkbox" id="inquiryMsgNone"><span class="messenger-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg></span><span class="messenger-label" data-i18n="inquiry_messenger_none">Keine</span></label>
+          </div>
+        </div>
+
+        <div class="order-field" id="inquiryMessageField">
+          <label for="inquiryMessage" data-i18n="inquiry_label_message">Was soll auf Ihrer Website stehen?</label>
+          <textarea id="inquiryMessage" rows="4" aria-required="true" data-i18n-ph="inquiry_ph_message" placeholder="Beschreiben Sie Ihr Unternehmen, was die Website tun soll, Beispiele, die Ihnen gefallen ..."></textarea>
+          <span class="module-desc-counter" id="inquiryMessageCounter" aria-live="polite"></span>
+        </div>
+
+        <label class="inquiry-consent" id="inquiryConsentField">
+          <input type="checkbox" id="inquiryConsent">
+          <span class="inquiry-consent__box" aria-hidden="true"></span>
+          <span class="inquiry-consent__text" data-i18n-html="inquiry_consent">Ich stimme der Verarbeitung meiner Daten zur Beantwortung der Anfrage gemäß der <a href="/privacy.html" target="_blank" rel="noopener">Datenschutzerklärung</a> zu</span>
+        </label>
+
+        <p class="inquiry-form-error" id="inquiryFormError" role="alert"></p>
+
+        <button type="button" class="btn btn--primary cta-btn" id="inquirySubmit" data-i18n="inquiry_submit" title="Sendet Ihre Nachricht" data-i18n-title="title_inquiry_submit">Senden</button>
+        <!-- filled in by js/script.js only after the server has confirmed the inquiry was saved -->
+        <p class="inquiry-status" id="inquiryStatus" role="status" aria-live="polite" hidden></p>
+        <p class="inquiry-note" data-i18n="inquiry_note">Geht direkt an mich — schreiben Sie in Ihrer eigenen Sprache, kein Anruf nötig.</p>
+      </div>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#top" class="logo" id="footerLogo"><i class="logo__mark" data-emblem></i>Web<span>Works</span></a>
+      <p>© <span id="year">2026</span> WebWorks · <a href="/privacy.html" class="footer__link" data-i18n="footer.privacy">Datenschutz</a> · <a href="#" class="footer__link" data-mail data-i18n="ct.mail">E-Mail</a></p>
+      <a href="#top" class="footer__top" data-i18n="footer.top">Nach oben ↑</a>
+    </div>
+  </footer>
+
+  <!-- Выбор, как отправить письмо (адрес подставляется скриптом, на странице не показывается) -->
+  <div class="modal" id="mailModal" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__dialog modal__dialog--mail" role="dialog" aria-modal="true" aria-labelledby="mailTitle">
+      <button class="modal__close" data-close aria-label="Schließen" data-i18n-aria="aria.close">✕</button>
+      <div class="mail-pick">
+        <p class="eyebrow" data-i18n="ct.mail">E-Mail</p>
+        <h3 class="form__title" id="mailTitle" data-i18n="mail.title">Wie möchten Sie die E-Mail senden?</h3>
+        <p class="mail-pick__sub" data-i18n="mail.sub">Wählen Sie eine Option — die E-Mail öffnet sich mit bereits ausgefüllter Adresse und Betreff.</p>
+        <div class="mail-pick__list">
+          <button class="mail-opt" type="button" data-via="gmail" style="--c:#EA4335"><span class="mail-opt__ico">G</span><span><b>Gmail</b><small data-i18n="mail.inBrowser">im Browser</small></span></button>
+          <button class="mail-opt" type="button" data-via="outlook" style="--c:#0A64D2"><span class="mail-opt__ico">O</span><span><b>Outlook</b><small data-i18n="mail.inBrowser">im Browser</small></span></button>
+          <button class="mail-opt" type="button" data-via="yandex" style="--c:#FC3F1D"><span class="mail-opt__ico">Я</span><span><b data-i18n="mail.yandex">Yandex Mail</b><small data-i18n="mail.inBrowser">im Browser</small></span></button>
+          <button class="mail-opt" type="button" data-via="mailru" style="--c:#005FF9"><span class="mail-opt__ico">@</span><span><b>Mail.ru</b><small data-i18n="mail.inBrowser">im Browser</small></span></button>
+          <button class="mail-opt" type="button" data-via="app" style="--c:#7c5cff"><span class="mail-opt__ico"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5" fill="none" stroke="#fff" stroke-width="1.8"/><path d="m4.6 7.2 7.4 5.9 7.4-5.9" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></span><span><b data-i18n="mail.app">E-Mail-Programm</b><small data-i18n="mail.appSub">auf Computer oder Handy</small></span></button>
+          <button class="mail-opt" type="button" data-via="copy" style="--c:#3a3a4a"><span class="mail-opt__ico"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="8" y="8" width="12" height="12" rx="2.5" fill="none" stroke="#fff" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="#fff" stroke-width="1.8"/></svg></span><span><b data-i18n="mail.copy">Adresse kopieren</b><small data-i18n="mail.copySub">und in jede E-Mail einfügen</small></span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ассистент «Спроси меня» -->
+  <button class="ask-btn" id="askBtn" type="button" aria-expanded="false" aria-label="Fragen" data-i18n-aria="ask.btn"><span class="ask-btn__ico">&gt;_</span><span data-i18n="ask.btn">Fragen</span></button>
+  <div class="ask" id="ask" role="dialog" aria-hidden="true" aria-label="Assistent — häufige Fragen" data-i18n-aria="ask.title">
+    <div class="ask__bar">
+      <span class="browser__dots"><i></i><i></i><i></i></span><span class="ask__name">ask — webworks</span>
+      <button class="ask__close" id="askClose" type="button" aria-label="Schließen" data-i18n-aria="aria.close">✕</button>
+    </div>
+    <div class="ask__log" id="askLog" aria-live="polite"></div>
+    <div class="ask__chips" id="askChips"></div>
+  </div>
+
+
+
+  <!-- Цены — отдельное окно -->
+  <div class="modal" id="priceModal" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__dialog modal__dialog--price" role="dialog" aria-modal="true" aria-labelledby="priceTitle">
+      <button class="modal__close" data-close aria-label="Schließen" data-i18n-aria="aria.close">✕</button>
+      <div class="price">
+        <p class="eyebrow" data-i18n="pr.eyebrow">Preise</p>
+        <h3 class="form__title" id="priceTitle" data-i18n-html="pr.title">Ungefähre <span class="accent">Preise</span></h3>
+        <div class="price__cur" id="priceCur" role="group" aria-label="Währung" data-i18n-aria="cur.aria">
+          <button type="button" data-cur="PLN"><b>zł</b> PLN</button>
+          <button type="button" data-cur="EUR"><b>€</b> EUR</button>
+          <button type="button" data-cur="USD"><b>$</b> USD</button>
+        </div>
+        <div class="price__est">
+          <span class="calc__label" data-i18n="pr.yours">Ihr Projekt aus dem Konfigurator</span>
+          <div class="price__total"><small>≈</small><b id="priceTotal">—</b></div>
+          <ul class="price__lines" id="priceLines"></ul>
+        </div>
+        <span class="calc__label" data-i18n="pr.list">Preise ab</span>
+        <div class="price__list" id="priceList"></div>
+        <p class="price__note" id="priceNote"></p>
+        <button type="button" class="btn btn--primary price__send" id="priceSend"><span data-i18n="pr.send">Auf WhatsApp besprechen</span> ↗</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Review modal -->
+  <div class="modal" id="reviewModal" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__dialog modal__dialog--form" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
+      <button class="modal__close" data-close aria-label="Schließen" data-i18n-aria="aria.close">✕</button>
+      <form class="form form--modal" id="reviewForm" novalidate>
+        <div class="full">
+          <p class="eyebrow" data-i18n="rf.eyebrow">Bewertung</p>
+          <h3 class="form__title" id="reviewTitle" data-i18n="rf.title">Teilen Sie Ihren Eindruck</h3>
+          <p class="review-hello" id="reviewHello" hidden></p>
+        </div>
+        <div class="full">
+          <span class="form__label" data-i18n="rf.rating">Ihre Bewertung</span>
+          <div class="star-input" role="radiogroup" aria-label="Bewertung" data-i18n-aria="rf.ratingAria">
+            <input type="radio" id="star5" name="rating" value="5"><label for="star5" title="Ausgezeichnet" data-i18n-title="rf.s5">★</label>
+            <input type="radio" id="star4" name="rating" value="4"><label for="star4" title="Gut" data-i18n-title="rf.s4">★</label>
+            <input type="radio" id="star3" name="rating" value="3"><label for="star3" title="Okay" data-i18n-title="rf.s3">★</label>
+            <input type="radio" id="star2" name="rating" value="2"><label for="star2" title="Schlecht" data-i18n-title="rf.s2">★</label>
+            <input type="radio" id="star1" name="rating" value="1"><label for="star1" title="Schrecklich" data-i18n-title="rf.s1">★</label>
+          </div>
+        </div>
+        <label><span data-i18n="rf.name">Name</span><input type="text" name="name" maxlength="60" required placeholder="Ihr Name" data-i18n-ph="rf.namePh"></label>
+        <label><span data-i18n-html="rf.role">Firma / Projekt <em>(optional)</em></span><input type="text" name="role" maxlength="80" placeholder="Zum Beispiel: AutoService" data-i18n-ph="rf.rolePh"></label>
+        <label class="full"><span data-i18n="rf.text">Bewertung</span><textarea name="text" rows="5" maxlength="1500" required placeholder="Wie lief die Zusammenarbeit, was hat Ihnen gefallen?" data-i18n-ph="rf.textPh"></textarea><small class="form__counter" id="reviewCounter">0 / 1500</small></label>
+        <label class="hp" aria-hidden="true">Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+        <label class="check full"><input type="checkbox" name="consent"><span data-i18n-html="rf.consent">Ich stimme der Verarbeitung personenbezogener Daten und der Veröffentlichung der Bewertung (Name, Firma, Text) gemäß der <a href="/privacy.html" target="_blank">Datenschutzerklärung</a> zu</span></label>
+        <button class="btn btn--primary full" type="submit"><span data-i18n="rf.submit">Bewertung senden</span></button>
+        <p class="form__note full" id="reviewNote"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/i18n.js?v=4"></script>
+  <script src="/js/i18n-extra.js?v=2"></script>
+  <script src="/js/i18n-extra2.js?v=3"></script>
+  <script src="/js/i18n-extra3.js?v=1"></script>
+  <script src="/js/i18n-extra4.js?v=14"></script>
+  <script src="/js/inquiry.js?v=4"></script>
+  <script src="/js/emblems.js?v=18"></script>
+  <script src="/js/main.js?v=119"></script>
+</body>
+</html>

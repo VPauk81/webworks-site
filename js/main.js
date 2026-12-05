@@ -274,7 +274,7 @@
       if (document.readyState === "complete") go(); else addEventListener("load", go);
       return;
     }
-    // выбор языка — только при первом посещении главной «/»; на /pl/, /de/ … язык уже задан адресом
+    // выбор языка — при каждом открытии/обновлении главной «/»; на /pl/, /de/ … язык уже задан адресом
     if (!I18N.needsPick) { bootTerminal(); return; }
     const TITLES = {
       en: "Choose your language", pl: "Wybierz język", de: "Sprache wählen", fr: "Choisissez la langue",

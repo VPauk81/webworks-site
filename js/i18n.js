@@ -532,10 +532,11 @@ window.I18N = (() => {
   const saved = (() => { try { const s = localStorage.getItem("ww_lang"); return CODES.includes(s) ? s : null; } catch (e) { return null; } })();
   const browserLang = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""])
     .map(x => String(x || "").slice(0, 2).toLowerCase()).find(x => CODES.includes(x)) || MAIN;
-  // язык страницы задаёт её адрес; на «/» — сохранённый выбор посетителя (поисковики его не видят и всегда получают English)
-  let lang = pathLang || (path === "/" && saved) || (isSitePage ? MAIN : (saved || browserLang));
-  // экран выбора языка — только при первом посещении главной «/»
-  const needsPick = path === "/" && !saved;
+  // язык страницы задаёт её адрес: «/» — всегда English (сохранённый выбор здесь НЕ применяется),
+  // /pl/, /de/ … — свой язык; на прочих страницах (privacy и т. п.) — сохранённый выбор или язык браузера
+  let lang = pathLang || (isSitePage ? MAIN : (saved || browserLang));
+  // экран выбора языка — при КАЖДОМ открытии и обновлении главной «/» (сохранённый язык его не пропускает)
+  const needsPick = path === "/";
   const syncUrl = () => {
     if (!isSitePage) return;
     const want = urlFor(lang);

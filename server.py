@@ -270,9 +270,10 @@ def load_obj(name, default):
         return json.load(f)
 
 
-# ---------- Курсы валют: официальный курс ЕЦБ (обновляется банком раз в рабочий день) ----------
+# ---------- Курсы валют: злотые — Нацбанк Польши, доллары — ЕЦБ (обновляются банками раз в рабочий день) ----------
 RATES_URL = "https://api.frankfurter.dev/v1/latest?from=EUR&to=PLN,USD"
 RATES_TTL = 3600          # спрашиваем не чаще раза в час
+NBP_URL = "https://api.nbp.pl/api/exchangerates/rates/a/eur/?format=json"   # злотые — курс Нацбанка Польши (таблица A)
 RATES_RETRY = 300         # при ошибке — повтор через 5 минут
 _rates = {"value": None, "date": None, "next": 0.0}
 _rates_lock = threading.Lock()
@@ -289,13 +290,23 @@ def live_rates():
                 pln, usd = float(d["rates"]["PLN"]), float(d["rates"]["USD"])
                 if not (0.5 < pln < 50 and 0.1 < usd < 10):
                     raise ValueError("strange rates")
+                pln_src, pln_date = "ecb", d.get("date")
+                try:                                       # злотые: курс НБП; нет связи с НБП — курс ЕЦБ
+                    req = urllib.request.Request(NBP_URL, headers={"User-Agent": "site-rates/1.0"})
+                    with urllib.request.urlopen(req, timeout=5) as r:
+                        x = json.load(r)["rates"][0]
+                    mid = float(x["mid"])
+                    if 0.5 < mid < 50:
+                        pln, pln_src, pln_date = mid, "nbp", x["effectiveDate"]
+                except Exception:
+                    pass
                 _rates.update(value={"PLN": round(pln, 4), "USD": round(usd, 4)}, date=d.get("date"),
-                              next=time.time() + RATES_TTL)
+                              pln_date=pln_date, pln_src=pln_src, next=time.time() + RATES_TTL)
             except Exception:
                 _rates["next"] = time.time() + RATES_RETRY
         if not _rates["value"]:
             return None
-        return dict(_rates["value"], date=_rates["date"])
+        return dict(_rates["value"], date=_rates["date"], plnDate=_rates["pln_date"], plnSource=_rates["pln_src"])
 
 
 def prices_with_rates():
@@ -306,6 +317,7 @@ def prices_with_rates():
     if live:
         prices["rates"] = {"PLN": live["PLN"], "USD": live["USD"]}
         prices["ratesDate"], prices["ratesSource"] = live["date"], "ecb"
+        prices["ratesPlnDate"], prices["ratesPlnSource"] = live["plnDate"], live["plnSource"]
     else:
         prices["ratesDate"], prices["ratesSource"] = None, "manual"
     return prices

@@ -42,7 +42,8 @@ MAIN_JS = "js/main.js"                                 # оттуда: срок�
 PRICES = "data/prices.json"                            # цены «от» — те же, что в калькуляторе и окне цен
 REVIEWS = "data/reviews-public.json"                   # опубликованные (одобренные в кабинете) отзывы
 # курс ЕЦБ — тот же источник, что у калькулятора в js/main.js (loadFx): цены в злотых в HTML = цены у посетителя
-FX_URL = "https://api.frankfurter.dev/v1/latest?from=EUR&to=PLN,USD"
+NBP_URL = "https://api.nbp.pl/api/exchangerates/rates/a/eur/?format=json"   # курс злотого — Нацбанк Польши (как в js/main.js)
+FX_URL = "https://api.frankfurter.dev/v1/latest?from=EUR&to=PLN,USD"     # запасной источник (ЕЦБ)
 FX_LANG = "pl"                                         # единственная страница, где цены в HTML не в евро
 
 
@@ -376,16 +377,27 @@ def convert(site, cur, eur):
 
 
 def fetch_fx():
-    """Курс ЕЦБ: ({'PLN': .., 'USD': ..}, 'ГГГГ-ММ-ДД') или (None, '') без связи."""
+    """Курс злотого: Нацбанк Польши (таблица A), нет связи с НБП — ЕЦБ. ({'PLN': ..}, 'ГГГГ-ММ-ДД') или (None, '')."""
     import urllib.request
-    try:
-        req = urllib.request.Request(FX_URL, headers={"User-Agent": "site-build/1.0"})
+
+    def get(url):
+        req = urllib.request.Request(url, headers={"User-Agent": "site-build/1.0"})
         with urllib.request.urlopen(req, timeout=10) as r:
-            d = json.load(r)
-        pln, usd = float(d["rates"]["PLN"]), float(d["rates"]["USD"])
-        if not (0.5 < pln < 50 and 0.1 < usd < 10):           # та же проверка, что в server.py
+            return json.load(r)
+    try:
+        x = get(NBP_URL)["rates"][0]
+        pln = float(x["mid"])
+        if not (0.5 < pln < 50):                          # та же проверка, что в server.py
             raise ValueError("strange rates")
-        return {"PLN": pln, "USD": usd}, str(d.get("date") or "")
+        return {"PLN": pln}, str(x.get("effectiveDate") or "")
+    except Exception:
+        pass
+    try:
+        d = get(FX_URL)
+        pln, usd = float(d["rates"]["PLN"]), float(d["rates"]["USD"])
+        if not (0.5 < pln < 50 and 0.1 < usd < 10):
+            raise ValueError("strange rates")
+        return {"PLN": pln}, str(d.get("date") or "")
     except Exception:
         return None, ""
 
@@ -414,10 +426,10 @@ def resolve_fx(site, warnings):
     if not live:
         if old:
             live, date = {"PLN": old[0]}, old[1]
-            warnings.append(f"нет связи с ЕЦБ ({FX_URL}) — злотые по курсу прошлой сборки {old[0]} от {old[1]}")
+            warnings.append(f"нет связи с НБП и ЕЦБ ({FX_URL}) — злотые по курсу прошлой сборки {old[0]} от {old[1]}")
         else:
             live, date = {"PLN": float(site["prices"]["rates"]["PLN"])}, ""
-            warnings.append(f"нет связи с ЕЦБ ({FX_URL}) — злотые по запасному курсу из {PRICES}")
+            warnings.append(f"нет связи с НБП и ЕЦБ ({FX_URL}) — злотые по запасному курсу из {PRICES}")
     site["fx"], site["fx_date"] = {"PLN": live["PLN"]}, date
 
 

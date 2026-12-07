@@ -191,7 +191,7 @@
         <div class="grid2" style="margin-top:20px">
           <label class="field">⚡ Наценка за срочность, %<input type="number" min="0" max="300" step="1" name="urgent" value="${esc(P.urgent)}" required></label>
           <span></span>
-          <p class="full" style="grid-column:1/-1;margin:0;opacity:.85">${P.liveRates ? `💱 Курс обновляется автоматически (ЕЦБ, на ${esc(P.liveRates.date)}): 1 € = ${esc(P.liveRates.PLN)} zł · 1 € = ${esc(P.liveRates.USD)} $. Поля ниже — запасной курс, если нет интернета.` : `⚠ Не удалось получить курс ЕЦБ — на сайте сейчас используется курс из полей ниже.`}</p>
+          <p class="full" style="grid-column:1/-1;margin:0;opacity:.85">${P.liveRates ? `💱 Курс обновляется автоматически (zł — НБП на ${esc(P.liveRates.plnDate || P.liveRates.date)}, $ — ЕЦБ на ${esc(P.liveRates.date)}): 1 € = ${esc(P.liveRates.PLN)} zł · 1 € = ${esc(P.liveRates.USD)} $. Поля ниже — запасной курс, если нет интернета.` : `⚠ Не удалось получить курс ЕЦБ — на сайте сейчас используется курс из полей ниже.`}</p>
           <label class="field">Запасной курс: злотых за 1 €<input type="number" min="0.01" step="0.01" name="rates.PLN" value="${esc(P.rates.PLN)}" required></label>
           <label class="field">Запасной курс: долларов за 1 €<input type="number" min="0.01" step="0.01" name="rates.USD" value="${esc(P.rates.USD)}" required></label>
         </div>

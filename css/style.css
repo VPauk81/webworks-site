@@ -2447,6 +2447,8 @@ html.lite .st-ring { display: none; }
 .calc__cost-sum b { font-family: var(--font-display); font-size: clamp(34px, 4vw, 46px); line-height: 1.05; font-weight: 700;
   background: linear-gradient(90deg, #fff, var(--accent) 60%, #5cffc8); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .calc__cost.bump b { animation: calcBump .45s var(--ease); display: inline-block; }
+.calc__rate { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); font-size: 14px; line-height: 1.55; color: var(--muted); }
+.calc__rate[hidden] { display: none; }
 html.light .calc__cost-sum b { background: linear-gradient(90deg, #1b1340, #4a7a10); -webkit-background-clip: text; background-clip: text; }
 
 /* ===== «Ваш проект»: карточка, раскрывается как «Процесс» ===== */

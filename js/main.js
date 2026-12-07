@@ -62,20 +62,20 @@
       const tick = (t) => {
         if (last && !document.hidden) dts.push(t - last);
         last = t;
-        if (++n < 70) requestAnimationFrame(tick);
+        if (++n < 45) requestAnimationFrame(tick);
         else {
           dts.sort((a, b) => a - b);
           const med = dts.length ? dts[Math.floor(dts.length / 2)] : 16;
           if (med > (weakHw ? 22 : 30)) setLite(true);                               // меньше ~35 кадров/с (на слабом железе — меньше 45) — включаем лайт
         }
       };
-      setTimeout(() => requestAnimationFrame(tick), 600);
+      setTimeout(() => requestAnimationFrame(tick), 300);
     };
   })();
 
   /* ---------- Preloader ---------- */
   let introDone = !$("#preloader");     // пока идёт заставка, фон сайта не рисуется — процессору легче
-  const endIntro = () => { introDone = true; document.body.classList.add("intro-done"); if (window.__liteCheck) setTimeout(window.__liteCheck, 1200); };
+  const endIntro = () => { introDone = true; document.body.classList.add("intro-done"); if (window.__liteCheck) setTimeout(window.__liteCheck, 700); };
   document.body.classList.add("loading");
   const finishLoading = () => {
     if (document.body.classList.contains("loaded")) return;
@@ -928,8 +928,9 @@
   let spotDirty = false;
   const glowAt = (x, y) => { mpx = x; mpy = y; spotDirty = true; };
   const moveSpot = () => {
-    if (!spotDirty || !spot) return;
+    if (!spotDirty) return;
     spotDirty = false;
+    if (!spot || !hasMouse) return;                    // на телефоне пятно скрыто (display:none) — стили зря не пишем при каждом касании
     const g = gridSize(), sx = Math.round(mpx - SPOT), sy = Math.round(mpy - SPOT);
     spot.style.transform = `translate3d(${sx}px, ${sy}px, 0)`;
     spot.style.backgroundPosition = `${gridOffset(g) - sx}px ${-sy}px`; // линии совпадают с общей сеткой
@@ -2181,7 +2182,7 @@ ${message()}`);
 
     /* ======== ЦЕНЫ — показываются в отдельном окне ========
        Базовые цены в евро. Злотые и доллары считаются по курсу ниже и округляются до «красивых» сумм.
-       Курс обновляется сам (ЕЦБ); значения ниже — запасные, если нет связи. */
+       Курс обновляется сам (злотые — Нацбанк Польши, доллары — ЕЦБ); значения ниже — запасные, если нет связи. */
     const PRICE = {
       types: { landing: 250, business: 500, corp: 1000, shop: 1600, tool: 700 },
       extraPage: 40, extraLang: 100,
@@ -2203,12 +2204,27 @@ ${message()}`);
       }
       return fxCache;
     };
+    // злотые — курс Нацбанка Польши (таблица A), доллары — ЕЦБ; нет связи с НБП — злотые тоже по ЕЦБ
+    let nbpCache = null, nbpTime = 0, plnDate = "", plnSrc = "ecb";
+    const loadNbp = () => {
+      if (!nbpCache || Date.now() - nbpTime > 3600e3) {
+        nbpTime = Date.now();
+        nbpCache = fetch("https://api.nbp.pl/api/exchangerates/rates/a/eur/?format=json").then(r => r.ok ? r.json() : null)
+          .then(d => { const x = d && d.rates && d.rates[0]; return x && x.mid > 0.5 && x.mid < 50 ? { PLN: x.mid, date: x.effectiveDate } : null; }).catch(() => null);
+      }
+      return nbpCache;
+    };
+    const dateOk = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d);
+    const dmy = (d) => d.split("-").reverse().join(".");
+    const rateSrc = (c) => c === "PLN" && plnSrc === "nbp" ? t("pr.rateNbp") : t("pr.rateSrc");
+    const rateDate = (c) => c === "PLN" ? plnDate : fxDate;
     const loadStatic = () => Promise.all([
       fetch("/data/prices.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null),
-      loadFx()
-    ]).then(([p, fx]) => {
-      const live = fx && fx.rates && fx.rates.PLN && fx.rates.USD ? { PLN: fx.rates.PLN, USD: fx.rates.USD } : null;
-      if (live && fx.date) fxDate = fx.date;
+      loadFx(), loadNbp()
+    ]).then(([p, fx, nbp]) => {
+      const usd = fx && fx.rates && fx.rates.USD, pln = nbp ? nbp.PLN : fx && fx.rates && fx.rates.PLN;
+      const live = pln && usd ? { PLN: pln, USD: usd } : null;
+      if (live) { fxDate = fx.date || ""; plnSrc = nbp ? "nbp" : "ecb"; plnDate = nbp ? nbp.date : fxDate; }
       if (p && p.types) return live ? { ...p, rates: live } : p;
       if (live) { CUR.PLN.rate = live.PLN; CUR.USD.rate = live.USD; if (priceModal.classList.contains("open")) renderPrice(); }
       return null;
@@ -2221,6 +2237,9 @@ ${message()}`);
       PRICE.urgent = (Number(p.urgent) || 0) / 100;
       if (p.rates) { CUR.PLN.rate = p.rates.PLN; CUR.USD.rate = p.rates.USD; }
       if (p.ratesDate) fxDate = p.ratesDate;
+      // старый сервер (до перехода на НБП) отдаёт только курс ЕЦБ — тогда и злотые подписываем как ЕЦБ
+      if (p.ratesPlnSource) { plnSrc = p.ratesPlnSource; plnDate = p.ratesPlnDate || p.ratesDate || ""; }
+      else if (p.ratesDate) { plnSrc = "ecb"; plnDate = p.ratesDate; }
       if (priceModal.classList.contains("open")) renderPrice();
       showCost();
     }).catch(() => {});
@@ -2260,9 +2279,9 @@ ${message()}`);
         `<li><span>${esc(t("pr.urgent"))}</span><b>+${Math.round(PRICE.urgent * 100)}%</b></li>`
       ];
       $("#priceList").innerHTML = `<ul>${typeRows.join("")}</ul><ul>${extraRows.join("")}</ul>`;
-      const r = (c) => new Intl.NumberFormat(I18N.lang, { style: "currency", currency: c, currencyDisplay: "narrowSymbol", maximumFractionDigits: 2 }).format(CUR[c].rate);
-      const fxWhen = /^\d{4}-\d{2}-\d{2}$/.test(fxDate) ? ` (ECB, ${fxDate.split("-").reverse().join(".")})` : "";
-      $("#priceNote").textContent = t("pr.note", { rates: `1 € = ${r("PLN")} · 1 € = ${r("USD")}${fxWhen}` });
+      const r = (c) => new Intl.NumberFormat(I18N.lang, { style: "currency", currency: c, currencyDisplay: "narrowSymbol", minimumFractionDigits: 2, maximumFractionDigits: 4 }).format(CUR[c].rate);
+      const when = (c) => dateOk(rateDate(c)) ? ` (${rateSrc(c)}, ${dmy(rateDate(c))})` : "";
+      $("#priceNote").textContent = t("pr.note", { rates: `1 € = ${r("PLN")}${when("PLN")} · 1 € = ${r("USD")}${when("USD")}` });
     };
     // в кабинет уходит только выбор в конструкторе — без имени, телефона и IP
     const track = (kind, channel = "") => {
@@ -2283,8 +2302,22 @@ ${message()}`);
     // раздел «Услуги и цены»: цены «от» и сроки (в HTML их подставляет tools/build_pages.py; здесь — актуальные цены и валюта)
     const renderSvc = () => {
     };
+    // реальный курс под ценой: выбрана zł — 1 € = … zł, $ — 1 € = … $, € — оба курса; плюс дата курса ЕЦБ (показывается, когда курс получен)
+    const rateEl = $("#calcRate");
+    const renderRate = () => {
+      if (!rateEl) return;
+      const list = cur === "EUR" ? ["PLN", "USD"] : [cur];
+      if (!list.every(c => dateOk(rateDate(c)))) { rateEl.hidden = true; return; }
+      const f = (c) => new Intl.NumberFormat(I18N.lang, { style: "currency", currency: c, currencyDisplay: "narrowSymbol", minimumFractionDigits: 2, maximumFractionDigits: 4 }).format(CUR[c].rate);
+      const same = list.every(c => rateDate(c) === rateDate(list[0]));
+      const when = same ? `${dmy(rateDate(list[0]))} (${list.map(rateSrc).join(" · ")})` : list.map(c => `${dmy(rateDate(c))} (${rateSrc(c)})`).join(" · ");
+      rateEl.innerHTML = `<span>💱 ${esc(t("pr.rate"))}: ${list.map(c => `1 € = ${esc(f(c))}`).join(" · ")}</span>` +
+        `<span>🕒 ${esc(t("pr.rateUpd"))}: ${esc(when)}</span>`;
+      rateEl.hidden = false;
+    };
     showCost = () => {
       renderSvc();
+      renderRate();
       if (!costEl) return;
       $$("[data-ccur]", curBox).forEach(b => b.classList.toggle("active", b.dataset.ccur === cur));
       const txt = money(quote().sum);

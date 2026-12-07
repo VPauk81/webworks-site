@@ -140,7 +140,9 @@
       return `
       <article class="admin__item">
         <div class="admin__meta">
-          <span>${inv.used ? `<span class="badge badge--ok">✓ Отзыв получен ${esc(fmt(inv.usedDate))}</span>` : `<span class="badge badge--wait">⏳ Ждёт отзыва</span>`}</span>
+          <span>${inv.used ? (data.reviews.some(r => r.id === inv.reviewId && r.status === "approved")
+            ? `<span class="badge badge--ok">✅ Опубликован ✓</span>`
+            : `<span class="badge badge--ok">✓ Отзыв получен ${esc(fmt(inv.usedDate))}${data.reviews.some(r => r.id === inv.reviewId) ? " — ждёт публикации" : ""}</span>`) : `<span class="badge badge--wait">⏳ Ждёт отзыва</span>`}</span>
           <span>создано ${esc(fmt(inv.created))}</span>
         </div>
         <h3>${esc(inv.name)}</h3>${inv.note ? `<small>${esc(inv.note)}</small>` : ""}

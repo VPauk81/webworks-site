@@ -232,6 +232,23 @@ def import_remote_reviews(force=False):
     return added
 
 
+def tell_sheet(rid, op):
+    """Сообщает таблице, что стало с отзывом (publish / pending / delete): там «Опубликован ✓» или строка удаляется.
+    Работает в фоне и только для отзывов, пришедших с сайта; ошибка сети кабинет не ломает."""
+    key = reviews_key()
+    if not key:
+        return
+
+    def run():
+        try:
+            url = (REVIEWS_SCRIPT_URL + "?action=reviewset&key=" + urllib.parse.quote(key)
+                   + "&id=" + urllib.parse.quote(rid) + "&op=" + op)
+            urllib.request.urlopen(url, timeout=30).read()
+        except Exception as e:  # noqa: BLE001
+            print("Не удалось обновить таблицу отзывов:", e)
+    threading.Thread(target=run, daemon=True).start()
+
+
 # ---------- Цены (меняются в кабинете) ----------
 TYPES = ("landing", "business", "corp", "shop", "tool")
 FEATS = ("form", "calc", "sheets", "pay", "blog", "seo", "wow", "support")
@@ -698,8 +715,12 @@ class Handler(SimpleHTTPRequestHandler):
                         return self.send_json(404, {"error": "Отзыв не найден"})
                     if method == "POST" and action in ("approve", "hide"):
                         found["status"] = "approved" if action == "approve" else "pending"
+                        if found.get("source") == "site":
+                            tell_sheet(rid, "publish" if action == "approve" else "pending")
                     elif method == "DELETE" and not action:
                         items.remove(found)
+                        if found.get("source") == "site":
+                            tell_sheet(rid, "delete")
                         seen = load("reviews_seen.json")      # удалённый отзыв с сайта не должен вернуться при следующем обновлении
                         save("reviews_seen.json", seen + [rid])
                     else:

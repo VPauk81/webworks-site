@@ -6,7 +6,7 @@ I18N.add({
   ru: {
     "nav.calc": "Проект",
     "calc.eyebrow": "04 — Ваш проект", "calc.title": 'Соберите свой <span class="accent">проект</span>',
-    "calc.lead": "Отметьте, что нужно, — и сразу увидите примерный срок. Отправьте бриф, и я подготовлю персональное предложение под вашу задачу.",
+    "calc.lead": "Отметьте, что нужно, — и сразу увидите примерный срок и стоимость разработки сайта. Отправьте бриф, и я подготовлю персональное предложение под вашу задачу.",
     "calc.summary": "Ваш проект", "calc.timeline": "Примерный срок",
     "calc.dayWord": { one: "день", few: "дня", many: "дней", other: "дня" },
     "calc.scale": "Масштаб проекта", "calc.lv1": "Компактный", "calc.lv2": "Средний", "calc.lv3": "Большой",
@@ -35,7 +35,7 @@ I18N.add({
   en: {
     "nav.calc": "Project",
     "calc.eyebrow": "04 — Your project", "calc.title": 'Build your <span class="accent">project</span>',
-    "calc.lead": "Tick what you need and instantly see the estimated timeline. Send the brief and I'll prepare a personal proposal for your task.",
+    "calc.lead": "Tick what you need and instantly see the estimated timeline and website cost. Send the brief and I'll prepare a personal proposal for your task.",
     "calc.summary": "Your project", "calc.timeline": "Estimated timeline",
     "calc.dayWord": { one: "day", other: "days" },
     "calc.scale": "Project scale", "calc.lv1": "Compact", "calc.lv2": "Medium", "calc.lv3": "Large",
@@ -93,7 +93,7 @@ I18N.add({
   de: {
     "nav.calc": "Projekt",
     "calc.eyebrow": "04 — Ihr Projekt", "calc.title": 'Stellen Sie Ihr <span class="accent">Projekt</span> zusammen',
-    "calc.lead": "Wählen Sie aus, was Sie brauchen, und sehen Sie sofort die ungefähre Dauer. Senden Sie das Briefing — ich erstelle ein persönliches Angebot für Ihre Aufgabe.",
+    "calc.lead": "Wählen Sie aus, was Sie brauchen, und sehen Sie sofort die ungefähre Dauer und die Kosten einer Website. Senden Sie das Briefing — ich erstelle ein persönliches Angebot für Ihre Aufgabe.",
     "calc.summary": "Ihr Projekt", "calc.timeline": "Ungefähre Dauer",
     "calc.dayWord": { one: "Tag", other: "Tage" },
     "calc.scale": "Projektumfang", "calc.lv1": "Kompakt", "calc.lv2": "Mittel", "calc.lv3": "Groß",
@@ -122,7 +122,7 @@ I18N.add({
   fr: {
     "nav.calc": "Projet",
     "calc.eyebrow": "04 — Votre projet", "calc.title": 'Composez votre <span class="accent">projet</span>',
-    "calc.lead": "Cochez ce dont vous avez besoin et voyez tout de suite le délai estimé. Envoyez le brief et je préparerai une proposition personnalisée.",
+    "calc.lead": "Cochez ce dont vous avez besoin et voyez tout de suite le délai estimé et le coût de création d’un site. Envoyez le brief et je préparerai un devis personnalisé.",
     "calc.summary": "Votre projet", "calc.timeline": "Délai estimé",
     "calc.dayWord": { one: "jour", other: "jours" },
     "calc.scale": "Ampleur du projet", "calc.lv1": "Compact", "calc.lv2": "Moyen", "calc.lv3": "Grand",
@@ -151,7 +151,7 @@ I18N.add({
   it: {
     "nav.calc": "Progetto",
     "calc.eyebrow": "04 — Il tuo progetto", "calc.title": 'Componi il tuo <span class="accent">progetto</span>',
-    "calc.lead": "Seleziona ciò che ti serve e vedi subito i tempi stimati. Invia il brief e preparerò una proposta personalizzata per il tuo progetto.",
+    "calc.lead": "Seleziona ciò che ti serve e vedi subito i tempi stimati e il costo di un sito. Invia il brief e preparerò una proposta personalizzata per il tuo progetto.",
     "calc.summary": "Il tuo progetto", "calc.timeline": "Tempi stimati",
     "calc.dayWord": { one: "giorno", other: "giorni" },
     "calc.scale": "Dimensione del progetto", "calc.lv1": "Compatto", "calc.lv2": "Medio", "calc.lv3": "Grande",
@@ -180,7 +180,7 @@ I18N.add({
   es: {
     "nav.calc": "Proyecto",
     "calc.eyebrow": "04 — Tu proyecto", "calc.title": 'Arma tu <span class="accent">proyecto</span>',
-    "calc.lead": "Marca lo que necesitas y verás al instante el plazo aproximado. Envía el brief y prepararé una propuesta personalizada para tu proyecto.",
+    "calc.lead": "Marca lo que necesitas y verás al instante el plazo aproximado y el coste de una página web. Envía el brief y prepararé una propuesta personalizada para tu proyecto.",
     "calc.summary": "Tu proyecto", "calc.timeline": "Plazo aproximado",
     "calc.dayWord": { one: "día", other: "días" },
     "calc.scale": "Escala del proyecto", "calc.lv1": "Compacto", "calc.lv2": "Mediano", "calc.lv3": "Grande",

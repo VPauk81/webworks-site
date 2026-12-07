@@ -1790,17 +1790,6 @@ html.light .own__plan { background: radial-gradient(ellipse at 15% 0%, rgba(124,
 }
 @media (max-width: 600px) { .own__list { grid-template-columns: 1fr; } }
 
-/* ---------- Услуги и цены — карточки в стиле .own__card ---------- */
-.svc__card { display: flex; flex-direction: column; }
-.svc__sub { display: block; margin: -2px 0 10px; font-size: 12.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
-.svc__card .svc__desc { flex: 1; }
-.svc__meta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border); }
-.svc__meta b { font-family: "Playfair Display", Georgia, serif; font-weight: 500; font-size: 24px; line-height: 1.1; color: var(--text); }
-.svc__meta span { font-size: 14px; color: var(--muted); }
-.svc__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: clamp(24px, 3vw, 36px); }
-.svc__note { margin-top: 14px; font-size: 14px; color: var(--muted); max-width: 700px; }
-@media (max-width: 600px) { .svc__actions .btn { width: 100%; justify-content: center; } }
-
 /* ---------- Частые вопросы ---------- */
 .faq__list { display: grid; gap: 12px; max-width: 900px; }
 .faq__item { border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); transition: border-color .3s; }

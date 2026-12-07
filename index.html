@@ -47,78 +47,7 @@
         "@id": "https://webworks-studio.com/#organization",
         "name": "WebWorks",
         "url": "https://webworks-studio.com/",
-        "logo": "https://webworks-studio.com/avatar/webworks-avatar-1024.png",
-        "hasOfferCatalog": {
-          "@type": "OfferCatalog",
-          "name": "Website services and prices",
-          "itemListElement": [
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Landing page",
-                "description": "One page that presents your offer and leads visitors to contact you — for an ad campaign, a new service or a quick start online."
-              },
-              "priceSpecification": {
-                "@type": "PriceSpecification",
-                "minPrice": 250,
-                "priceCurrency": "EUR"
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Small business website",
-                "description": "A brochure website of up to 5 pages: services, prices, photos and contacts. The classic choice for a small business, a salon, a workshop or a freelancer."
-              },
-              "priceSpecification": {
-                "@type": "PriceSpecification",
-                "minPrice": 500,
-                "priceCurrency": "EUR"
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Corporate website",
-                "description": "Up to 10 pages for a company with several services, locations or departments — structured so customers quickly find what they need."
-              },
-              "priceSpecification": {
-                "@type": "PriceSpecification",
-                "minPrice": 1000,
-                "priceCurrency": "EUR"
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Online store",
-                "description": "Product catalog and cart. Online payment, Google Sheets integration and extra languages can be added as options."
-              },
-              "priceSpecification": {
-                "@type": "PriceSpecification",
-                "minPrice": 1600,
-                "priceCurrency": "EUR"
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Calculator / configurator",
-                "description": "A price calculator, product configurator or order form that runs on your website — like the configurator and order system in my portfolio."
-              },
-              "priceSpecification": {
-                "@type": "PriceSpecification",
-                "minPrice": 700,
-                "priceCurrency": "EUR"
-              }
-            }
-          ]
-        }
+        "logo": "https://webworks-studio.com/avatar/webworks-avatar-1024.png"
       },
       {
         "@type": "WebSite",
@@ -158,7 +87,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700;800&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=114">
+  <link rel="stylesheet" href="/css/style.css?v=115">
   <link rel="stylesheet" href="/css/inquiry.css?v=3">
   <link rel="stylesheet" href="/css/share.css?v=1">
   <!-- иконка сайта — глобус WebWorks (файлы видят мессенджеры, поисковики, iPhone/Android; во вкладке js/emblems.js заменяет её живым глобусом) -->
@@ -556,31 +485,6 @@
 
 
 
-    <!-- Услуги и цены: цены «от» — из data/prices.json, сроки — из PLAN в js/main.js (подставляет tools/build_pages.py, обновляет js/main.js) -->
-    <section class="section svc" id="services">
-      <div class="container">
-        <div class="section__head">
-          <div>
-            <p class="eyebrow reveal" data-i18n="svc.eyebrow">✦ Services &amp; prices</p>
-            <h2 class="section__title reveal" data-i18n-html="svc.title">Website services <span class="accent">and prices</span></h2>
-          </div>
-        </div>
-        <p class="own__lead reveal" data-i18n="svc.lead">Each site is designed and coded for your business — mobile-friendly, fast and in the languages you need. Starting prices and typical timelines:</p>
-        <div class="own__cards svc__cards">
-          <article class="own__card svc__card reveal"><span class="own__ico" aria-hidden="true">🚀</span><h3 data-i18n="calc.t.landing">Landing page</h3><span class="svc__sub" data-i18n="calc.ts.landing">1 page</span><p class="svc__desc" data-i18n="svc.d.landing">One page that presents your offer and leads visitors to contact you — for an ad campaign, a new service or a quick start online.</p><div class="svc__meta"><b data-svc-price="landing">from €250</b><span data-svc-days="landing">from 5 days</span></div></article>
-          <article class="own__card svc__card reveal"><span class="own__ico" aria-hidden="true">💼</span><h3 data-i18n="calc.t.business">Small business website</h3><span class="svc__sub" data-i18n="calc.ts.business">up to 5 pages</span><p class="svc__desc" data-i18n="svc.d.business">A brochure website of up to 5 pages: services, prices, photos and contacts. The classic choice for a small business, a salon, a workshop or a freelancer.</p><div class="svc__meta"><b data-svc-price="business">from €500</b><span data-svc-days="business">from 8 days</span></div></article>
-          <article class="own__card svc__card reveal"><span class="own__ico" aria-hidden="true">🏢</span><h3 data-i18n="calc.t.corp">Corporate website</h3><span class="svc__sub" data-i18n="calc.ts.corp">up to 10 pages</span><p class="svc__desc" data-i18n="svc.d.corp">Up to 10 pages for a company with several services, locations or departments — structured so customers quickly find what they need.</p><div class="svc__meta"><b data-svc-price="corp">from €1000</b><span data-svc-days="corp">from 14 days</span></div></article>
-          <article class="own__card svc__card reveal"><span class="own__ico" aria-hidden="true">🛒</span><h3 data-i18n="calc.t.shop">Online store</h3><span class="svc__sub" data-i18n="calc.ts.shop">catalog and cart</span><p class="svc__desc" data-i18n="svc.d.shop">Product catalog and cart. Online payment, Google Sheets integration and extra languages can be added as options.</p><div class="svc__meta"><b data-svc-price="shop">from €1600</b><span data-svc-days="shop">from 21 days</span></div></article>
-          <article class="own__card svc__card reveal"><span class="own__ico" aria-hidden="true">🧮</span><h3 data-i18n="calc.t.tool">Calculator / configurator</h3><span class="svc__sub" data-i18n="calc.ts.tool">web tool</span><p class="svc__desc" data-i18n="svc.d.tool">A price calculator, product configurator or order form that runs on your website — like the configurator and order system in my portfolio.</p><div class="svc__meta"><b data-svc-price="tool">from €700</b><span data-svc-days="tool">from 10 days</span></div></article>
-        </div>
-        <div class="svc__actions reveal">
-          <a href="#calc" class="btn btn--primary magnetic"><span data-i18n="svc.calc">Calculate your project</span> →</a>
-          <a href="#contact" class="btn btn--ghost magnetic" data-open-order><span data-i18n="inquiry_open">Send a request</span></a>
-        </div>
-        <p class="svc__note reveal" data-i18n="calc.note">I price every project individually — after a short chat, with no obligation.</p>
-      </div>
-    </section>
-
     <!-- Calc: конструктор проекта (без цен) -->
     <section class="section calc calc--collapsed" id="calc">
       <div class="story__stage cx-stage is-collapsed" id="calcStage">
@@ -953,7 +857,7 @@
   <script src="/js/i18n-extra4.js?v=15"></script>
   <script src="/js/inquiry.js?v=4"></script>
   <script src="/js/emblems.js?v=18"></script>
-  <script src="/js/main.js?v=120"></script>
+  <script src="/js/main.js?v=121"></script>
   <script src="/js/share.js?v=1"></script>
   <script src="/js/stats.js?v=1"></script>
 </body>

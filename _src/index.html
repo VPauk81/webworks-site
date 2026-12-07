@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700;800&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=114">
+  <link rel="stylesheet" href="/css/style.css?v=115">
   <link rel="stylesheet" href="/css/inquiry.css?v=3">
   <link rel="stylesheet" href="/css/share.css?v=1">
   <!-- иконка сайта — глобус WebWorks (файлы видят мессенджеры, поисковики, iPhone/Android; во вкладке js/emblems.js заменяет её живым глобусом) -->
@@ -376,31 +376,6 @@
 
 
 
-    <!-- Услуги и цены: цены «от» — из data/prices.json, сроки — из PLAN в js/main.js (подставляет tools/build_pages.py, обновляет js/main.js) -->
-    <section class="section svc" id="services"{{fx_attr}}>
-      <div class="container">
-        <div class="section__head">
-          <div>
-            <p class="eyebrow reveal" data-i18n="svc.eyebrow">✦ Услуги и цены</p>
-            <h2 class="section__title reveal" data-i18n-html="svc.title">Виды сайтов <span class="accent">и цены</span></h2>
-          </div>
-        </div>
-        <p class="own__lead reveal" data-i18n="svc.lead">Каждый сайт проектирую и программирую под ваш бизнес — удобный на телефоне, быстрый, на нужных языках. Стартовые цены и сроки:</p>
-        <div class="own__cards svc__cards">
-          <article class="own__card svc__card reveal"><span class="own__ico" aria-hidden="true">{{svc_icon_landing}}</span><h3 data-i18n="calc.t.landing">Лендинг</h3><span class="svc__sub" data-i18n="calc.ts.landing">1 страница</span><p class="svc__desc" data-i18n="svc.d.landing">Одна страница, которая показывает ваше предложение и ведёт клиента к заявке, — для рекламы, новой услуги или быстрого старта в интернете.</p><div class="svc__meta"><b data-svc-price="landing">{{svc_price_landing}}</b><span data-svc-days="landing">{{svc_days_landing}}</span></div></article>
-          <article class="own__card svc__card reveal"><span class="own__ico" aria-hidden="true">{{svc_icon_business}}</span><h3 data-i18n="calc.t.business">Сайт-визитка</h3><span class="svc__sub" data-i18n="calc.ts.business">до 5 страниц</span><p class="svc__desc" data-i18n="svc.d.business">Сайт до 5 страниц: услуги, цены, фото и контакты. Классический выбор для небольшой компании, салона, мастерской или специалиста.</p><div class="svc__meta"><b data-svc-price="business">{{svc_price_business}}</b><span data-svc-days="business">{{svc_days_business}}</span></div></article>
-          <article class="own__card svc__card reveal"><span class="own__ico" aria-hidden="true">{{svc_icon_corp}}</span><h3 data-i18n="calc.t.corp">Корпоративный сайт</h3><span class="svc__sub" data-i18n="calc.ts.corp">до 10 страниц</span><p class="svc__desc" data-i18n="svc.d.corp">До 10 страниц для компании с несколькими услугами, филиалами или отделами — с понятной структурой, чтобы клиент быстро находил нужное.</p><div class="svc__meta"><b data-svc-price="corp">{{svc_price_corp}}</b><span data-svc-days="corp">{{svc_days_corp}}</span></div></article>
-          <article class="own__card svc__card reveal"><span class="own__ico" aria-hidden="true">{{svc_icon_shop}}</span><h3 data-i18n="calc.t.shop">Интернет-магазин</h3><span class="svc__sub" data-i18n="calc.ts.shop">каталог и корзина</span><p class="svc__desc" data-i18n="svc.d.shop">Каталог товаров и корзина. Онлайн-оплату, связь с Google Таблицами и дополнительные языки можно добавить опционально.</p><div class="svc__meta"><b data-svc-price="shop">{{svc_price_shop}}</b><span data-svc-days="shop">{{svc_days_shop}}</span></div></article>
-          <article class="own__card svc__card reveal"><span class="own__ico" aria-hidden="true">{{svc_icon_tool}}</span><h3 data-i18n="calc.t.tool">Калькулятор / конфигуратор</h3><span class="svc__sub" data-i18n="calc.ts.tool">веб-инструмент</span><p class="svc__desc" data-i18n="svc.d.tool">Калькулятор цен, конфигуратор товара или форма заказа прямо на вашем сайте — как конфигуратор и система заказов в моём портфолио.</p><div class="svc__meta"><b data-svc-price="tool">{{svc_price_tool}}</b><span data-svc-days="tool">{{svc_days_tool}}</span></div></article>
-        </div>
-        <div class="svc__actions reveal">
-          <a href="#calc" class="btn btn--primary magnetic"><span data-i18n="svc.calc"></span> →</a>
-          <a href="#contact" class="btn btn--ghost magnetic" data-open-order><span data-i18n="inquiry_open"></span></a>
-        </div>
-        <p class="svc__note reveal" data-i18n="calc.note">Стоимость считаю индивидуально — после короткого обсуждения и без обязательств.</p>
-      </div>
-    </section>
-
     <!-- Calc: конструктор проекта (без цен) -->
     <section class="section calc calc--collapsed" id="calc">
       <div class="story__stage cx-stage is-collapsed" id="calcStage">
@@ -697,7 +672,7 @@
 
 
   <!-- Цены — отдельное окно -->
-  <div class="modal" id="priceModal" aria-hidden="true">
+  <div class="modal" id="priceModal" aria-hidden="true"{{fx_attr}}>
     <div class="modal__backdrop" data-close></div>
     <div class="modal__dialog modal__dialog--price" role="dialog" aria-modal="true" aria-labelledby="priceTitle">
       <button class="modal__close" data-close aria-label="Закрыть" data-i18n-aria="aria.close">✕</button>
@@ -761,7 +736,7 @@
   <script src="/js/i18n-extra4.js?v=15"></script>
   <script src="/js/inquiry.js?v=4"></script>
   <script src="/js/emblems.js?v=18"></script>
-  <script src="/js/main.js?v=120"></script>
+  <script src="/js/main.js?v=121"></script>
   <script src="/js/share.js?v=1"></script>
   <script src="/js/stats.js?v=1"></script>
 </body>

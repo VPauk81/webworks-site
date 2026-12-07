@@ -47,78 +47,7 @@
         "@id": "https://webworks-studio.com/#organization",
         "name": "WebWorks",
         "url": "https://webworks-studio.com/",
-        "logo": "https://webworks-studio.com/avatar/webworks-avatar-1024.png",
-        "hasOfferCatalog": {
-          "@type": "OfferCatalog",
-          "name": "Виды сайтов и цены",
-          "itemListElement": [
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Лендинг",
-                "description": "Одна страница, которая показывает ваше предложение и ведёт клиента к заявке, — для рекламы, новой услуги или быстрого старта в интернете."
-              },
-              "priceSpecification": {
-                "@type": "PriceSpecification",
-                "minPrice": 250,
-                "priceCurrency": "EUR"
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Сайт-визитка",
-                "description": "Сайт до 5 страниц: услуги, цены, фото и контакты. Классический выбор для небольшой компании, салона, мастерской или специалиста."
-              },
-              "priceSpecification": {
-                "@type": "PriceSpecification",
-                "minPrice": 500,
-                "priceCurrency": "EUR"
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Корпоративный сайт",
-                "description": "До 10 страниц для компании с несколькими услугами, филиалами или отделами — с понятной структурой, чтобы клиент быстро находил нужное."
-              },
-              "priceSpecification": {
-                "@type": "PriceSpecification",
-                "minPrice": 1000,
-                "priceCurrency": "EUR"
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Интернет-магазин",
-                "description": "Каталог товаров и корзина. Онлайн-оплату, связь с Google Таблицами и дополнительные языки можно добавить опционально."
-              },
-              "priceSpecification": {
-                "@type": "PriceSpecification",
-                "minPrice": 1600,
-                "priceCurrency": "EUR"
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Калькулятор / конфигуратор",
-                "description": "Калькулятор цен, конфигуратор товара или форма заказа прямо на вашем сайте — как конфигуратор и система заказов в моём портфолио."
-              },
-              "priceSpecification": {
-                "@type": "PriceSpecification",
-                "minPrice": 700,
-                "priceCurrency": "EUR"
-              }
-            }
-          ]
-        }
+        "logo": "https://webworks-studio.com/avatar/webworks-avatar-1024.png"
       },
       {
         "@type": "WebSite",
@@ -158,7 +87,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700;800&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=114">
+  <link rel="stylesheet" href="/css/style.css?v=115">
   <link rel="stylesheet" href="/css/inquiry.css?v=3">
   <link rel="stylesheet" href="/css/share.css?v=1">
   <!-- иконка сайта — глобус WebWorks (файлы видят мессенджеры, поисковики, iPhone/Android; во вкладке js/emblems.js заменяет её живым глобусом) -->
@@ -556,31 +485,6 @@
 
 
 
-    <!-- Услуги и цены: цены «от» — из data/prices.json, сроки — из PLAN в js/main.js (подставляет tools/build_pages.py, обновляет js/main.js) -->
-    <section class="section svc" id="services">
-      <div class="container">
-        <div class="section__head">
-          <div>
-            <p class="eyebrow reveal" data-i18n="svc.eyebrow">✦ Услуги и цены</p>
-            <h2 class="section__title reveal" data-i18n-html="svc.title">Виды сайтов <span class="accent">и цены</span></h2>
-          </div>
-        </div>
-        <p class="own__lead reveal" data-i18n="svc.lead">Каждый сайт проектирую и программирую под ваш бизнес — удобный на телефоне, быстрый, на нужных языках. Стартовые цены и сроки:</p>
-        <div class="own__cards svc__cards">
-          <article class="own__card svc__card reveal"><span class="own__ico" aria-hidden="true">🚀</span><h3 data-i18n="calc.t.landing">Лендинг</h3><span class="svc__sub" data-i18n="calc.ts.landing">1 страница</span><p class="svc__desc" data-i18n="svc.d.landing">Одна страница, которая показывает ваше предложение и ведёт клиента к заявке, — для рекламы, новой услуги или быстрого старта в интернете.</p><div class="svc__meta"><b data-svc-price="landing">от 250 €</b><span data-svc-days="landing">от 5 дней</span></div></article>
-          <article class="own__card svc__card reveal"><span class="own__ico" aria-hidden="true">💼</span><h3 data-i18n="calc.t.business">Сайт-визитка</h3><span class="svc__sub" data-i18n="calc.ts.business">до 5 страниц</span><p class="svc__desc" data-i18n="svc.d.business">Сайт до 5 страниц: услуги, цены, фото и контакты. Классический выбор для небольшой компании, салона, мастерской или специалиста.</p><div class="svc__meta"><b data-svc-price="business">от 500 €</b><span data-svc-days="business">от 8 дней</span></div></article>
-          <article class="own__card svc__card reveal"><span class="own__ico" aria-hidden="true">🏢</span><h3 data-i18n="calc.t.corp">Корпоративный сайт</h3><span class="svc__sub" data-i18n="calc.ts.corp">до 10 страниц</span><p class="svc__desc" data-i18n="svc.d.corp">До 10 страниц для компании с несколькими услугами, филиалами или отделами — с понятной структурой, чтобы клиент быстро находил нужное.</p><div class="svc__meta"><b data-svc-price="corp">от 1000 €</b><span data-svc-days="corp">от 14 дней</span></div></article>
-          <article class="own__card svc__card reveal"><span class="own__ico" aria-hidden="true">🛒</span><h3 data-i18n="calc.t.shop">Интернет-магазин</h3><span class="svc__sub" data-i18n="calc.ts.shop">каталог и корзина</span><p class="svc__desc" data-i18n="svc.d.shop">Каталог товаров и корзина. Онлайн-оплату, связь с Google Таблицами и дополнительные языки можно добавить опционально.</p><div class="svc__meta"><b data-svc-price="shop">от 1600 €</b><span data-svc-days="shop">от 21 дня</span></div></article>
-          <article class="own__card svc__card reveal"><span class="own__ico" aria-hidden="true">🧮</span><h3 data-i18n="calc.t.tool">Калькулятор / конфигуратор</h3><span class="svc__sub" data-i18n="calc.ts.tool">веб-инструмент</span><p class="svc__desc" data-i18n="svc.d.tool">Калькулятор цен, конфигуратор товара или форма заказа прямо на вашем сайте — как конфигуратор и система заказов в моём портфолио.</p><div class="svc__meta"><b data-svc-price="tool">от 700 €</b><span data-svc-days="tool">от 10 дней</span></div></article>
-        </div>
-        <div class="svc__actions reveal">
-          <a href="#calc" class="btn btn--primary magnetic"><span data-i18n="svc.calc">Рассчитать проект</span> →</a>
-          <a href="#contact" class="btn btn--ghost magnetic" data-open-order><span data-i18n="inquiry_open">Оставить заявку</span></a>
-        </div>
-        <p class="svc__note reveal" data-i18n="calc.note">Стоимость считаю индивидуально — после короткого обсуждения и без обязательств.</p>
-      </div>
-    </section>
-
     <!-- Calc: конструктор проекта (без цен) -->
     <section class="section calc calc--collapsed" id="calc">
       <div class="story__stage cx-stage is-collapsed" id="calcStage">
@@ -953,7 +857,7 @@
   <script src="/js/i18n-extra4.js?v=15"></script>
   <script src="/js/inquiry.js?v=4"></script>
   <script src="/js/emblems.js?v=18"></script>
-  <script src="/js/main.js?v=120"></script>
+  <script src="/js/main.js?v=121"></script>
   <script src="/js/share.js?v=1"></script>
   <script src="/js/stats.js?v=1"></script>
 </body>

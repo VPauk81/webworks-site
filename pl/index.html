@@ -47,78 +47,7 @@
         "@id": "https://webworks-studio.com/#organization",
         "name": "WebWorks",
         "url": "https://webworks-studio.com/",
-        "logo": "https://webworks-studio.com/avatar/webworks-avatar-1024.png",
-        "hasOfferCatalog": {
-          "@type": "OfferCatalog",
-          "name": "Rodzaje stron i ceny",
-          "itemListElement": [
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Landing page",
-                "description": "Jedna strona, która przedstawia ofertę i prowadzi klienta do kontaktu — na kampanię reklamową, nową usługę lub szybki start w sieci."
-              },
-              "priceSpecification": {
-                "@type": "PriceSpecification",
-                "minPrice": 1100,
-                "priceCurrency": "PLN"
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Strona wizytówka",
-                "description": "Strona do 5 podstron: usługi, cennik, zdjęcia i kontakt. Klasyczny wybór dla małej firmy, salonu, warsztatu lub specjalisty."
-              },
-              "priceSpecification": {
-                "@type": "PriceSpecification",
-                "minPrice": 2200,
-                "priceCurrency": "PLN"
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Strona firmowa",
-                "description": "Do 10 podstron dla firmy z wieloma usługami, oddziałami lub działami — z czytelną strukturą, by klient szybko znalazł to, czego szuka."
-              },
-              "priceSpecification": {
-                "@type": "PriceSpecification",
-                "minPrice": 4450,
-                "priceCurrency": "PLN"
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Sklep internetowy",
-                "description": "Katalog produktów i koszyk. Płatności online, integrację z Google Sheets i kolejne języki można dodać jako opcje."
-              },
-              "priceSpecification": {
-                "@type": "PriceSpecification",
-                "minPrice": 7100,
-                "priceCurrency": "PLN"
-              }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Kalkulator / konfigurator",
-                "description": "Kalkulator cen, konfigurator produktu lub formularz zamówień działający na Twojej stronie — jak konfigurator i system zamówień w moim portfolio."
-              },
-              "priceSpecification": {
-                "@type": "PriceSpecification",
-                "minPrice": 3100,
-                "priceCurrency": "PLN"
-              }
-            }
-          ]
-        }
+        "logo": "https://webworks-studio.com/avatar/webworks-avatar-1024.png"
       },
       {
         "@type": "WebSite",
@@ -158,7 +87,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700;800&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=114">
+  <link rel="stylesheet" href="/css/style.css?v=115">
   <link rel="stylesheet" href="/css/inquiry.css?v=3">
   <link rel="stylesheet" href="/css/share.css?v=1">
   <!-- иконка сайта — глобус WebWorks (файлы видят мессенджеры, поисковики, iPhone/Android; во вкладке js/emblems.js заменяет её живым глобусом) -->
@@ -556,31 +485,6 @@
 
 
 
-    <!-- Услуги и цены: цены «от» — из data/prices.json, сроки — из PLAN в js/main.js (подставляет tools/build_pages.py, обновляет js/main.js) -->
-    <section class="section svc" id="services" data-fx-pln="4.449" data-fx-date="2026-12-04">
-      <div class="container">
-        <div class="section__head">
-          <div>
-            <p class="eyebrow reveal" data-i18n="svc.eyebrow">✦ Usługi i ceny</p>
-            <h2 class="section__title reveal" data-i18n-html="svc.title">Rodzaje stron <span class="accent">i ceny</span></h2>
-          </div>
-        </div>
-        <p class="own__lead reveal" data-i18n="svc.lead">Każdą stronę projektuję i koduję pod Twoją firmę — wygodna na telefonie, szybka i w potrzebnych językach. Ceny i terminy na start:</p>
-        <div class="own__cards svc__cards">
-          <article class="own__card svc__card reveal"><span class="own__ico" aria-hidden="true">🚀</span><h3 data-i18n="calc.t.landing">Landing page</h3><span class="svc__sub" data-i18n="calc.ts.landing">1 strona</span><p class="svc__desc" data-i18n="svc.d.landing">Jedna strona, która przedstawia ofertę i prowadzi klienta do kontaktu — na kampanię reklamową, nową usługę lub szybki start w sieci.</p><div class="svc__meta"><b data-svc-price="landing">od 1100 zł</b><span data-svc-days="landing">od 5 dni</span></div></article>
-          <article class="own__card svc__card reveal"><span class="own__ico" aria-hidden="true">💼</span><h3 data-i18n="calc.t.business">Strona wizytówka</h3><span class="svc__sub" data-i18n="calc.ts.business">do 5 stron</span><p class="svc__desc" data-i18n="svc.d.business">Strona do 5 podstron: usługi, cennik, zdjęcia i kontakt. Klasyczny wybór dla małej firmy, salonu, warsztatu lub specjalisty.</p><div class="svc__meta"><b data-svc-price="business">od 2200 zł</b><span data-svc-days="business">od 8 dni</span></div></article>
-          <article class="own__card svc__card reveal"><span class="own__ico" aria-hidden="true">🏢</span><h3 data-i18n="calc.t.corp">Strona firmowa</h3><span class="svc__sub" data-i18n="calc.ts.corp">do 10 stron</span><p class="svc__desc" data-i18n="svc.d.corp">Do 10 podstron dla firmy z wieloma usługami, oddziałami lub działami — z czytelną strukturą, by klient szybko znalazł to, czego szuka.</p><div class="svc__meta"><b data-svc-price="corp">od 4450 zł</b><span data-svc-days="corp">od 14 dni</span></div></article>
-          <article class="own__card svc__card reveal"><span class="own__ico" aria-hidden="true">🛒</span><h3 data-i18n="calc.t.shop">Sklep internetowy</h3><span class="svc__sub" data-i18n="calc.ts.shop">katalog i koszyk</span><p class="svc__desc" data-i18n="svc.d.shop">Katalog produktów i koszyk. Płatności online, integrację z Google Sheets i kolejne języki można dodać jako opcje.</p><div class="svc__meta"><b data-svc-price="shop">od 7100 zł</b><span data-svc-days="shop">od 21 dni</span></div></article>
-          <article class="own__card svc__card reveal"><span class="own__ico" aria-hidden="true">🧮</span><h3 data-i18n="calc.t.tool">Kalkulator / konfigurator</h3><span class="svc__sub" data-i18n="calc.ts.tool">narzędzie webowe</span><p class="svc__desc" data-i18n="svc.d.tool">Kalkulator cen, konfigurator produktu lub formularz zamówień działający na Twojej stronie — jak konfigurator i system zamówień w moim portfolio.</p><div class="svc__meta"><b data-svc-price="tool">od 3100 zł</b><span data-svc-days="tool">od 10 dni</span></div></article>
-        </div>
-        <div class="svc__actions reveal">
-          <a href="#calc" class="btn btn--primary magnetic"><span data-i18n="svc.calc">Policz swój projekt</span> →</a>
-          <a href="#contact" class="btn btn--ghost magnetic" data-open-order><span data-i18n="inquiry_open">Wyślij zapytanie</span></a>
-        </div>
-        <p class="svc__note reveal" data-i18n="calc.note">Wyceniam każdy projekt indywidualnie — po krótkiej rozmowie i bez zobowiązań.</p>
-      </div>
-    </section>
-
     <!-- Calc: конструктор проекта (без цен) -->
     <section class="section calc calc--collapsed" id="calc">
       <div class="story__stage cx-stage is-collapsed" id="calcStage">
@@ -888,7 +792,7 @@
 
 
   <!-- Цены — отдельное окно -->
-  <div class="modal" id="priceModal" aria-hidden="true">
+  <div class="modal" id="priceModal" aria-hidden="true" data-fx-pln="4.449" data-fx-date="2026-12-04">
     <div class="modal__backdrop" data-close></div>
     <div class="modal__dialog modal__dialog--price" role="dialog" aria-modal="true" aria-labelledby="priceTitle">
       <button class="modal__close" data-close aria-label="Zamknij" data-i18n-aria="aria.close">✕</button>
@@ -952,7 +856,7 @@
   <script src="/js/i18n-extra4.js?v=15"></script>
   <script src="/js/inquiry.js?v=4"></script>
   <script src="/js/emblems.js?v=18"></script>
-  <script src="/js/main.js?v=120"></script>
+  <script src="/js/main.js?v=121"></script>
   <script src="/js/share.js?v=1"></script>
   <script src="/js/stats.js?v=1"></script>
 </body>

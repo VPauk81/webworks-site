@@ -460,11 +460,6 @@ def site_values(site, D, lang, t, tp):
     # метка курса, по которому посчитаны злотые (по ней же следующая сборка понимает, менялись ли суммы)
     v["fx_attr"] = f' data-fx-pln="{site["fx"]["PLN"]}" data-fx-date="{site.get("fx_date", "")}"' if cur == "PLN" and site.get("fx") else ""
     prices, plan = site["prices"], site["plan"]
-    # услуги: иконка, «от …», «от N дней»
-    for k, T in plan["types"].items():
-        v[f"svc_icon_{k}"] = T["icon"]
-        v[f"svc_price_{k}"] = esc(f'{t("pr.from")} {money(lang, cur, convert(site, cur, prices["types"][k]))}')
-        v[f"svc_days_{k}"] = esc(plural(tp("svc.time"), lang, int(T["days"])))
     # окно цен: тот же список, что строит renderPrice() в js/main.js
     rows = [f'<li><span>{T["icon"]} {esc(t("calc.t." + k))}</span><b>{esc(t("pr.from"))} {money(lang, cur, convert(site, cur, prices["types"][k]))}</b></li>'
             for k, T in plan["types"].items() if k in prices["types"]]
@@ -648,13 +643,7 @@ def render(template, D, lang, problems, site):
         "@context": "https://schema.org",
         "@graph": [
             {"@type": "Organization", "@id": f"{SITE}/#organization", "name": "WebWorks", "url": f"{SITE}/",
-             "logo": f"{SITE}/avatar/webworks-avatar-1024.png",
-             "hasOfferCatalog": {"@type": "OfferCatalog", "name": html.unescape(re.sub(r"<[^>]+>", "", t("svc.title"))),
-                                 "itemListElement": [
-                                     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": t("calc.t." + k), "description": t("svc.d." + k)},
-                                      "priceSpecification": {"@type": "PriceSpecification", "minPrice": convert(site, page_currency(lang), site["prices"]["types"][k]),
-                                                             "priceCurrency": page_currency(lang)}}
-                                     for k in site["plan"]["types"] if k in site["prices"]["types"]]}},
+             "logo": f"{SITE}/avatar/webworks-avatar-1024.png"},
             {"@type": "WebSite", "@id": f"{SITE}/#website", "name": "WebWorks", "url": f"{SITE}/",
              "inLanguage": LANGS, "publisher": {"@id": f"{SITE}/#organization"}},
             {"@type": "WebPage", "@id": f"{url}#webpage", "url": url, "name": title, "description": desc,
@@ -745,15 +734,8 @@ def check_page(lang, page, problems, warnings):
 
 
 def check_content(lang, page, D, site, problems):
-    """Коммерческое содержимое должно стоять в HTML: услуги с ценами, работы, отзывы.
+    """Коммерческое содержимое должно стоять в HTML: работы, отзывы. Раздела «Услуги и цены» на странице нет (решение владельца).
     Раздела FAQ на странице нет (решение владельца): вопросы и ответы — в ассистенте «Спросить»."""
-    for k in site["plan"]["types"]:
-        m = re.search(r'data-svc-price="' + k + r'">([^<]*)<', page)
-        if not m or not re.search(r"\d", m.group(1)):
-            problems.append(f"[{lang}] нет цены «от» для услуги {k}")
-        m = re.search(r'data-svc-days="' + k + r'">([^<]*)<', page)
-        if not m or not re.search(r"\d", m.group(1)):
-            problems.append(f"[{lang}] нет срока для услуги {k}")
     if page.count('class="g3d__card"') != len(site["works"]):
         problems.append(f"[{lang}] в галерее не все работы")
     none = D[lang].get("rev.none", "")

@@ -25,13 +25,13 @@ window.I18N = (() => {
   const D = {
     /* ======================= РУССКИЙ ======================= */
     ru: {
-      "meta.title": "Создание сайтов для бизнеса — WebWorks | Портфолио и отзывы",
-      "meta.desc": "WebWorks создаёт быстрые многоязычные сайты для бизнеса в Европе. Портфолио, отзывы клиентов и онлайн-расчёт стоимости проекта.",
+      "meta.title": "Создание сайтов под ключ для бизнеса — WebWorks | Портфолио",
+      "meta.desc": "WebWorks: разработка сайтов под ключ для бизнеса в Европе. Быстрые многоязычные сайты на заказ. Портфолио, отзывы клиентов и онлайн-расчёт стоимости.",
       "nav.portfolio": "Портфолио", "nav.reviews": "Отзывы","nav.write": "Написать",
       "aria.menu": "Меню", "aria.lang": "Язык", "aria.close": "Закрыть", "aria.scroll": "Прокрутить вниз",
       "hero.eyebrow": "Создание сайтов для бизнеса", "pre.tag": "Сайты на заказ <em>для вашего бизнеса</em>",
       "hero.title": TITLE('Сделано <i class="it">с душой,</i>', "проверено", "клиентами"),
-      "hero.lead": "Проектирую и создаю под ключ быстрые сайты, удобные на телефоне, для бизнеса в Польше и по всей Европе: лендинги, сайты-визитки и корпоративные сайты, интернет-магазины и онлайн-калькуляторы. На языках ваших клиентов, а домен и все доступы оформлены на вас.",
+      "hero.lead": "Профессиональное создание сайтов и разработка сайтов для бизнеса в Польше и по всей Европе: быстрые сайты под ключ, удобные на телефоне. Создание корпоративных сайтов, лендингов, сайтов-визиток, интернет-магазинов и онлайн-калькуляторы. На языках ваших клиентов, а домен и все доступы оформлены на вас.",
       "hero.cta": "Смотреть портфолио", "btn.review": "Оставить отзыв",
       "pf.eyebrow": "01 — Портфолио", "pf.title": "Сайты, которые я <span class=\"accent\">сделал</span>",
       "pf.view": "Вид", "pf.desktop": "Компьютер", "pf.mobile": "Телефон",
@@ -63,7 +63,7 @@ window.I18N = (() => {
 
 
       "cta.title": 'Нужен сайт?<br><span class="accent">Давайте обсудим</span>',
-      "cta.lead": "Хотите заказать сайт? Напишите, где вам удобно — отвечу в течение дня.",
+      "cta.lead": "Хотите заказать сайт? Нужно найти разработчика сайтов для бизнеса или заказать разработку сайта для компании в Европе? Я — разработчик сайтов: напишите, где вам удобно — отвечу в течение дня.",
       "ct.chat": "написать в чат", "ct.mail": "Почта", "ct.mailSub": "выбрать, как отправить",
       "cta.alt": `или <a ${PF_FORM}>заполните форму заявки</a>`,
       "footer.privacy": "Политика конфиденциальности","footer.top": "Наверх ↑",
@@ -96,13 +96,13 @@ window.I18N = (() => {
 
     /* ======================= ENGLISH ======================= */
     en: {
-      "meta.title": "Custom Websites for Business — WebWorks | Portfolio & Reviews",
-      "meta.desc": "WebWorks builds fast, multilingual websites for businesses across Europe. See the portfolio, read client reviews and estimate your project cost online.",
+      "meta.title": "Website Development for Business — WebWorks | Portfolio",
+      "meta.desc": "WebWorks: custom website development and web design for small businesses across Europe. Multilingual sites, portfolio, client reviews and an online cost estimate.",
       "nav.portfolio": "Portfolio", "nav.reviews": "Reviews","nav.write": "Contact",
       "aria.menu": "Menu", "aria.lang": "Language", "aria.close": "Close", "aria.scroll": "Scroll down",
       "hero.eyebrow": "Website development for small businesses", "pre.tag": "Custom websites <em>for your business</em>",
       "hero.title": TITLE('Made <i class="it">with heart,</i>', "trusted", "by clients"),
-      "hero.lead": "I handle web design and build fast, mobile-friendly, professional websites for businesses in Poland and across Europe: landing pages, small business and corporate websites, online stores and web calculators. In the languages your customers speak, with the domain and all access in your name.",
+      "hero.lead": "Web design, professional website development and business website design in Poland and across Europe. I'm a web developer: I build fast, mobile-friendly websites for businesses — landing pages, small business and corporate websites, online stores and web calculators. In the languages your customers speak, with the domain and all access in your name.",
       "hero.cta": "View portfolio", "btn.review": "Leave a review",
       "pf.eyebrow": "01 — Portfolio", "pf.title": "Websites I’ve <span class=\"accent\">built</span>",
       "pf.view": "View", "pf.desktop": "Desktop", "pf.mobile": "Mobile",
@@ -134,7 +134,7 @@ window.I18N = (() => {
 
 
       "cta.title": 'Need a website?<br><span class="accent">Let\'s talk</span>',
-      "cta.lead": "Message me wherever is convenient — I'll reply within a day.",
+      "cta.lead": "Want to hire a freelance website developer in Europe? Need website design and development for small companies, or website development services? Message me wherever is convenient — I'll reply within a day.",
       "ct.chat": "send a message", "ct.mail": "Email", "ct.mailSub": "choose how to send",
       "cta.alt": `or <a ${PF_FORM}>fill in the request form</a>`,
       "footer.privacy": "Privacy policy","footer.top": "Back to top ↑",
@@ -167,13 +167,13 @@ window.I18N = (() => {
 
     /* ======================= POLSKI ======================= */
     pl: {
-      "meta.title": "Strony internetowe dla firm — WebWorks | Portfolio i opinie",
-      "meta.desc": "WebWorks tworzy szybkie, wielojęzyczne strony internetowe dla firm w Polsce i Europie. Zobacz portfolio, opinie klientów i oblicz koszt projektu online.",
+      "meta.title": "Tworzenie stron internetowych dla firm — WebWorks | Portfolio",
+      "meta.desc": "WebWorks: profesjonalne tworzenie stron internetowych dla firm w Polsce i Europie. Strony na zamówienie, wielojęzyczne. Portfolio, opinie i wycena online.",
       "nav.portfolio": "Portfolio", "nav.reviews": "Opinie","nav.write": "Napisz",
       "aria.menu": "Menu", "aria.lang": "Język", "aria.close": "Zamknij", "aria.scroll": "Przewiń w dół",
       "hero.eyebrow": "Tworzenie stron internetowych dla firm", "pre.tag": "Strony internetowe <em>dla Twojej firmy</em>",
       "hero.title": TITLE('Zrobione <i class="it">z sercem,</i>', "sprawdzone", "przez klientów"),
-      "hero.lead": "Projektuję i tworzę szybkie, profesjonalne strony www, wygodne na telefonie, dla firm w Polsce i całej Europie: landing page, strony wizytówki i firmowe, sklepy internetowe i kalkulatory online. W językach Twoich klientów, a domena i wszystkie dostępy są na Ciebie.",
+      "hero.lead": "Tworzenie stron www i projektowanie www w Polsce i całej Europie — programista stron, który tworzy szybkie, nowoczesne strony internetowe wygodne na telefonie. Projektowanie stron dla firm i tworzenie stron internetowych dla biznesu: landing page, strony wizytówki i firmowe, sklepy internetowe i kalkulatory online. W językach Twoich klientów, a domena i wszystkie dostępy są na Ciebie.",
       "hero.cta": "Zobacz portfolio", "btn.review": "Zostaw opinię",
       "pf.eyebrow": "01 — Portfolio", "pf.title": "Strony, które <span class=\"accent\">stworzyłem</span>",
       "pf.view": "Widok", "pf.desktop": "Komputer", "pf.mobile": "Telefon",
@@ -205,7 +205,7 @@ window.I18N = (() => {
 
 
       "cta.title": 'Potrzebujesz strony?<br><span class="accent">Porozmawiajmy</span>',
-      "cta.lead": "Napisz tam, gdzie ci wygodnie — odpowiem w ciągu dnia.",
+      "cta.lead": "Potrzebujesz nowoczesnej strony? Zamówienie strony internetowej dla małej firmy lub wykonanie nowoczesnej strony internetowej na zamówienie — napisz tam, gdzie ci wygodnie, odpowiem w ciągu dnia.",
       "ct.chat": "napisz na czacie", "ct.mail": "E-mail", "ct.mailSub": "wybierz sposób wysyłki",
       "cta.alt": `lub <a ${PF_FORM}>wypełnij formularz zgłoszenia</a>`,
       "footer.privacy": "Polityka prywatności","footer.top": "Do góry ↑",
@@ -238,13 +238,13 @@ window.I18N = (() => {
 
     /* ======================= DEUTSCH ======================= */
     de: {
-      "meta.title": "Websites für Unternehmen — WebWorks | Portfolio & Bewertungen",
-      "meta.desc": "WebWorks erstellt schnelle, mehrsprachige Websites für Unternehmen in ganz Europa. Portfolio, Kundenbewertungen und Online-Kostenrechner.",
+      "meta.title": "Website erstellen lassen für Unternehmen — WebWorks | Portfolio",
+      "meta.desc": "WebWorks: professionelle Website erstellen lassen – individuelle, mehrsprachige Webentwicklung für Unternehmen in Europa. Portfolio, Bewertungen, Kostenrechner.",
       "nav.portfolio": "Portfolio", "nav.reviews": "Bewertungen","nav.write": "Schreiben",
       "aria.menu": "Menü", "aria.lang": "Sprache", "aria.close": "Schließen", "aria.scroll": "Nach unten scrollen",
       "hero.eyebrow": "Websites für Unternehmen erstellen lassen", "pre.tag": "Websites nach Maß <em>für Ihr Business</em>",
       "hero.title": TITLE('Gemacht <i class="it">mit Herz,</i>', "geprüft", "von Kunden"),
-      "hero.lead": "Webdesign und Entwicklung aus einer Hand: Ich erstelle schnelle, mobilfreundliche, professionelle Websites für Unternehmen in Polen und ganz Europa: Landingpages, Websites für kleine Unternehmen, Firmenwebsites und Homepages, Onlineshops und Online-Rechner. In den Sprachen Ihrer Kunden – Domain und alle Zugänge laufen auf Ihren Namen.",
+      "hero.lead": "Webdesign für Unternehmen und Webentwicklung für kleine Unternehmen aus einer Hand: Ich bin Webdesigner, kann Webseiten erstellen und eine moderne Firmenwebsite erstellen – schnell, mobilfreundlich, professionell – für Unternehmen in Polen und ganz Europa: Landingpages, Websites für kleine Unternehmen, Firmenwebsites und Homepages, Onlineshops und Online-Rechner. In den Sprachen Ihrer Kunden – Domain und alle Zugänge laufen auf Ihren Namen.",
       "hero.cta": "Portfolio ansehen", "btn.review": "Bewertung abgeben",
       "pf.eyebrow": "01 — Portfolio", "pf.title": "Websites, die ich <span class=\"accent\">erstellt habe</span>",
       "pf.view": "Ansicht", "pf.desktop": "Desktop", "pf.mobile": "Handy",
@@ -276,7 +276,7 @@ window.I18N = (() => {
 
 
       "cta.title": 'Brauchen Sie eine Website?<br><span class="accent">Lassen Sie uns reden</span>',
-      "cta.lead": "Schreiben Sie mir, wo es Ihnen passt — ich antworte innerhalb eines Tages.",
+      "cta.lead": "Einen professionellen Webentwickler beauftragen? Website erstellen lassen für Selbstständige und Firmen: Schreiben Sie mir, wo es Ihnen passt — ich antworte innerhalb eines Tages.",
       "ct.chat": "Nachricht schreiben", "ct.mail": "E-Mail", "ct.mailSub": "Versandart wählen",
       "cta.alt": `oder <a ${PF_FORM}>füllen Sie das Anfrageformular aus</a>`,
       "footer.privacy": "Datenschutz","footer.top": "Nach oben ↑",
@@ -309,13 +309,13 @@ window.I18N = (() => {
 
     /* ======================= FRANÇAIS ======================= */
     fr: {
-      "meta.title": "Création de sites web pour entreprises — WebWorks | Portfolio",
-      "meta.desc": "WebWorks crée des sites web rapides et multilingues pour les entreprises en Europe. Portfolio, avis clients et estimation du coût en ligne.",
+      "meta.title": "Création de site internet pour entreprise — WebWorks | Portfolio",
+      "meta.desc": "WebWorks : création de site internet professionnel sur mesure pour les entreprises en Europe. Sites multilingues, portfolio, avis clients et estimation en ligne.",
       "nav.portfolio": "Portfolio", "nav.reviews": "Avis","nav.write": "Écrire",
       "aria.menu": "Menu", "aria.lang": "Langue", "aria.close": "Fermer", "aria.scroll": "Faire défiler vers le bas",
       "hero.eyebrow": "Création de sites internet pour entreprises", "pre.tag": "Sites web sur mesure <em>pour votre entreprise</em>",
       "hero.title": TITLE('Fait <i class="it">avec cœur,</i>', "approuvé", "par les clients"),
-      "hero.lead": "Je conçois et développe des sites professionnels rapides et adaptés au mobile pour les entreprises et les PME en Pologne et partout en Europe : landing pages, sites vitrines et sites d’entreprise, boutiques en ligne et calculateurs en ligne. Dans les langues de vos clients, avec le domaine et tous les accès à votre nom.",
+      "hero.lead": "Création de sites web, développement web et conception web : je suis développeur web et je réalise des sites professionnels rapides et adaptés au mobile pour les entreprises et les PME en Pologne et partout en Europe. Développement de sites web pour entreprises et conception de site web sur mesure : création de site vitrine, landing pages, sites d’entreprise, boutiques en ligne et calculateurs en ligne. Dans les langues de vos clients, avec le domaine et tous les accès à votre nom.",
       "hero.cta": "Voir le portfolio", "btn.review": "Laisser un avis",
       "pf.eyebrow": "01 — Portfolio", "pf.title": "Sites que j’ai <span class=\"accent\">réalisés</span>",
       "pf.view": "Affichage", "pf.desktop": "Ordinateur", "pf.mobile": "Mobile",
@@ -347,7 +347,7 @@ window.I18N = (() => {
 
 
       "cta.title": 'Besoin d\'un site ?<br><span class="accent">Parlons-en</span>',
-      "cta.lead": "Écrivez-moi où vous préférez — je réponds dans la journée.",
+      "cta.lead": "Faire créer un site internet professionnel ? Trouver un développeur web pour mon entreprise ? Écrivez-moi où vous préférez — je réponds dans la journée.",
       "ct.chat": "envoyer un message", "ct.mail": "E-mail", "ct.mailSub": "choisir comment envoyer",
       "cta.alt": `ou <a ${PF_FORM}>remplissez le formulaire de demande</a>`,
       "footer.privacy": "Politique de confidentialité","footer.top": "Haut de page ↑",
@@ -380,13 +380,13 @@ window.I18N = (() => {
 
     /* ======================= ITALIANO ======================= */
     it: {
-      "meta.title": "Siti web per aziende — WebWorks | Portfolio e recensioni",
-      "meta.desc": "WebWorks realizza siti web veloci e multilingue per aziende in tutta Europa. Portfolio, recensioni dei clienti e preventivo online.",
+      "meta.title": "Creazione siti web professionali per aziende — WebWorks",
+      "meta.desc": "WebWorks: creazione di siti web professionali e su misura per aziende in tutta Europa. Siti multilingue, portfolio, recensioni e preventivo online.",
       "nav.portfolio": "Portfolio", "nav.reviews": "Recensioni","nav.write": "Scrivi",
       "aria.menu": "Menu", "aria.lang": "Lingua", "aria.close": "Chiudi", "aria.scroll": "Scorri giù",
       "hero.eyebrow": "Realizzazione siti web per aziende", "pre.tag": "Siti web su misura <em>per la tua attività</em>",
       "hero.title": TITLE('Fatto <i class="it">con il cuore,</i>', "approvato", "dai clienti"),
-      "hero.lead": "Progetto e realizzo siti web professionali, veloci e ottimizzati per smartphone, per aziende e piccole imprese in Polonia e in tutta Europa: landing page, siti vetrina e aziendali, negozi online e calcolatori online. Nelle lingue dei tuoi clienti, con dominio e tutti gli accessi a tuo nome.",
+      "hero.lead": "Sviluppo siti web e sviluppo web per aziende: sono uno sviluppatore web e realizzo siti web professionali, veloci e ottimizzati per smartphone, per aziende e piccole imprese in Polonia e in tutta Europa. Realizzazione siti internet aziendali e progettazione siti web personalizzati: landing page, siti vetrina e aziendali, negozi online e calcolatori online. Nelle lingue dei tuoi clienti, con dominio e tutti gli accessi a tuo nome.",
       "hero.cta": "Guarda il portfolio", "btn.review": "Lascia una recensione",
       "pf.eyebrow": "01 — Portfolio", "pf.title": "Siti che ho <span class=\"accent\">realizzato</span>",
       "pf.view": "Vista", "pf.desktop": "Computer", "pf.mobile": "Telefono",
@@ -418,7 +418,7 @@ window.I18N = (() => {
 
 
       "cta.title": 'Ti serve un sito?<br><span class="accent">Parliamone</span>',
-      "cta.lead": "Scrivimi dove preferisci — rispondo entro un giorno.",
+      "cta.lead": "Trovare uno sviluppatore web per la mia azienda? Progettazione e sviluppo di siti internet su misura: scrivimi dove preferisci — rispondo entro un giorno.",
       "ct.chat": "scrivi in chat", "ct.mail": "Email", "ct.mailSub": "scegli come inviare",
       "cta.alt": `oppure <a ${PF_FORM}>compila il modulo di richiesta</a>`,
       "footer.privacy": "Informativa sulla privacy","footer.top": "Torna su ↑",
@@ -451,13 +451,13 @@ window.I18N = (() => {
 
     /* ======================= ESPAÑOL ======================= */
     es: {
-      "meta.title": "Diseño web para empresas — WebWorks | Portafolio y reseñas",
-      "meta.desc": "WebWorks crea webs rápidas y multilingües para empresas de toda Europa. Portafolio, reseñas de clientes y presupuesto online.",
+      "meta.title": "Creación de páginas web para empresas — WebWorks | Portafolio",
+      "meta.desc": "WebWorks: creación de páginas web profesionales y a medida para empresas en Europa. Diseño web multilingüe, portafolio, reseñas y presupuesto online.",
       "nav.portfolio": "Portafolio", "nav.reviews": "Reseñas","nav.write": "Escribir",
       "aria.menu": "Menú", "aria.lang": "Idioma", "aria.close": "Cerrar", "aria.scroll": "Desplazar hacia abajo",
       "hero.eyebrow": "Diseño de páginas web para empresas", "pre.tag": "Webs a medida <em>para tu negocio</em>",
       "hero.title": TITLE('Hecho <i class="it">con alma,</i>', "avalado", "por clientes"),
-      "hero.lead": "Creo páginas web profesionales, rápidas y adaptadas al móvil, para empresas y pymes en Polonia y toda Europa: landing pages, páginas web para empresas y webs corporativas, tiendas online y calculadoras online. En los idiomas de tus clientes, con el dominio y todos los accesos a tu nombre.",
+      "hero.lead": "Diseño web para empresas y desarrollo de sitios web: soy diseñador web y creo páginas web profesionales, rápidas y adaptadas al móvil, para empresas y pymes en Polonia y toda Europa. Creación de sitios web para negocios, diseño de páginas web modernas y desarrollo de páginas web a medida: landing pages, páginas web para empresas y webs corporativas, tiendas online y calculadoras online. En los idiomas de tus clientes, con el dominio y todos los accesos a tu nombre.",
       "hero.cta": "Ver portafolio", "btn.review": "Dejar una reseña",
       "pf.eyebrow": "01 — Portafolio", "pf.title": "Webs que he <span class=\"accent\">creado</span>",
       "pf.view": "Vista", "pf.desktop": "Ordenador", "pf.mobile": "Móvil",
@@ -489,7 +489,7 @@ window.I18N = (() => {
 
 
       "cta.title": '¿Necesitas una web?<br><span class="accent">Hablemos</span>',
-      "cta.lead": "Escríbeme donde te resulte cómodo — respondo en un día.",
+      "cta.lead": "¿Necesitas crear página web? Contratar desarrollador web para mi empresa y empezar hoy: escríbeme donde te resulte cómodo — respondo en un día.",
       "ct.chat": "escribir al chat", "ct.mail": "Correo", "ct.mailSub": "elegir cómo enviar",
       "cta.alt": `o <a ${PF_FORM}>rellena el formulario de solicitud</a>`,
       "footer.privacy": "Política de privacidad","footer.top": "Arriba ↑",

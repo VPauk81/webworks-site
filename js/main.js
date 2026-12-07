@@ -291,15 +291,16 @@
       es: "Webs a medida <em>para tu negocio</em>"
     };
     const order = I18N.LANGS.map(l => l.code);
+    const startLang = location.pathname === "/" ? I18N.browserLang : I18N.lang;   // на «/» — язык браузера, на /ru/ и т.п. — язык страницы
     pre.classList.add("picking");
     grid.innerHTML = I18N.LANGS.map(l => `
-      <button type="button" class="lang-pick__btn${l.code === I18N.browserLang ? " is-current" : ""}" data-pick="${l.code}">
+      <button type="button" class="lang-pick__btn${l.code === startLang ? " is-current" : ""}" data-pick="${l.code}">
         <span class="flag" data-flag="${l.code}"></span><span>${l.name}</span>
       </button>`).join("");
 
     // подсказка по очереди на всех языках, а рамка-«курсор» переезжает на кнопку этого языка
     const btns = [...grid.querySelectorAll("[data-pick]")];
-    let ti = Math.max(0, order.indexOf(I18N.browserLang));   // рамка сначала на языке браузера
+    let ti = Math.max(0, order.indexOf(startLang));   // рамка сначала на языке браузера
     let paused = false, picked = false;
     const show = (i, animate = true) => {
       ti = (i + order.length) % order.length;

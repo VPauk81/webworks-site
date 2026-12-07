@@ -424,6 +424,25 @@
   }
 
   /* ---------- Reviews ---------- */
+  // На живом сайте (GitHub Pages) своего сервера нет: отзыв уходит на закрытый лист Google Таблицы («Отзывы сайта»),
+  // а одобряет его владелец в кабинете. С локальным server.py (кабинет, проверка) — как раньше, на /api/reviews.
+  const REVIEW_LIVE = /(^|\.)webworks-studio\.com$/.test(location.hostname);
+  const REVIEW_SCRIPT = "https://script.google.com/macros/s/AKfycbxcdVTHhxzfBV_wGtIFaM089sVgyTaMsQl_28nspfn6khEd59jac_ONeplNrmmbtZFY8g/exec";
+  async function sendReview(data) {
+    if (!REVIEW_LIVE) return postJSON("/api/reviews", data);
+    const body = new URLSearchParams(); body.append("data", JSON.stringify(Object.assign({ type: "review" }, data)));
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 25000);
+    let json;
+    try {
+      const res = await fetch(REVIEW_SCRIPT, { method: "POST", body, signal: ctl.signal });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      json = await res.json();
+    } catch {
+      throw new Error(t("err.network"));
+    } finally { clearTimeout(timer); }
+    if (!json || json.status !== "ok") throw new Error(t("err.send"));
+    return json;
+  }
   const reviewsList = $("#reviewsList"), moreBtn = $("#moreReviews");
   const PAGE = 6;
   let reviews = [], shown = 0;
@@ -555,6 +574,8 @@
   (() => {
     const code = new URLSearchParams(location.search).get("review");
     if (!code || !/^[A-Za-z0-9_-]{10,40}$/.test(code)) return;
+    // на живом сайте приглашение проверить негде: просто запоминаем код, кабинет сверит его при получении отзыва
+    if (REVIEW_LIVE) { inviteToken = code; return; }
     fetch(`/api/invite/${code}`, { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(inv => {
       if (!inv) return;
       inviteToken = code; inviteName = inv.name;
@@ -593,7 +614,7 @@
     btn.disabled = true;
     setNote(reviewNote, t("rf.sending"));
     try {
-      await postJSON("/api/reviews", data);
+      await sendReview(data);
       reviewForm.reset();
       if (inviteToken) {                       // приглашение использовано — убираем код из адреса
         inviteToken = ""; if (helloEl) helloEl.hidden = true;

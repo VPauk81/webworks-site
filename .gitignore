@@ -19,6 +19,8 @@ desktop.ini
 
 # Все отзывы (вместе с неодобренными) — только на компьютере; на GitHub уходит data/reviews-public.json
 data/reviews.json
+data/reviews_seen.json
+data/reviews_key.txt
 
 # Личная инструкция — только на компьютере
 ИНСТРУКЦИЯ*

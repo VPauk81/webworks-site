@@ -23,6 +23,7 @@ import uuid
 from datetime import datetime, timezone
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse
+import urllib.parse
 import urllib.request
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -160,6 +161,75 @@ def ensure_translations():
                 cur["lang"] = src
                 cur["tr"] = tr
                 save("reviews.json", items)
+
+
+# ---------- Отзывы с живого сайта: приходят в Google Таблицу, кабинет забирает их сюда (на модерацию) ----------
+REVIEWS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxcdVTHhxzfBV_wGtIFaM089sVgyTaMsQl_28nspfn6khEd59jac_ONeplNrmmbtZFY8g/exec"
+_import = {"time": 0.0, "msg": ""}
+
+
+def reviews_key():
+    """Ключ доступа к листу «Отзывы сайта»: переменная REVIEWS_KEY или data/reviews_key.txt (только на компьютере)."""
+    k = os.environ.get("REVIEWS_KEY", "").strip()
+    if k:
+        return k
+    path = os.path.join(DATA, "reviews_key.txt")
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            return f.read().strip()
+    return ""
+
+
+def import_remote_reviews(force=False):
+    """Новые отзывы с сайта → data/reviews.json со статусом «на модерации». Не чаще раза в 20 секунд.
+    Удалённые в кабинете не возвращаются: их id запоминаются в data/reviews_seen.json."""
+    key = reviews_key()
+    if not key:
+        _import["msg"] = "Ключ отзывов не задан (data/reviews_key.txt)"
+        return 0
+    if not force and time.time() - _import["time"] < 20:
+        return 0
+    _import["time"] = time.time()
+    try:
+        url = REVIEWS_SCRIPT_URL + "?action=reviews&key=" + urllib.parse.quote(key)
+        with urllib.request.urlopen(url, timeout=20) as r:
+            answer = json.loads(r.read().decode("utf-8"))
+    except Exception as e:  # noqa: BLE001
+        _import["msg"] = "Не удалось получить отзывы с сайта: %s" % e
+        return 0
+    if answer.get("status") != "ok":
+        _import["msg"] = "Таблица отзывов недоступна (проверьте ключ REVIEWS_KEY в Apps Script)"
+        return 0
+    added = 0
+    with lock:
+        items, seen = load("reviews.json"), set(load("reviews_seen.json"))
+        known = {r["id"] for r in items} | seen
+        invites = load("invites.json")
+        for x in answer.get("reviews", []):
+            rid = clean(x.get("id"), 12)
+            name, role, text = clean(x.get("name"), 60), clean(x.get("role"), 80), clean(x.get("text"), 1500)
+            try:
+                rating = int(x.get("rating"))
+            except (TypeError, ValueError):
+                rating = 0
+            if not rid or rid in known or not name or len(text) < 10 or not 1 <= rating <= 5:
+                continue
+            review = {"id": rid, "name": name, "role": role, "text": text, "rating": rating,
+                      "date": clean(x.get("date"), 40) or now_iso(), "status": "pending",
+                      "lang": guess_lang(text, clean(x.get("lang"), 5)), "source": "site"}
+            token = clean(x.get("invite"), 40)
+            inv = next((i for i in invites if token and i["token"] == token and not i.get("used")), None)
+            if inv:
+                review.update(verified=True, inviteId=inv["id"])
+                inv.update(used=True, usedDate=review["date"], reviewId=rid)
+            items.append(review)
+            known.add(rid)
+            added += 1
+        if added:
+            save("reviews.json", items)
+            save("invites.json", invites)
+    _import["msg"] = "Новых отзывов с сайта: %d" % added
+    return added
 
 
 # ---------- Цены (меняются в кабинете) ----------
@@ -558,6 +628,7 @@ class Handler(SimpleHTTPRequestHandler):
                 return self.send_json(401, {"error": "Неверный пароль"})
 
             if method == "GET" and p == "/api/admin/reviews":
+                import_remote_reviews()
                 return self.send_json(200, sorted(load("reviews.json"), key=lambda r: r["date"], reverse=True))
             if method == "GET" and p == "/api/admin/messages":
                 return self.send_json(200, sorted(load("messages.json"), key=lambda r: r["date"], reverse=True))
@@ -629,6 +700,8 @@ class Handler(SimpleHTTPRequestHandler):
                         found["status"] = "approved" if action == "approve" else "pending"
                     elif method == "DELETE" and not action:
                         items.remove(found)
+                        seen = load("reviews_seen.json")      # удалённый отзыв с сайта не должен вернуться при следующем обновлении
+                        save("reviews_seen.json", seen + [rid])
                     else:
                         return self.send_json(405, {"error": "Метод не поддерживается"})
                     save("reviews.json", items)

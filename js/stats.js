@@ -32,6 +32,12 @@
     try { v = JSON.parse(sessionStorage.getItem("ww_visit") || "null"); } catch (e) {}
     if (!v || !v.id) v = { id: newId(), sent: {} };
     v.sent = v.sent || {};
+    // один посетитель (устройство) — одна строка в таблице: номер хранится в браузере и общий для всех вкладок и заходов
+    if (!LOCAL) try {   // (ДИАГНОСТИКА — как раньше)
+      let d = localStorage.getItem("ww_device");
+      if (!d) { d = v.id; localStorage.setItem("ww_device", d); }
+      v.id = d;
+    } catch (e) {}
     return v;
   };
   const saveVisit = (v) => { try { sessionStorage.setItem("ww_visit", JSON.stringify(v)); } catch (e) {} };
@@ -77,7 +83,7 @@
     // каждая смена языка — отдельное событие (в таблице каждый раз «Сменил язык 🔴» на 3 секунды)
     post(Object.assign({ type: "visit", event: "language_view", visitId: loadVisit().id }, context()));
     // через 3 секунды красный «Сменил язык» в таблице сменится на «Смотрит сайт 🔵»
-    // (сигнал отправляем дважды: первый мог прийти раньше, чем красный шар отстоял свои 3 секунды)
+    // (сигнал дважды: первый мог прийти раньше, чем красный шар отстоял свои 3 секунды)
     [3300, 7000].forEach((ms) => setTimeout(() => { if (!document.hidden) post(Object.assign({ type: "visit", event: "heartbeat", visitId: loadVisit().id, viewing: introFinished() }, context())); }, ms));
   });
 
@@ -125,10 +131,14 @@
 
   /* ---------- «Я ещё на сайте»: пока вкладка открыта и видна — сигнал раз в минуту (в таблице у строки горит шар) ----------
      (ДИАГНОСТИКА: в таблице «Смотрит сайт 🔵»; сколько смотрел — показывается в конце, в «Покинул сайт – 20:59 00:55») */
+  const beat = () => post(Object.assign({ type: "visit", event: "heartbeat", visitId: loadVisit().id, viewing: introFinished() }, context()));
   setInterval(() => {
     if (document.hidden) return;
-    post(Object.assign({ type: "visit", event: "heartbeat", visitId: loadVisit().id, viewing: introFinished() }, context()));
+    if (!document.hasFocus()) return;   // окно сайта не в фокусе (открыт пример в другом окне) — не «возвращаем» строку на главный сайт
+    beat();
   }, 60000);
+  // вернулись в окно сайта (пример был открыт в другом окне, вкладка при этом не скрывалась) — строка сразу возвращается в «Смотрит сайт 🔵»
+  addEventListener("focus", () => { if (!document.hidden) beat(); });
 
   /* ---------- «Покинул сайт»: закрыл вкладку, ушёл или свернул браузер ---------- */
   let lastLeft = 0;

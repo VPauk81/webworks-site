@@ -12,7 +12,10 @@
   const WW_VISIT = (() => {
     try {
       let v = JSON.parse(sessionStorage.getItem("ww_visit") || "null");
-      if (!v || !v.id) { v = { id: "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10), sent: {} }; sessionStorage.setItem("ww_visit", JSON.stringify(v)); }
+      if (!v || !v.id) v = { id: "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10), sent: {} };
+      // один посетитель (устройство) — одна строка в таблице: номер хранится в браузере и общий для всех вкладок и заходов
+      if (!/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) try { let d = localStorage.getItem("ww_device"); if (!d) { d = v.id; localStorage.setItem("ww_device", d); } v.id = d; } catch (e) {}
+      sessionStorage.setItem("ww_visit", JSON.stringify(v));
       return v.id;
     } catch (e) { return ""; }
   })();
@@ -2536,15 +2539,12 @@ ${message()}`);
     const trackDemo = (url) => {
       try {
         const m = String(url).match(/\/demos\/([a-z-]+)\//), demo = m ? m[1] : /netlify\.app/.test(url) ? "live" : "";
-        if (!demo || !/^(www\.)?webworks-studio\.com$|^vpauk81\.github\.io$/.test(location.hostname) || navigator.webdriver || /Headless|Lighthouse/i.test(navigator.userAgent)) return;
+        if (!demo || !/^(www\.)?webworks-studio\.com$|^vpauk81\.github\.io$|^(127\.0\.0\.1|localhost)$/.test(location.hostname) || navigator.webdriver || /Headless|Lighthouse/i.test(navigator.userAgent)) return;
         let v = null;
         try { v = JSON.parse(sessionStorage.getItem("ww_visit") || "null"); } catch (e) {}
-        if (!v || !v.id) v = { id: WW_VISIT || "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10), sent: {} };
-        v.sent = v.sent || {};
-        if (v.sent["demo:" + demo]) return;
-        v.sent["demo:" + demo] = 1;
-        try { sessionStorage.setItem("ww_visit", JSON.stringify(v)); } catch (e) {}
-        const data = { type: "visit", event: "demo_view", demo, visitId: v.id, siteLang: I18N.lang,
+        if (!v || !v.id || (WW_VISIT && v.id !== WW_VISIT)) v = { id: WW_VISIT || "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10), sent: {} };
+        // каждое открытие примера отправляется (в таблице это «Перешёл 💼»); в ячейке «Смотрели примеры» каждый пример по-прежнему один раз
+        const data = { type: "visit", event: "demo_view", demo, visitId: v.id, siteLang: I18N.lang, diagnostic: /^(127\.0\.0\.1|localhost)$/.test(location.hostname), site: "main",
           browserLang: navigator.language || "", referrer: document.referrer || "", pageUrl: location.href,
           utmSource: "", utmMedium: "", utmCampaign: "", timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "",
           screen: screen.width + "x" + screen.height, device: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "mobile" : "desktop",

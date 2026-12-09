@@ -434,7 +434,7 @@
   const REVIEW_SCRIPT = "https://script.google.com/macros/s/AKfycbxcdVTHhxzfBV_wGtIFaM089sVgyTaMsQl_28nspfn6khEd59jac_ONeplNrmmbtZFY8g/exec";
   async function sendReview(data) {
     if (!REVIEW_LIVE) return postJSON("/api/reviews", data);
-    const body = new URLSearchParams(); body.append("data", JSON.stringify(Object.assign({ type: "review" }, data)));
+    const body = new URLSearchParams(); body.append("data", JSON.stringify(Object.assign({ type: "review", visitId: WW_VISIT }, data)));
     const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 25000);
     let json;
     try {

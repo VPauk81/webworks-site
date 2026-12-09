@@ -62,42 +62,72 @@
     } catch (e) { /* статистика никогда не ломает сайт */ }
   };
   // каждое событие — один раз за визит (смена языка — один раз на каждый язык)
-  const send = (event, key = event) => {
+  const send = (event, key = event, extra) => {
     const v = loadVisit();
     if (v.sent[key]) return;
     v.sent[key] = 1;
     saveVisit(v);
-    post(Object.assign({ type: "visit", event, visitId: v.id }, context()));
+    post(Object.assign({ type: "visit", event, visitId: v.id }, context(), extra));
   };
 
   /* ---------- «Я здесь» и «Смена языка» ---------- */
-  send("pageview");
+  send("pageview", "pageview", { fresh: true });   // fresh: страницу открыли заново (не возврат во вкладку) — для ДИАГНОСТИКИ в таблице это новый вход
   document.addEventListener("langchange", (e) => {
     const l = (e.detail && e.detail.lang) || I18N.lang;
-    send("language_view", "language_view:" + l);
+    // каждая смена языка — отдельное событие (в таблице каждый раз «Сменил язык 🔴» на 3 секунды)
+    post(Object.assign({ type: "visit", event: "language_view", visitId: loadVisit().id }, context()));
+    // через 3 секунды красный «Сменил язык» в таблице сменится на «Смотрит сайт 🔵»
+    // (сигнал отправляем дважды: первый мог прийти раньше, чем красный шар отстоял свои 3 секунды)
+    [3300, 7000].forEach((ms) => setTimeout(() => { if (!document.hidden) post(Object.assign({ type: "visit", event: "heartbeat", visitId: loadVisit().id, viewing: introFinished() }, context())); }, ms));
   });
 
   /* ---------- форма заявки (js/inquiry.js): открыли → вводят данные → отправили ---------- */
+  // У каждого посетителя в своей строке таблицы и по кругу: открыли форму → начали писать → перестали (через 5 с без ввода) →
+  // снова «Смотрит сайт»; закрыли форму → «Смотрит сайт»; отправили заявку → «Отправили заявку»
+  const ping = (event) => post(Object.assign({ type: "visit", event, visitId: loadVisit().id }, context()));
   const form = document.getElementById("projectForm");
   if (form) {
-    const onForm = () => { if (form.classList.contains("is-open")) send("inquiry_form_opened"); };
+    let wasOpen = false;
+    const onForm = () => {
+      const open = form.classList.contains("is-open");
+      if (open && !wasOpen) ping("inquiry_form_opened");
+      if (!open && wasOpen) ping("inquiry_form_closed");
+      wasOpen = open;
+    };
     new MutationObserver(onForm).observe(form, { attributes: true, attributeFilter: ["class"] });
     onForm();
   }
-  ["inquiryName", "inquiryEmail", "inquiryPhoneNumber"].forEach((id) => {
+  let typing = false, idleTimer = 0;
+  ["inquiryName", "inquiryEmail", "inquiryPhoneNumber", "inquiryMessage"].forEach((id) => {
     const el = document.getElementById(id);
-    if (el) el.addEventListener("input", () => send("inquiry_started"), { once: true });
+    if (!el) return;
+    el.addEventListener("input", () => {
+      if (!typing) { typing = true; ping("inquiry_started"); }
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => { typing = false; ping("inquiry_idle"); }, 5000);
+    });
   });
   const status = document.getElementById("inquiryStatus");   // класс is-shown — только когда сервер подтвердил заявку
   if (status) {
-    new MutationObserver(() => { if (status.classList.contains("is-shown")) send("inquiry_sent"); })
-      .observe(status, { attributes: true, attributeFilter: ["class"] });
+    let wasShown = false;
+    new MutationObserver(() => {
+      const shown = status.classList.contains("is-shown");
+      if (shown && !wasShown) { clearTimeout(idleTimer); typing = false; ping("inquiry_sent"); }
+      wasShown = shown;
+    }).observe(status, { attributes: true, attributeFilter: ["class"] });
   }
 
-  /* ---------- «Я ещё на сайте»: пока вкладка открыта и видна — сигнал раз в минуту (в таблице у строки горит 🟢) ---------- */
+  /* ---------- «Сайт показан»: выбрали язык, заставка и приветствие прошли — в таблице «Я здесь» меняется на «Смотрит сайт 🔵» ---------- */
+  const introFinished = () => !document.getElementById("preloader") || document.body.classList.contains("intro-done");
+  const sendView = () => { if (introFinished() && !document.hidden) send("site_view"); };
+  new MutationObserver(sendView).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  sendView();
+
+  /* ---------- «Я ещё на сайте»: пока вкладка открыта и видна — сигнал раз в минуту (в таблице у строки горит шар) ----------
+     (ДИАГНОСТИКА: в таблице «Смотрит сайт 🔵»; сколько смотрел — показывается в конце, в «Покинул сайт – 20:59 00:55») */
   setInterval(() => {
     if (document.hidden) return;
-    post(Object.assign({ type: "visit", event: "heartbeat", visitId: loadVisit().id }, context()));
+    post(Object.assign({ type: "visit", event: "heartbeat", visitId: loadVisit().id, viewing: introFinished() }, context()));
   }, 60000);
 
   /* ---------- «Покинул сайт»: закрыл вкладку, ушёл или свернул браузер ---------- */
@@ -110,11 +140,12 @@
     post(Object.assign({ type: "visit", event: "site_left", visitId: v.id }, context()));
     // вернулся (обновил страницу, открыл вкладку снова) — в таблице снова «Я здесь», а не «Покинул сайт» последним
     delete v.sent.pageview;
+    delete v.sent.site_view;
     saveVisit(v);
   };
   // вкладку снова открыли, не перезагружая страницу (свернул и развернул браузер)
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) send("pageview"); });
-  addEventListener("pageshow", (e) => { if (e.persisted) send("pageview"); });   // возврат кнопкой «Назад»
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { send("pageview"); sendView(); } });
+  addEventListener("pageshow", (e) => { if (e.persisted) { send("pageview"); sendView(); } });   // возврат кнопкой «Назад»
   addEventListener("pagehide", left);
   document.addEventListener("visibilitychange", () => { if (document.hidden) left(); });
 })();

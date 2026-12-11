@@ -15,6 +15,19 @@
       "it": "Ho commissionato la realizzazione di un sito web su Arduino ed ESP32. Sono molto soddisfatto del risultato. Il sito ha un aspetto professionale, funziona in modo efficiente e soddisfa le mie aspettative. Lo consiglio!",
       "es": "Encargué la creación de un sitio web sobre Arduino y ESP32. Estoy muy contento con el resultado. El sitio web tiene un aspecto profesional, funciona sin problemas y cumple con mis expectativas. ¡Lo recomiendo!",
       "ru": "Я заказал создание веб-сайта, посвященного Arduino и ESP32. Я очень доволен результатом. Сайт выглядит профессионально, работает исправно и соответствует моим ожиданиям. Рекомендую!"
+    },
+    "reply": {
+      "text": "Dziękujemy za opinię!",
+      "date": "2026-12-11T17:08:41+00:00",
+      "lang": "en",
+      "tr": {
+        "pl": "Dziękujemy za opinię!",
+        "de": "Vielen Dank für Ihre Bewertung!",
+        "fr": "Merci pour votre avis !",
+        "it": "Grazie per il tuo feedback!",
+        "es": "¡Gracias por tu opinión!",
+        "ru": "Благодарим за отзыв!"
+      }
     }
   }
 ]

@@ -65,13 +65,21 @@
   }
 
   async function load() {
-    const [reviews, leads, invites, prices] = await Promise.all([
-      api("GET", "/api/admin/reviews"), api("GET", "/api/admin/leads"),
-      api("GET", "/api/admin/invites"), api("GET", "/api/admin/prices")]);
+    // сначала отзывы: при этом кабинет забирает новые отзывы из таблицы и отмечает приглашения использованными
+    const reviews = await api("GET", "/api/admin/reviews");
+    const [leads, invites, prices] = await Promise.all([
+      api("GET", "/api/admin/leads"), api("GET", "/api/admin/invites"), api("GET", "/api/admin/prices")]);
     data = { reviews, leads, invites, prices };
     $("#login").hidden = true; $("#panel").hidden = false; $("#logout").hidden = false;
     render();
   }
+
+  // раз в 30 секунд, пока вкладка открыта, подтягиваем новые отзывы и обновляем статусы приглашений
+  setInterval(() => {
+    if (document.hidden || $("#panel").hidden || tab === "prices") return;
+    if (document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
+    load().catch(() => {});
+  }, 30000);
 
   function logout(msg = "") {
     token = "";
@@ -151,7 +159,7 @@
         <div class="admin__meta">
           <span>${inv.used ? (data.reviews.some(r => r.id === inv.reviewId && r.status === "approved")
             ? `<span class="badge badge--ok">✅ Опубликован ✓</span>`
-            : `<span class="badge badge--ok">✓ Отзыв получен ${esc(fmt(inv.usedDate))}${data.reviews.some(r => r.id === inv.reviewId) ? " — ждёт публикации" : ""}</span>`) : `<span class="badge badge--wait">⏳ Ждёт отзыва</span>`}</span>
+            : `<span class="badge badge--ok">✅ Клиент оставил отзыв ${esc(fmt(inv.usedDate))}${data.reviews.some(r => r.id === inv.reviewId) ? " — ⏳ Отзыв на проверке" : ""}</span>`) : `<span class="badge badge--wait">⏳ Ждёт отзыва</span>`}</span>
           <span>создано ${esc(fmt(inv.created))}</span>
         </div>
         <h3>${esc(inv.name)}</h3>${inv.note ? `<small>${esc(inv.note)}</small>` : ""}

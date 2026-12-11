@@ -759,7 +759,7 @@ class Handler(SimpleHTTPRequestHandler):
                 if not key:
                     return self.send_json(400, {"error": "Нет ключа REVIEWS_KEY"})
                 lang = clean(d.get("lang"), 5)
-                link = "https://webworks-studio.com/" + (lang + "/" if re.fullmatch(r"[a-z]{2}", lang or "") and lang != "en" else "") + "?review=" + inv["token"]
+                link = "https://webworks-studio.com/" + (lang + "/" if re.fullmatch(r"[a-z]{2}", lang or "") and lang != "en" else "") + "?review=" + inv["token"] + "&n=" + urllib.parse.quote(inv["name"])
                 q = urllib.parse.urlencode({"action": "reviewmail", "key": key, "to": to, "link": link,
                                             "subject": clean(d.get("subject"), 150), "text": clean(d.get("text"), 800),
                                             "btn": clean(d.get("btn"), 60)})

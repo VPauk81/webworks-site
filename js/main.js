@@ -587,10 +587,7 @@
   (() => {
     const code = new URLSearchParams(location.search).get("review");
     if (!code || !/^[A-Za-z0-9_-]{10,40}$/.test(code)) return;
-    // на живом сайте приглашение проверить негде: просто запоминаем код, кабинет сверит его при получении отзыва
-    if (REVIEW_LIVE) { inviteToken = code; return; }
-    fetch(`/api/invite/${code}`, { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(inv => {
-      if (!inv) return;
+    const setup = inv => {
       inviteToken = code; inviteName = inv.name;
       const nameInput = reviewForm.querySelector("input[name=name]");
       if (nameInput && !nameInput.value) nameInput.value = inv.name;
@@ -601,7 +598,10 @@
       else new MutationObserver((_, mo) => {
         if (document.body.classList.contains("loaded")) { mo.disconnect(); setTimeout(open, 1400); }
       }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
-    }).catch(() => {});
+    };
+    // на живом сайте приглашение проверить негде: код запоминаем, имя берём из ссылки (&n=Имя), кабинет сверит код при получении отзыва
+    if (REVIEW_LIVE) { setup({ name: (new URLSearchParams(location.search).get("n") || "").slice(0, 60) }); return; }
+    fetch(`/api/invite/${code}`, { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(inv => { if (inv) setup(inv); }).catch(() => {});
   })();
   document.addEventListener("langchange", showHello);
 

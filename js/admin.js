@@ -92,7 +92,7 @@
     pl: { subject: "Zostaw opinię o WebWorks", btn: "Dodaj opinię", text: "Cześć {name}! Dziękujemy za wybór WebWorks. Będziemy wdzięczni za opinię o naszej pracy — zajmie to minutę." },
     it: { subject: "Lascia una recensione su WebWorks", btn: "Lascia una recensione", text: "Ciao {name}! Grazie per aver scelto WebWorks. Ci farebbe molto piacere una tua recensione sul nostro lavoro: ci vuole solo un minuto." }
   };
-  const inviteLink = inv => `${location.origin}/${INVITE_MSG[msgLang] && msgLang !== "en" ? msgLang + "/" : ""}?review=${inv.token}`;
+  const inviteLink = inv => `${location.origin}/${INVITE_MSG[msgLang] && msgLang !== "en" ? msgLang + "/" : ""}?review=${inv.token}&n=${encodeURIComponent(inv.name)}`;
   const inviteText = inv => (INVITE_MSG[msgLang] || INVITE_MSG.ru).replace("{name}", inv.name);
 
   /* ---------- Заявки клиентов ---------- */

@@ -26,7 +26,7 @@
   if (document.documentElement.style.visibility === "hidden") return;
 
   /* ---------- визит: один на вкладку, общий с портфолио ---------- */
-  const newId = () => "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  const newId = () => "V-" + Array.from({ length: 8 }, () => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random() * 32)]).join("");
   const loadVisit = () => {
     let v = null;
     try { v = JSON.parse(sessionStorage.getItem("ww_visit") || "null"); } catch (e) {}

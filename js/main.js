@@ -12,7 +12,7 @@
   const WW_VISIT = (() => {
     try {
       let v = JSON.parse(sessionStorage.getItem("ww_visit") || "null");
-      if (!v || !v.id) v = { id: "s" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10), sent: {} };
+      if (!v || !v.id) v = { id: "V-" + Array.from({ length: 8 }, () => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[Math.floor(Math.random() * 32)]).join(""), sent: {} };
       // один посетитель (устройство) — одна строка в таблице: номер хранится в браузере и общий для всех вкладок и заходов
       if (!/^(127\.0\.0\.1|localhost)$/.test(location.hostname)) try { let d = localStorage.getItem("ww_device"); if (!d) { d = v.id; localStorage.setItem("ww_device", d); } v.id = d; } catch (e) {}
       sessionStorage.setItem("ww_visit", JSON.stringify(v));

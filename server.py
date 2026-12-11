@@ -197,6 +197,11 @@ REVIEWS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxcdVTHhxzfBV_wGtI
 _import = {"time": 0.0, "msg": ""}
 
 
+def pretty_token():
+    """Код приглашения: WW-K7M2Q9X4 (без похожих знаков 0/O, 1/I)."""
+    return "WW-" + "".join(secrets.choice("ABCDEFGHJKLMNPQRSTUVWXYZ23456789") for _ in range(8))
+
+
 def reviews_key():
     """Ключ доступа к листу «Отзывы сайта»: переменная REVIEWS_KEY или data/reviews_key.txt (только на компьютере)."""
     k = os.environ.get("REVIEWS_KEY", "").strip()
@@ -733,7 +738,7 @@ class Handler(SimpleHTTPRequestHandler):
                 name = clean(d.get("name"), 60)
                 if not name:
                     return self.send_json(400, {"error": "Укажите имя клиента"})
-                inv = {"id": uuid.uuid4().hex[:12], "token": secrets.token_urlsafe(12), "name": name,
+                inv = {"id": uuid.uuid4().hex[:12], "token": pretty_token(), "name": name,
                        "note": clean(d.get("note"), 200), "created": now_iso(), "used": False}
                 with lock:
                     items = load("invites.json")
@@ -782,7 +787,7 @@ class Handler(SimpleHTTPRequestHandler):
                     save("invites.json", [x for x in load("invites.json") if x["id"] != m.group(1)])
                 return self.send_json(200, {"ok": True})
 
-            m = re.fullmatch(r"/api/admin/reviews/([a-f0-9]+)(?:/(approve|hide|reply))?", p)
+            m = re.fullmatch(r"/api/admin/reviews/([A-Za-z0-9-]+)(?:/(approve|hide|reply))?", p)
             if m:
                 rid, action = m.groups()
                 reply_text = clean((self.read_json() or {}).get("text"), 1000) if (method == "POST" and action == "reply") else ""

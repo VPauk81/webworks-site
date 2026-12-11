@@ -512,7 +512,7 @@
         ${reviewReplyHTML(r)}
         <div class="review__author">
           <span class="review__avatar" style="background:linear-gradient(135deg, ${c[0]}, ${c[1]})">${esc(initial)}</span>
-          <div><b>${esc(name)}</b>${r.role ? `<small>${esc(r.role)}</small>` : ""}${r.verified ? `<span class="review__verified">✓ ${esc(t("rev.verified"))}</span>` : ""}</div>
+          <div><b>${esc(name)}</b>${r.role ? `<small>${esc(r.role)}</small>` : ""}</div>
         </div>
       </article>`;
   };

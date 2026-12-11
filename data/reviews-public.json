@@ -1,36 +1,5 @@
 [
   {
-    "id": "R-0008",
-    "name": "Вячеслав",
-    "role": "",
-    "text": "Спасибо за проделанную работу.",
-    "rating": 4,
-    "date": "2026-12-11T18:43:26.447Z",
-    "verified": true,
-    "lang": "ru",
-    "tr": {
-      "en": "Thank you for your work",
-      "pl": "Dziękuję za wykonaną pracę.",
-      "de": "Vielen Dank für die erfolgreiche Arbeit bis hierhin.",
-      "fr": "Merci pour le travail accompli.",
-      "it": "Grazie per il lavoro svolto.",
-      "es": "Gracias por el trabajo realizado."
-    },
-    "reply": {
-      "text": "Взаимно. Обращайтесь",
-      "date": "2026-12-11T18:44:58+00:00",
-      "lang": "ru",
-      "tr": {
-        "en": "Likewise. Feel free to contact us.",
-        "pl": "Wzajemnie. Proszę o kontakt.",
-        "de": "Gleichfalls. Melden Sie sich gerne.",
-        "fr": "De même. N'hésitez pas à nous contacter.",
-        "it": "Altrettanto. Contattateci pure.",
-        "es": "Igualmente. No dudes en ponerte en contacto con nosotros."
-      }
-    }
-  },
-  {
     "id": "0dd84110f922",
     "name": "Marek K.",
     "role": "",

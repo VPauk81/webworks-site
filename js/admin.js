@@ -83,6 +83,15 @@
 
   const money = (v, cur) => v == null ? "—" : new Intl.NumberFormat("ru-RU", { style: "currency", currency: cur || "EUR", currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 }).format(v);
   // ссылка ведёт на страницу того же языка, что и текст письма: English — «/», остальные — «/pl/», «/de/» …
+  const MAIL_MSG = {
+    ru: { subject: "Оставьте отзыв о работе с WebWorks", btn: "Оставить отзыв", text: "Здравствуйте, {name}! Спасибо, что выбрали WebWorks. Будем очень благодарны, если вы оставите отзыв о нашей работе — это займёт минуту." },
+    en: { subject: "Please leave a review for WebWorks", btn: "Leave a review", text: "Hello {name}! Thank you for choosing WebWorks. We would be very grateful if you left a review of our work — it takes just a minute." },
+    de: { subject: "Bitte bewerten Sie WebWorks", btn: "Bewertung abgeben", text: "Hallo {name}! Danke, dass Sie sich für WebWorks entschieden haben. Wir freuen uns über Ihre Bewertung — das dauert nur eine Minute." },
+    fr: { subject: "Laissez un avis sur WebWorks", btn: "Laisser un avis", text: "Bonjour {name} ! Merci d'avoir choisi WebWorks. Nous serions ravis que vous laissiez un avis sur notre travail — cela prend une minute." },
+    es: { subject: "Deja una reseña sobre WebWorks", btn: "Dejar una reseña", text: "¡Hola {name}! Gracias por elegir WebWorks. Te agradeceremos mucho que dejes una reseña de nuestro trabajo: solo toma un minuto." },
+    pl: { subject: "Zostaw opinię o WebWorks", btn: "Dodaj opinię", text: "Cześć {name}! Dziękujemy za wybór WebWorks. Będziemy wdzięczni za opinię o naszej pracy — zajmie to minutę." },
+    it: { subject: "Lascia una recensione su WebWorks", btn: "Lascia una recensione", text: "Ciao {name}! Grazie per aver scelto WebWorks. Ci farebbe molto piacere una tua recensione sul nostro lavoro: ci vuole solo un minuto." }
+  };
   const inviteLink = inv => `${location.origin}/${INVITE_MSG[msgLang] && msgLang !== "en" ? msgLang + "/" : ""}?review=${inv.token}`;
   const inviteText = inv => (INVITE_MSG[msgLang] || INVITE_MSG.ru).replace("{name}", inv.name);
 
@@ -148,6 +157,11 @@
         <h3>${esc(inv.name)}</h3>${inv.note ? `<small>${esc(inv.note)}</small>` : ""}
         ${inv.used ? "" : `
         <div class="link"><input readonly value="${esc(link)}"></div>
+        <div class="admin__actions" style="margin-bottom:10px">
+          <input class="mailto" data-id="${esc(inv.id)}" type="email" placeholder="Email клиента" value="${esc(inv.emailed || "")}" style="flex:1;min-width:180px;padding:8px 10px;border-radius:8px;border:1px solid var(--line,#ccd);background:transparent;color:inherit">
+          <button class="btn btn--primary btn--sm" type="button" data-act="mailinv" data-id="${esc(inv.id)}"><span>✉️ Отправить письмом</span></button>
+          ${inv.emailed ? `<small>✓ отправлено ${esc(inv.emailed)}, ${esc(fmt(inv.emailedDate))}</small>` : ""}
+        </div>
         <div class="admin__actions">
           <a class="share share--wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(full)}">WhatsApp</a>
           <a class="share share--tg" target="_blank" rel="noopener" href="https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(text)}">Telegram</a>
@@ -305,7 +319,18 @@
       if (act === "delete") { if (!confirm("Удалить отзыв навсегда?")) return; await api("DELETE", `/api/admin/reviews/${id}`); }
       if (act === "dellead") await api("DELETE", `/api/admin/leads/${id}`);
       if (act === "clearleads") { if (!confirm("Удалить все заявки из списка?")) return; await api("DELETE", "/api/admin/leads"); }
-      if (act === "delinv") { if (!confirm("Удалить приглашение? Ссылка перестанет работать.")) return; await api("DELETE", `/api/admin/invites/${id}`); }
+      if (act === "mailinv") {
+        const to = ($(`.mailto[data-id="${id}"]`).value || "").trim();
+        if (!to) return alert("Введите email клиента");
+        const inv = data.invites.find(x => x.id === id);
+        const M = MAIL_MSG[msgLang] || MAIL_MSG.ru;
+        b.disabled = true;
+        try {
+          await api("POST", `/api/admin/invites/${id}/email`, { to, lang: msgLang, subject: M.subject,
+            text: M.text.replace("{name}", inv.name), btn: M.btn });
+          alert("Письмо отправлено: " + to);
+        } finally { b.disabled = false; }
+      } else if (act === "delinv") { if (!confirm("Удалить приглашение? Ссылка перестанет работать.")) return; await api("DELETE", `/api/admin/invites/${id}`); }
       await load();
     } catch (err) { if (err.message !== "401") alert(err.message); }
   });

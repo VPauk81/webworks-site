@@ -740,6 +740,42 @@ class Handler(SimpleHTTPRequestHandler):
                     items.append(inv)
                     save("invites.json", items)
                 return self.send_json(201, inv)
+            m = re.fullmatch(r"/api/admin/invites/([a-f0-9]+)/email", p)
+            if m and method == "POST":
+                # письмо клиенту с приглашением оставить отзыв: отправляет Apps Script (почта владельца + логотип)
+                d = self.read_json() or {}
+                inv = next((x for x in load("invites.json") if x["id"] == m.group(1)), None)
+                if not inv or inv.get("used"):
+                    return self.send_json(404, {"error": "Приглашение не найдено или уже использовано"})
+                to = clean(d.get("to"), 120)
+                if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", to):
+                    return self.send_json(400, {"error": "Укажите правильный email клиента"})
+                key = reviews_key()
+                if not key:
+                    return self.send_json(400, {"error": "Нет ключа REVIEWS_KEY"})
+                lang = clean(d.get("lang"), 5)
+                link = "https://webworks-studio.com/" + (lang + "/" if re.fullmatch(r"[a-z]{2}", lang or "") and lang != "en" else "") + "?review=" + inv["token"]
+                q = urllib.parse.urlencode({"action": "reviewmail", "key": key, "to": to, "link": link,
+                                            "subject": clean(d.get("subject"), 150), "text": clean(d.get("text"), 800),
+                                            "btn": clean(d.get("btn"), 60)})
+                try:
+                    with urllib.request.urlopen(REVIEWS_SCRIPT_URL + "?" + q, timeout=40) as r:
+                        res = json.loads(r.read().decode("utf-8"))
+                except Exception:
+                    return self.send_json(502, {"error": "Таблица недоступна — письмо не отправлено"})
+                if res.get("status") != "ok":
+                    msgs = {"bad_email": "Некорректный email", "quota": "Дневной лимит почты исчерпан",
+                            "unavailable": "Неверный ключ REVIEWS_KEY", "send_failed": "Почта не отправилась",
+                            "bad_link": "Недопустимая ссылка"}
+                    return self.send_json(502, {"error": msgs.get(res.get("message"), "Письмо не отправлено — вставьте новую версию Web_Code.gs в Apps Script")})
+                with lock:
+                    items = load("invites.json")
+                    for x in items:
+                        if x["id"] == inv["id"]:
+                            x["emailed"] = to
+                            x["emailedDate"] = now_iso()
+                    save("invites.json", items)
+                return self.send_json(200, {"ok": True})
             m = re.fullmatch(r"/api/admin/invites/([a-f0-9]+)", p)
             if m and method == "DELETE":
                 with lock:

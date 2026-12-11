@@ -516,6 +516,9 @@ def site_values(site, D, lang, t, tp):
                     f'<button type="button" class="review__orig" data-show-orig>{esc(t("rev.orig"))}</button>') if tr else f'<p class="review__text">{esc(r["text"])}</p>'
             role = f'<small>{esc(r["role"])}</small>' if r.get("role") else ""
             ver = f'<span class="review__verified">✓ {esc(t("rev.verified"))}</span>' if r.get("verified") else ""
+            rp = r.get("reply") or {}
+            rp_text = (rp.get("tr", {}).get(lang) if rp.get("lang") and rp.get("lang") != lang else "") or rp.get("text", "")
+            reply = (f'<div class="review__reply"><b>{esc(t("rev.reply"))}</b><p>{esc(rp_text)}</p></div>\n        ' if rp_text else "")
             items.append(f'''
       <article class="review reveal">
         <div class="review__top">
@@ -523,7 +526,7 @@ def site_values(site, D, lang, t, tp):
           <span class="review__date">{esc(month_year(lang, r.get("date")))}</span>
         </div>
         {text}
-        <div class="review__author">
+        {reply}<div class="review__author">
           <span class="review__avatar" style="background:linear-gradient(135deg, {c[0]}, {c[1]})">{esc((name.strip()[:1] or "?").upper())}</span>
           <div><b>{esc(name)}</b>{role}{ver}</div>
         </div>

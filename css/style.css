@@ -2467,6 +2467,9 @@ html.light .calc__cost-sum b { background: linear-gradient(90deg, #1b1340, #4a7a
 }
 
 /* перевод отзыва: кнопка «Оригинал» */
+.review__reply { margin: -10px 0 22px; padding: 12px 16px; border-radius: 14px; background: rgba(124,92,255,.10); border-left: 3px solid var(--accent, #7c5cff); font-size: 15px; }
+.review__reply b { display: block; margin-bottom: 4px; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.review__reply p { margin: 0; white-space: pre-line; overflow-wrap: anywhere; }
 .review__orig { align-self: flex-start; margin: -6px 0 14px; padding: 0; font-size: 12px; color: var(--muted); text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
 .review__orig::before { content: "🌐 "; text-decoration: none; }
 @media (hover: hover) { .review__orig:hover { color: var(--accent); } }

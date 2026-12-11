@@ -220,6 +220,12 @@
         <div class="admin__meta"><span class="stars">${stars(r.rating)} ${r.verified ? `&nbsp;<span class="badge badge--ok">✓ по приглашению</span>` : ""}</span><span>${esc(fmt(r.date))}</span></div>
         <h3>${esc(r.name)}</h3>${r.role ? `<small>${esc(r.role)}</small>` : ""}
         <p>${esc(r.text)}</p>
+        <div class="admin__reply">
+          <label for="rp-${esc(r.id)}">${r.reply && r.reply.text ? "Ваш ответ клиенту" : "Ответить клиенту"}</label>
+          <textarea id="rp-${esc(r.id)}" data-reply="${esc(r.id)}" maxlength="1000" placeholder="Спасибо за отзыв! …">${esc((r.reply && r.reply.text) || "")}</textarea>
+          <small>Ответ показывается на сайте под отзывом (на всех языках сайта, переводится автоматически)${r.status === "approved" ? "" : " — когда отзыв будет опубликован"}. Пустое поле — убрать ответ.</small>
+          <button class="btn btn--ghost btn--sm" data-act="reply" data-id="${esc(r.id)}"><span>${r.reply && r.reply.text ? "Сохранить ответ" : "Отправить ответ"}</span></button>
+        </div>
         <div class="admin__actions">
           ${r.status === "pending"
             ? `<button class="btn btn--primary btn--sm" data-act="approve" data-id="${esc(r.id)}"><span>Опубликовать</span></button>`
@@ -289,6 +295,10 @@
         if (!confirm("Вернуть стандартные цены и курс? (сохранятся после нажатия «Сохранить цены»)")) return;
         data.prices = { ...JSON.parse(JSON.stringify(DEFAULTS)), updated: data.prices.updated, liveRates: data.prices.liveRates };
         render(); return;
+      }
+      if (act === "reply") {
+        const box = document.querySelector(`textarea[data-reply="${id}"]`);
+        await api("POST", `/api/admin/reviews/${id}/reply`, { text: box ? box.value : "" });
       }
       if (act === "approve") await api("POST", `/api/admin/reviews/${id}/approve`);
       if (act === "hide") await api("POST", `/api/admin/reviews/${id}/hide`);

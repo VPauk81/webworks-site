@@ -114,6 +114,13 @@ def public_review(r):
         out["lang"] = r["lang"]
     if r.get("tr"):
         out["tr"] = {k: v for k, v in r["tr"].items() if k in SITE_LANGS}
+    rp = r.get("reply")
+    if rp and rp.get("text"):                       # ответ владельца клиенту: показывается на сайте под отзывом
+        out["reply"] = {"text": rp["text"], "date": rp.get("date", "")}
+        if rp.get("lang"):
+            out["reply"]["lang"] = rp["lang"]
+        if rp.get("tr"):
+            out["reply"]["tr"] = {k: v for k, v in rp["tr"].items() if k in SITE_LANGS}
     return out
 
 
@@ -160,6 +167,28 @@ def ensure_translations():
             if cur and cur["text"] == r["text"]:
                 cur["lang"] = src
                 cur["tr"] = tr
+                save("reviews.json", items)
+    # ответы владельца — тоже на все языки сайта
+    with lock:
+        todo_r = [(x["id"], x["reply"]["text"]) for x in load("reviews.json")
+                  if x.get("status") == "approved" and (x.get("reply") or {}).get("text")
+                  and (x["reply"].get("tr") or {}).get("_src") != x["reply"]["text"]]
+    for rid, rtext in todo_r:
+        src = guess_lang(rtext, "ru")
+        tr = {"_src": rtext}
+        try:
+            for dst in SITE_LANGS:
+                if dst != src:
+                    tr[dst] = translate_text(rtext, src, dst)
+        except Exception as e:  # noqa: BLE001
+            print("Перевод ответа не удался:", e)
+            continue
+        with lock:
+            items = load("reviews.json")
+            cur = next((x for x in items if x["id"] == rid), None)
+            if cur and (cur.get("reply") or {}).get("text") == rtext:
+                cur["reply"]["lang"] = src
+                cur["reply"]["tr"] = tr
                 save("reviews.json", items)
 
 
@@ -717,15 +746,24 @@ class Handler(SimpleHTTPRequestHandler):
                     save("invites.json", [x for x in load("invites.json") if x["id"] != m.group(1)])
                 return self.send_json(200, {"ok": True})
 
-            m = re.fullmatch(r"/api/admin/reviews/([a-f0-9]+)(?:/(approve|hide))?", p)
+            m = re.fullmatch(r"/api/admin/reviews/([a-f0-9]+)(?:/(approve|hide|reply))?", p)
             if m:
                 rid, action = m.groups()
+                reply_text = clean((self.read_json() or {}).get("text"), 1000) if (method == "POST" and action == "reply") else ""
                 with lock:
                     items = load("reviews.json")
                     found = next((r for r in items if r["id"] == rid), None)
                     if not found:
                         return self.send_json(404, {"error": "Отзыв не найден"})
-                    if method == "POST" and action in ("approve", "hide"):
+                    if method == "POST" and action == "reply":
+                        # ответ клиенту на отзыв: пусто — ответ убирается. Виден на сайте под отзывом, когда отзыв опубликован
+                        if reply_text:
+                            if (found.get("reply") or {}).get("text") != reply_text:
+                                found["reply"] = {"text": reply_text,
+                                                  "date": now_iso()}
+                        else:
+                            found.pop("reply", None)
+                    elif method == "POST" and action in ("approve", "hide"):
                         found["status"] = "approved" if action == "approve" else "pending"
                         if found.get("source") == "site":
                             tell_sheet(rid, "publish" if action == "approve" else "pending")

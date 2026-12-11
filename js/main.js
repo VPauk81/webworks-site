@@ -490,6 +490,14 @@
   });
   const shownName = name => (I18N.lang !== "ru" && /[а-яёіїєґў]/i.test(name) ? latinName(name) : name);
 
+  // ответ владельца под отзывом: на языке сайта (перевод — автоматический, как у самих отзывов)
+  const reviewReplyHTML = r => {
+    const rp = r.reply;
+    if (!rp || !rp.text) return "";
+    const text = (rp.lang && rp.lang !== I18N.lang && rp.tr && rp.tr[I18N.lang]) || rp.text;
+    return `<div class="review__reply"><b>${esc(t("rev.reply"))}</b><p>${esc(text)}</p></div>`;
+  };
+
   const reviewCard = r => {
     const c = avatarColors[hash(r.name) % avatarColors.length];
     const name = shownName(r.name);
@@ -501,6 +509,7 @@
           <span class="review__date">${esc(fmtDate(r.date))}</span>
         </div>
         ${reviewTextHTML(r)}
+        ${reviewReplyHTML(r)}
         <div class="review__author">
           <span class="review__avatar" style="background:linear-gradient(135deg, ${c[0]}, ${c[1]})">${esc(initial)}</span>
           <div><b>${esc(name)}</b>${r.role ? `<small>${esc(r.role)}</small>` : ""}${r.verified ? `<span class="review__verified">✓ ${esc(t("rev.verified"))}</span>` : ""}</div>

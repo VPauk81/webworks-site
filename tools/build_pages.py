@@ -494,6 +494,13 @@ def site_values(site, D, lang, t, tp):
             f'\n          <div class="g3d__art">{art}<span class="g3d__badge{" live" if w.get("live") else ""}" data-badge>{esc(t("gal.live" if w.get("live") else "gal.demo"))}</span><span class="g3d__shine"></span><span class="g3d__flash"></span></div>'
             f'\n          <div class="g3d__info"><small data-cat>{esc(t("gal.c." + w["key"]))}</small><h3>{esc(w["name"])}</h3><a class="g3d__open" href="{esc(url)}" target="_blank" rel="noopener" draggable="false" data-open>{esc(t("gal.open"))}</a></div>'
             f'\n          <span class="g3d__dim"></span>\n        </div>\n      </article>')
+    # последняя карточка «Здесь может быть ваш сайт» (как yoursHtml в js/main.js)
+    cards.append(
+        f'\n      <article class="g3d__card g3d__card--yours" data-i="{len(site["works"])}" tabindex="0">'
+        f'\n        <div class="g3d__inner" style="--g1:#2a1a66;--g2:#b8ff5c">'
+        f'\n          <div class="g3d__art gy"><span class="gy-aurora" aria-hidden="true"></span><span class="gy-site" aria-hidden="true"><i></i><b class="gy-nav"></b><b class="gy-h1"></b><b class="gy-h2"></b><b class="gy-cta"></b><b class="gy-pic"></b><b class="gy-c1"></b><b class="gy-c2"></b><b class="gy-c3"></b></span><span class="gy-big" data-y="big">{esc(t("gal.y.name"))}</span><span class="g3d__badge" data-badge>{esc(t("gal.y.badge"))}</span><span class="g3d__shine"></span><span class="g3d__flash"></span></div>'
+        f'\n          <div class="g3d__info"><small data-cat>{esc(t("gal.y.cat"))}</small><h3 data-y="title">{esc(t("gal.y.title"))}</h3><a class="g3d__open" href="#contact" draggable="false" data-open-order>{esc(t("gal.y.go"))}</a></div>'
+        f'\n          <span class="g3d__dim"></span>\n        </div>\n      </article>')
     v["gallery"] = "".join(cards) + "\n          "
     # отзывы: как loadReviews()/reviewCard() в js/main.js — только опубликованные, ничего не придумываем
     revs = site["reviews"]

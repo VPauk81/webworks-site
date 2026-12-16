@@ -2516,3 +2516,66 @@ body .pf-cover__hint { font-size: 12px; }
   .ask__rail.on { display: block; position: absolute; right: 8px; width: 5px; border-radius: 5px; background: rgba(255,255,255,.12); pointer-events: none; z-index: 2; }
   .ask__rail i { display: block; width: 100%; border-radius: 5px; background: #b8ff5c; box-shadow: 0 0 8px rgba(184,255,92,.6); }
 }
+
+/* ---------- Лента примеров: карточка «Здесь может быть ваш сайт» (как в портфолио; размер — как у остальных) ---------- */
+.g3d__card--yours { isolation: isolate; }
+.g3d__card--yours::before {   /* радужная рамка */
+  content: ""; position: absolute; inset: -3px; z-index: -1; border-radius: 25px;
+  background: conic-gradient(from var(--gy-a, 0deg), #b8ff5c, #5cffc8, #7c5cff, #ff6bcb, #ffd166, #b8ff5c);
+}
+.g3d__card--yours.is-active::before { animation: gyRim 2.4s linear 2; }
+.g3d__card--yours.is-active::after {   /* «дышащее» сияние */
+  content: ""; position: absolute; inset: -48px; z-index: -2; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(124,92,255,.95) 45%, rgba(255,107,203,.55) 70%, transparent);
+  animation: gyHalo 2.2s ease-in-out infinite;
+}
+@property --gy-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes gyRim { to { --gy-a: 360deg; } }
+@keyframes gyHalo { 0%, 100% { opacity: .45; } 50% { opacity: .85; } }
+.g3d__card--yours .g3d__art.gy { container-type: inline-size; background: #f3efff; }
+.g3d__card--yours .g3d__art.gy::after { content: none; }
+.gy-aurora {
+  position: absolute; inset: -30%;
+  background: radial-gradient(circle at 25% 30%, #7c5cff 0, transparent 38%), radial-gradient(circle at 75% 35%, #ff6bcb 0, transparent 34%),
+              radial-gradient(circle at 55% 78%, #1fd6a8 0, transparent 36%);
+  animation: gyAurora 9s ease-in-out infinite alternate;
+}
+@keyframes gyAurora { 50% { transform: translate(7%, -5%) rotate(14deg) scale(1.08); } 100% { transform: translate(-6%, 6%) rotate(-10deg); } }
+.gy-site { position: absolute; left: 8%; right: 8%; top: 11%; bottom: -4%; border-radius: 12px 12px 0 0; background: rgba(255,255,255,.6); border: 1px solid rgba(124,58,237,.22); }
+.gy-site i { position: absolute; left: 3%; top: 3%; width: 2.4%; aspect-ratio: 1; border-radius: 50%; background: #ff6b6b; box-shadow: 14px 0 0 #ffd166, 28px 0 0 #5cffc8; }
+.gy-site b { position: absolute; border-radius: 6px; background: rgba(84,60,160,.16); }
+.gy-site .gy-nav { left: 5%; right: 5%; top: 12%; height: 5%; }
+.gy-site .gy-h1 { left: 5%; top: 24%; width: 46%; height: 9%; background: linear-gradient(90deg, #7c3aed, #ec4899); }
+.gy-site .gy-h2 { left: 5%; top: 36%; width: 34%; height: 5%; }
+.gy-site .gy-cta { left: 5%; top: 46%; width: 22%; height: 9%; border-radius: 100px; background: #b8ff5c; }
+.gy-site .gy-pic { right: 5%; top: 23%; width: 38%; height: 34%; background: linear-gradient(135deg, #ff6bcb, #7c5cff 55%, #5cffc8); }
+.gy-site .gy-c1, .gy-site .gy-c2, .gy-site .gy-c3 { top: 66%; width: 27%; height: 28%; }
+.gy-site .gy-c1 { left: 5%; } .gy-site .gy-c2 { left: 36.5%; } .gy-site .gy-c3 { right: 5%; }
+.gy-big {
+  position: absolute; z-index: 2; left: 50%; top: 54%; transform: translate(-50%, -50%); width: 84%; padding: 4cqw 3cqw; box-sizing: border-box;
+  text-align: center; font-weight: 800; font-size: clamp(17px, 7.4cqw, 26px); line-height: 1.22; border-radius: 16px;
+  color: #1d1640; background: rgba(255,255,255,.93); border: 1px solid rgba(124,58,237,.25);
+  box-shadow: 0 0 34px -6px rgba(124,92,255,.7), 0 18px 36px -18px rgba(40,20,90,.55);
+}
+.gy-w { display: inline-block; white-space: nowrap; }
+.gy-l { display: inline-block; }
+.gy-w:nth-child(5n+2) { color: #7c3aed; } .gy-w:nth-child(5n+3) { color: #047857; } .gy-w:nth-child(5n+4) { color: #be185d; } .gy-w:nth-child(5n) { color: #b45309; }
+/* появление: сайт «собирается», буквы влетают по одной */
+.g3d__card--yours.is-active .gy-site b { animation: gyIn .6s cubic-bezier(.2,1.4,.4,1) both; }
+.g3d__card--yours.is-active .gy-site .gy-nav { animation-delay: .15s; }
+.g3d__card--yours.is-active .gy-site .gy-h1 { animation-delay: .3s; }
+.g3d__card--yours.is-active .gy-site .gy-h2 { animation-delay: .42s; }
+.g3d__card--yours.is-active .gy-site .gy-cta { animation-delay: .54s; }
+.g3d__card--yours.is-active .gy-site .gy-pic { animation-delay: .66s; }
+.g3d__card--yours.is-active .gy-site .gy-c1 { animation-delay: .8s; }
+.g3d__card--yours.is-active .gy-site .gy-c2 { animation-delay: .92s; }
+.g3d__card--yours.is-active .gy-site .gy-c3 { animation-delay: 1.04s; }
+@keyframes gyIn { from { opacity: 0; transform: translateY(34px) scale(.6) rotate(-6deg); } }
+.g3d__card--yours.is-active .gy-big { animation: gyPlate .7s .25s cubic-bezier(.2,1.5,.4,1) both; }
+@keyframes gyPlate { from { opacity: 0; transform: translate(-50%, -50%) scale(.4) rotate(-7deg); } }
+.g3d__card--yours.is-active .gy-l { animation: gyFly .75s cubic-bezier(.2,1.7,.4,1) both, gyHue 1.8s linear 1; animation-delay: calc(var(--i) * .045s + .45s), calc(var(--i) * .09s + 1.9s); }
+@keyframes gyFly { from { opacity: 0; transform: translateY(-46px) scale(2.6) rotate(-38deg); } }
+@keyframes gyHue { 20% { color: #65a30d; } 40% { color: #0d9488; } 60% { color: #7c3aed; } 80% { color: #db2777; } }
+.g3d__card--yours .g3d__info h3 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gal-fx { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 200; }
+@media (prefers-reduced-motion: reduce) { .gal-fx { display: none; } .g3d__card--yours::before, .g3d__card--yours::after, .g3d__card--yours .gy-l { animation: none !important; } }

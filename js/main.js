@@ -2527,7 +2527,20 @@ ${message()}`);
       </svg>`
     };
 
-    stage.innerHTML = P.map((p, i) => `
+    // последняя карточка ленты — «Здесь может быть ваш сайт» (как в портфолио): открывает форму заявки.
+    // В P не входит: это не работа (tools/build_pages.py добавляет её в HTML так же)
+    const YOURS = { key: "yours", name: "", yours: true, g: ["#2a1a66", "#b8ff5c"] };
+    const CARDS = [...P, YOURS];
+    const yoursHtml = (i) => `
+      <article class="g3d__card g3d__card--yours" data-i="${i}" tabindex="0">
+        <div class="g3d__inner" style="--g1:${YOURS.g[0]};--g2:${YOURS.g[1]}">
+          <div class="g3d__art gy"><span class="gy-aurora" aria-hidden="true"></span><span class="gy-site" aria-hidden="true"><i></i><b class="gy-nav"></b><b class="gy-h1"></b><b class="gy-h2"></b><b class="gy-cta"></b><b class="gy-pic"></b><b class="gy-c1"></b><b class="gy-c2"></b><b class="gy-c3"></b></span><span class="gy-big" data-y="big"></span><span class="g3d__badge" data-badge></span><span class="g3d__shine"></span><span class="g3d__flash"></span></div>
+          <div class="g3d__info"><small data-cat></small><h3 data-y="title"></h3><a class="g3d__open" href="#contact" draggable="false" data-open-order></a></div>
+          <span class="g3d__dim"></span>
+        </div>
+      </article>`;
+
+    stage.innerHTML = CARDS.map((p, i) => p.yours ? yoursHtml(i) : `
       <article class="g3d__card" data-i="${i}" tabindex="0">
         <div class="g3d__inner" style="--g1:${p.g[0]};--g2:${p.g[1]}">
           <div class="g3d__art">
@@ -2539,8 +2552,8 @@ ${message()}`);
         </div>
       </article>`).join("");
     const cards = $$(".g3d__card", stage), dims = cards.map(c => c.querySelector(".g3d__dim")), dots = $("#g3dDots");
-    dots.innerHTML = P.map((p, i) => `<button type="button" data-dot="${i}" aria-label="${esc(p.name)}"></button>`).join("");
-    const n = P.length;
+    dots.innerHTML = CARDS.map((p, i) => `<button type="button" data-dot="${i}" aria-label="${esc(p.name || t("gal.y.name"))}"></button>`).join("");
+    const n = CARDS.length;
     let idx = 0, pos = 0, target = 0, vel = 0, raf = 0, drag = null, swiped = false;
 
     // статистика: какой пример открыли — в таблицу WEBWORKS (лист Visits, столбец «Смотрели примеры»).
@@ -2571,6 +2584,15 @@ ${message()}`);
       return p.url + (p.url.includes("?") ? "&" : "?") + "lang=" + l + "&from=site";
     };
     const texts = () => cards.forEach((c, i) => {
+      if (CARDS[i].yours) {
+        c.querySelector("[data-cat]").textContent = t("gal.y.cat");
+        c.querySelector("[data-badge]").textContent = t("gal.y.badge");
+        c.querySelector('[data-y="big"]').textContent = t("gal.y.name");
+        c.querySelector('[data-y="title"]').textContent = t("gal.y.title");
+        c.querySelector("[data-open-order]").textContent = t("gal.y.go");
+        dots.children[i].setAttribute("aria-label", t("gal.y.name"));
+        return;
+      }
       c.querySelector("[data-cat]").textContent = t("gal.c." + P[i].key);
       c.querySelector("[data-badge]").textContent = P[i].live ? t("gal.live") : t("gal.demo");
       const a = c.querySelector("[data-open]");
@@ -2609,6 +2631,8 @@ ${message()}`);
       idx = ni;
       cards.forEach((c, i) => { c.classList.toggle("is-active", i === idx); if (i !== idx) resetTilt(c); });
       $$("button", dots).forEach((d, i) => d.classList.toggle("active", i === idx));
+      // эффекты карточки «ваш сайт» — js/gallery-yours.js
+      stage.parentElement.dispatchEvent(new CustomEvent("gal:change", { detail: { yours: !!CARDS[idx].yours } }));
       const art = cards[idx].querySelector(".g3d__art");
       art.classList.remove("flash"); void art.offsetWidth; art.classList.add("flash");
     };
@@ -2626,7 +2650,10 @@ ${message()}`);
       if (!raf) raf = requestAnimationFrame(tick);
     };
     const go = (i) => { target = Math.round(target) + wrap(i - mod(Math.round(target))); setActive(); kick(); };
-    const openActive = () => { trackDemo(P[idx].url); window.open(urlFor(P[idx]), "_blank", "noopener"); };
+    const openActive = () => {
+      if (CARDS[idx].yours) { cards[idx].querySelector("[data-open-order]").click(); return; }   // форма заявки
+      trackDemo(P[idx].url); window.open(urlFor(P[idx]), "_blank", "noopener");
+    };
 
     $("#g3dPrev").addEventListener("click", () => go(idx - 1));
     $("#g3dNext").addEventListener("click", () => go(idx + 1));
@@ -2686,7 +2713,7 @@ ${message()}`);
       if (!c) return;
       const i = Number(c.dataset.i);
       if (i !== idx) { e.preventDefault(); go(i); }
-      else if (!e.target.closest("[data-open]")) openActive();
+      else if (!e.target.closest("[data-open], [data-open-order]")) openActive();
     });
     stage.addEventListener("keydown", e => {
       if (e.key === "ArrowLeft") { e.preventDefault(); go(idx - 1); }
@@ -2711,7 +2738,10 @@ ${message()}`);
 
     // автопрокрутка, пока галерея видна и не под курсором
     let timer = 0, visible = false, hover = false;
-    function sync() { clearInterval(timer); if (visible && !hover && !reduceMotion) timer = setInterval(() => { if (!drag) go(idx + 1); }, 4600); }
+    function sync() {                  // карточка «ваш сайт» стоит дольше — чтобы успели прочитать
+      clearTimeout(timer);
+      if (visible && !hover && !reduceMotion) timer = setTimeout(() => { if (!drag) go(idx + 1); sync(); }, CARDS[idx].yours ? 8000 : 4600);
+    }
     stage.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { hover = true; sync(); } });
     stage.addEventListener("pointerleave", () => { hover = false; sync(); });
     new IntersectionObserver(([en]) => { visible = en.isIntersecting; sync(); }, { threshold: .3 }).observe(stage);

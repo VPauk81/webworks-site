@@ -64,7 +64,7 @@ window.I18N = (() => {
 
       "cta.title": 'Нужен сайт?<br><span class="accent">Давайте обсудим</span>',
       "cta.lead": "Хотите заказать сайт? Нужно найти разработчика сайтов для бизнеса или заказать разработку сайта для компании в Европе? Я — разработчик сайтов: напишите, где вам удобно — отвечу в течение дня.",
-      "ct.chat": "написать в чат", "ct.mail": "Почта", "ct.mailSub": "выбрать, как отправить",
+      "ct.chat": "написать в чат", "ct.tgChannel": "Telegram-канал", "ct.mail": "Почта", "ct.mailSub": "выбрать, как отправить",
       "cta.alt": `или <a ${PF_FORM}>заполните форму заявки</a>`,
       "footer.privacy": "Политика конфиденциальности","footer.top": "Наверх ↑",
       "mail.title": "Как отправить письмо?",
@@ -135,7 +135,7 @@ window.I18N = (() => {
 
       "cta.title": 'Need a website?<br><span class="accent">Let\'s talk</span>',
       "cta.lead": "Want to hire a freelance website developer in Europe? Need website design and development for small companies, or website development services? Message me wherever is convenient — I'll reply within a day.",
-      "ct.chat": "send a message", "ct.mail": "Email", "ct.mailSub": "choose how to send",
+      "ct.chat": "send a message", "ct.tgChannel": "Telegram channel", "ct.mail": "Email", "ct.mailSub": "choose how to send",
       "cta.alt": `or <a ${PF_FORM}>fill in the request form</a>`,
       "footer.privacy": "Privacy policy","footer.top": "Back to top ↑",
       "mail.title": "How to send the email?",
@@ -206,7 +206,7 @@ window.I18N = (() => {
 
       "cta.title": 'Potrzebujesz strony?<br><span class="accent">Porozmawiajmy</span>',
       "cta.lead": "Potrzebujesz nowoczesnej strony? Zamówienie strony internetowej dla małej firmy lub wykonanie nowoczesnej strony internetowej na zamówienie — napisz tam, gdzie ci wygodnie, odpowiem w ciągu dnia.",
-      "ct.chat": "napisz na czacie", "ct.mail": "E-mail", "ct.mailSub": "wybierz sposób wysyłki",
+      "ct.chat": "napisz na czacie", "ct.tgChannel": "Kanał na Telegramie", "ct.mail": "E-mail", "ct.mailSub": "wybierz sposób wysyłki",
       "cta.alt": `lub <a ${PF_FORM}>wypełnij formularz zgłoszenia</a>`,
       "footer.privacy": "Polityka prywatności","footer.top": "Do góry ↑",
       "mail.title": "Jak wysłać wiadomość?",
@@ -277,7 +277,7 @@ window.I18N = (() => {
 
       "cta.title": 'Brauchen Sie eine Website?<br><span class="accent">Lassen Sie uns reden</span>',
       "cta.lead": "Einen professionellen Webentwickler beauftragen? Website erstellen lassen für Selbstständige und Firmen: Schreiben Sie mir, wo es Ihnen passt — ich antworte innerhalb eines Tages.",
-      "ct.chat": "Nachricht schreiben", "ct.mail": "E-Mail", "ct.mailSub": "Versandart wählen",
+      "ct.chat": "Nachricht schreiben", "ct.tgChannel": "Telegram-Kanal", "ct.mail": "E-Mail", "ct.mailSub": "Versandart wählen",
       "cta.alt": `oder <a ${PF_FORM}>füllen Sie das Anfrageformular aus</a>`,
       "footer.privacy": "Datenschutz","footer.top": "Nach oben ↑",
       "mail.title": "Wie möchten Sie die E-Mail senden?",
@@ -348,7 +348,7 @@ window.I18N = (() => {
 
       "cta.title": 'Besoin d\'un site ?<br><span class="accent">Parlons-en</span>',
       "cta.lead": "Faire créer un site internet professionnel ? Trouver un développeur web pour mon entreprise ? Écrivez-moi où vous préférez — je réponds dans la journée.",
-      "ct.chat": "envoyer un message", "ct.mail": "E-mail", "ct.mailSub": "choisir comment envoyer",
+      "ct.chat": "envoyer un message", "ct.tgChannel": "Canal Telegram", "ct.mail": "E-mail", "ct.mailSub": "choisir comment envoyer",
       "cta.alt": `ou <a ${PF_FORM}>remplissez le formulaire de demande</a>`,
       "footer.privacy": "Politique de confidentialité","footer.top": "Haut de page ↑",
       "mail.title": "Comment envoyer l'e-mail ?",
@@ -419,7 +419,7 @@ window.I18N = (() => {
 
       "cta.title": 'Ti serve un sito?<br><span class="accent">Parliamone</span>',
       "cta.lead": "Trovare uno sviluppatore web per la mia azienda? Progettazione e sviluppo di siti internet su misura: scrivimi dove preferisci — rispondo entro un giorno.",
-      "ct.chat": "scrivi in chat", "ct.mail": "Email", "ct.mailSub": "scegli come inviare",
+      "ct.chat": "scrivi in chat", "ct.tgChannel": "Canale Telegram", "ct.mail": "Email", "ct.mailSub": "scegli come inviare",
       "cta.alt": `oppure <a ${PF_FORM}>compila il modulo di richiesta</a>`,
       "footer.privacy": "Informativa sulla privacy","footer.top": "Torna su ↑",
       "mail.title": "Come inviare l'email?",
@@ -490,7 +490,7 @@ window.I18N = (() => {
 
       "cta.title": '¿Necesitas una web?<br><span class="accent">Hablemos</span>',
       "cta.lead": "¿Necesitas crear página web? Contratar desarrollador web para mi empresa y empezar hoy: escríbeme donde te resulte cómodo — respondo en un día.",
-      "ct.chat": "escribir al chat", "ct.mail": "Correo", "ct.mailSub": "elegir cómo enviar",
+      "ct.chat": "escribir al chat", "ct.tgChannel": "Canal de Telegram", "ct.mail": "Correo", "ct.mailSub": "elegir cómo enviar",
       "cta.alt": `o <a ${PF_FORM}>rellena el formulario de solicitud</a>`,
       "footer.privacy": "Política de privacidad","footer.top": "Arriba ↑",
       "mail.title": "¿Cómo enviar el correo?",

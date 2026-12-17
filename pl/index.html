@@ -741,6 +741,14 @@
           <span class="module-desc-counter" id="inquiryMessageCounter" aria-live="polite"></span>
         </div>
 
+        <div class="order-field" id="inquiryFilesField">
+          <label for="inquiryFiles" data-i18n="inquiry_label_files">Zdjęcia lub wideo (opcjonalnie)</label>
+          <input type="file" id="inquiryFiles" class="inquiry-files__input" multiple accept="image/*,video/*,.zip,.rar,.7z,application/zip">
+          <button type="button" class="inquiry-files__btn" id="inquiryFilesBtn"><span aria-hidden="true">📎</span> <span data-i18n="inquiry_files_btn">Dołącz pliki</span></button>
+          <span class="module-desc-counter desc-counter-warning" data-i18n="inquiry_files_hint">Zdjęcia, krótkie wideo lub archiwum ZIP — do 6 plików, łącznie do 15 MB.</span>
+          <ul class="inquiry-files__list" id="inquiryFilesList"></ul>
+        </div>
+
         <label class="inquiry-consent" id="inquiryConsentField">
           <input type="checkbox" id="inquiryConsent">
           <span class="inquiry-consent__box" aria-hidden="true"></span>
@@ -802,7 +810,7 @@
 
 
   <!-- Цены — отдельное окно -->
-  <div class="modal" id="priceModal" aria-hidden="true" data-fx-pln="4.4595" data-fx-date="2026-12-15">
+  <div class="modal" id="priceModal" aria-hidden="true" data-fx-pln="4.4504" data-fx-date="2026-12-17">
     <div class="modal__backdrop" data-close></div>
     <div class="modal__dialog modal__dialog--price" role="dialog" aria-modal="true" aria-labelledby="priceTitle">
       <button class="modal__close" data-close aria-label="Zamknij" data-i18n-aria="aria.close">✕</button>
@@ -820,7 +828,7 @@
           <ul class="price__lines" id="priceLines"></ul>
         </div>
         <span class="calc__label" data-i18n="pr.list">Ceny od</span>
-        <div class="price__list" id="priceList"><ul><li><span>🚀 Landing page</span><b>od 1100 zł</b></li><li><span>💼 Strona dla małej firmy</span><b>od 2250 zł</b></li><li><span>🏢 Strona firmowa</span><b>od 4450 zł</b></li><li><span>🛒 Sklep internetowy</span><b>od 7150 zł</b></li><li><span>🧮 Kalkulator / konfigurator</span><b>od 3100 zł</b></li></ul><ul><li><span>Dodatkowa strona</span><b>+200 zł</b></li><li><span>Dodatkowy język</span><b>+450 zł</b></li><li><span>Formularz + powiadomienia</span><b>+350 zł</b></li><li><span>Kalkulator online</span><b>+1100 zł</b></li><li><span>Google Sheets</span><b>+650 zł</b></li><li><span>Płatności online</span><b>+900 zł</b></li><li><span>Blog / aktualności</span><b>+650 zł</b></li><li><span>Konfiguracja SEO</span><b>+550 zł</b></li><li><span>Animacje „wow”</span><b>+900 zł</b></li><li><span>Wsparcie po uruchomieniu</span><b>do uzgodnienia</b></li><li><span>Pilne zlecenie</span><b>+30%</b></li></ul></div>
+        <div class="price__list" id="priceList"><ul><li><span>🚀 Landing page</span><b>od 1100 zł</b></li><li><span>💼 Strona dla małej firmy</span><b>od 2250 zł</b></li><li><span>🏢 Strona firmowa</span><b>od 4450 zł</b></li><li><span>🛒 Sklep internetowy</span><b>od 7100 zł</b></li><li><span>🧮 Kalkulator / konfigurator</span><b>od 3100 zł</b></li></ul><ul><li><span>Dodatkowa strona</span><b>+200 zł</b></li><li><span>Dodatkowy język</span><b>+450 zł</b></li><li><span>Formularz + powiadomienia</span><b>+350 zł</b></li><li><span>Kalkulator online</span><b>+1100 zł</b></li><li><span>Google Sheets</span><b>+650 zł</b></li><li><span>Płatności online</span><b>+900 zł</b></li><li><span>Blog / aktualności</span><b>+650 zł</b></li><li><span>Konfiguracja SEO</span><b>+550 zł</b></li><li><span>Animacje „wow”</span><b>+900 zł</b></li><li><span>Wsparcie po uruchomieniu</span><b>do uzgodnienia</b></li><li><span>Pilne zlecenie</span><b>+30%</b></li></ul></div>
         <p class="price__note" id="priceNote"></p>
         <button type="button" class="btn btn--primary price__send" id="priceSend"><span data-i18n="pr.send">Omów na WhatsApp</span> ↗</button>
       </div>

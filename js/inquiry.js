@@ -33,6 +33,11 @@
       "inquiry_messenger_none": "None",
       "inquiry_label_message": "What do you want on your site?",
       "inquiry_ph_message": "Describe your business, what the site should do, any examples you like...",
+      "inquiry_label_files": "Photos or videos (optional)",
+      "inquiry_files_btn": "Attach files",
+      "inquiry_files_hint": "Photos, a short video or a ZIP archive — up to 6 files, 15 MB in total.",
+      "inquiry_err_files": "These files can't be attached: up to 6 files and 15 MB in total (photos, video, ZIP).",
+      "inquiry_file_remove": "Remove",
       "inquiry_err_name": "Please enter your name.",
       "inquiry_err_email_required": "Please enter your email.",
       "inquiry_err_email_latin": "Enter the address in Latin letters, e.g. name@mail.com",
@@ -68,6 +73,11 @@
       "inquiry_messenger_none": "Brak",
       "inquiry_label_message": "Co ma się znaleźć na Twojej stronie?",
       "inquiry_ph_message": "Opisz swoją firmę, co strona powinna robić, przykłady, które Ci się podobają...",
+      "inquiry_label_files": "Zdjęcia lub wideo (opcjonalnie)",
+      "inquiry_files_btn": "Dołącz pliki",
+      "inquiry_files_hint": "Zdjęcia, krótkie wideo lub archiwum ZIP — do 6 plików, łącznie do 15 MB.",
+      "inquiry_err_files": "Nie można dołączyć tych plików: do 6 plików i 15 MB łącznie (zdjęcia, wideo, ZIP).",
+      "inquiry_file_remove": "Usuń",
       "inquiry_err_name": "Podaj swoje imię.",
       "inquiry_err_email_required": "Podaj swój e-mail.",
       "inquiry_err_email_latin": "Wpisz adres literami łacińskimi, np. name@mail.com",
@@ -103,6 +113,11 @@
       "inquiry_messenger_none": "Keine",
       "inquiry_label_message": "Was soll auf Ihrer Website stehen?",
       "inquiry_ph_message": "Beschreiben Sie Ihr Unternehmen, was die Website tun soll, Beispiele, die Ihnen gefallen ...",
+      "inquiry_label_files": "Fotos oder Videos (optional)",
+      "inquiry_files_btn": "Dateien anhängen",
+      "inquiry_files_hint": "Fotos, ein kurzes Video oder ein ZIP-Archiv — bis zu 6 Dateien, insgesamt 15 MB.",
+      "inquiry_err_files": "Diese Dateien können nicht angehängt werden: bis zu 6 Dateien und 15 MB insgesamt (Fotos, Video, ZIP).",
+      "inquiry_file_remove": "Entfernen",
       "inquiry_err_name": "Bitte geben Sie Ihren Namen ein.",
       "inquiry_err_email_required": "Bitte geben Sie Ihre E-Mail-Adresse ein.",
       "inquiry_err_email_latin": "Geben Sie die Adresse in lateinischen Buchstaben ein, z. B. name@mail.com",
@@ -138,6 +153,11 @@
       "inquiry_messenger_none": "Aucun",
       "inquiry_label_message": "Que voulez-vous sur votre site ?",
       "inquiry_ph_message": "Décrivez votre activité, ce que le site doit faire, les exemples qui vous plaisent...",
+      "inquiry_label_files": "Photos ou vidéos (facultatif)",
+      "inquiry_files_btn": "Joindre des fichiers",
+      "inquiry_files_hint": "Photos, courte vidéo ou archive ZIP — jusqu'à 6 fichiers, 15 Mo au total.",
+      "inquiry_err_files": "Ces fichiers ne peuvent pas être joints : 6 fichiers et 15 Mo au total maximum (photos, vidéo, ZIP).",
+      "inquiry_file_remove": "Retirer",
       "inquiry_err_name": "Veuillez saisir votre nom.",
       "inquiry_err_email_required": "Veuillez saisir votre e-mail.",
       "inquiry_err_email_latin": "Saisissez l'adresse en caractères latins, par exemple name@mail.com",
@@ -173,6 +193,11 @@
       "inquiry_messenger_none": "Nessuno",
       "inquiry_label_message": "Cosa vuoi nel tuo sito?",
       "inquiry_ph_message": "Descrivi la tua attività, cosa deve fare il sito, gli esempi che ti piacciono...",
+      "inquiry_label_files": "Foto o video (facoltativo)",
+      "inquiry_files_btn": "Allega file",
+      "inquiry_files_hint": "Foto, un breve video o un archivio ZIP — fino a 6 file, 15 MB in totale.",
+      "inquiry_err_files": "Questi file non possono essere allegati: massimo 6 file e 15 MB in totale (foto, video, ZIP).",
+      "inquiry_file_remove": "Rimuovi",
       "inquiry_err_name": "Inserisci il tuo nome.",
       "inquiry_err_email_required": "Inserisci la tua e-mail.",
       "inquiry_err_email_latin": "Inserisci l'indirizzo in caratteri latini, ad esempio name@mail.com",
@@ -208,6 +233,11 @@
       "inquiry_messenger_none": "Ninguno",
       "inquiry_label_message": "¿Qué quieres en tu sitio?",
       "inquiry_ph_message": "Describe tu negocio, qué debe hacer el sitio, ejemplos que te gusten...",
+      "inquiry_label_files": "Fotos o vídeos (opcional)",
+      "inquiry_files_btn": "Adjuntar archivos",
+      "inquiry_files_hint": "Fotos, un vídeo corto o un archivo ZIP: hasta 6 archivos, 15 MB en total.",
+      "inquiry_err_files": "No se pueden adjuntar estos archivos: hasta 6 archivos y 15 MB en total (fotos, vídeo, ZIP).",
+      "inquiry_file_remove": "Quitar",
       "inquiry_err_name": "Escribe tu nombre.",
       "inquiry_err_email_required": "Escribe tu correo.",
       "inquiry_err_email_latin": "Escribe la dirección con letras latinas, por ejemplo name@mail.com",
@@ -243,6 +273,11 @@
       "inquiry_messenger_none": "Нет",
       "inquiry_label_message": "Что вы хотите видеть на сайте?",
       "inquiry_ph_message": "Опишите свой бизнес, что должен уметь сайт, примеры, которые вам нравятся...",
+      "inquiry_label_files": "Фото или видео (необязательно)",
+      "inquiry_files_btn": "Прикрепить файлы",
+      "inquiry_files_hint": "Фото, короткое видео или архив ZIP — до 6 файлов, всего до 15 МБ.",
+      "inquiry_err_files": "Эти файлы нельзя прикрепить: до 6 файлов и 15 МБ суммарно (фото, видео, ZIP).",
+      "inquiry_file_remove": "Убрать",
       "inquiry_err_name": "Пожалуйста, введите ваше имя.",
       "inquiry_err_email_required": "Пожалуйста, введите ваш email.",
       "inquiry_err_email_latin": "Введите адрес латиницей, например name@mail.com",
@@ -901,6 +936,67 @@
       resetInquirySubmitLock();
     });
 
+    // ---- вложения: фото, короткое видео или архив — уходят на почту владельцу вместе с заявкой ----
+    var INQUIRY_FILES_MAX = 6, INQUIRY_FILES_BYTES = 15 * 1024 * 1024;
+    var inquiryFilesInput = document.getElementById("inquiryFiles");
+    var inquiryFilesBtn = document.getElementById("inquiryFilesBtn");
+    var inquiryFilesList = document.getElementById("inquiryFilesList");
+    var inquiryFiles = [];
+
+    function inquiryFileAllowed(f){
+      return /\.(jpe?g|png|gif|webp|heic|heif|bmp|mp4|mov|m4v|webm|avi|mkv|3gp|zip|rar|7z)$/i.test(f.name);
+    }
+    function inquiryFileSize(n){ return n < 1048576 ? Math.max(1, Math.round(n / 1024)) + " KB" : (n / 1048576).toFixed(1) + " MB"; }
+
+    function renderInquiryFiles(){
+      if (!inquiryFilesList) return;
+      inquiryFilesList.innerHTML = "";
+      inquiryFiles.forEach(function(f, i){
+        var li = document.createElement("li");
+        var nm = document.createElement("span"); nm.className = "f-name"; nm.textContent = f.name;
+        var sz = document.createElement("span"); sz.className = "f-size"; sz.textContent = inquiryFileSize(f.size);
+        var rm = document.createElement("button"); rm.type = "button"; rm.textContent = "✕";
+        rm.title = rm.ariaLabel = inquiryErrorText("inquiry_file_remove");
+        rm.addEventListener("click", function(){
+          inquiryFiles.splice(i, 1);
+          renderInquiryFiles();
+          if (inquiryFormError) inquiryFormError.textContent = "";
+          resetInquirySubmitLock();
+        });
+        li.appendChild(nm); li.appendChild(sz); li.appendChild(rm);
+        inquiryFilesList.appendChild(li);
+      });
+    }
+
+    if (inquiryFilesInput && inquiryFilesBtn){
+      inquiryFilesBtn.addEventListener("click", function(){ inquiryFilesInput.click(); });
+      inquiryFilesInput.addEventListener("change", function(){
+        var picked = Array.prototype.slice.call(inquiryFilesInput.files || []);
+        inquiryFilesInput.value = "";
+        var total = inquiryFiles.reduce(function(sum, f){ return sum + f.size; }, 0);
+        var rejected = false;
+        picked.forEach(function(f){
+          if (!inquiryFileAllowed(f) || inquiryFiles.length >= INQUIRY_FILES_MAX || total + f.size > INQUIRY_FILES_BYTES){ rejected = true; return; }
+          inquiryFiles.push(f); total += f.size;
+        });
+        renderInquiryFiles();
+        if (inquiryFormError){
+          inquiryFormError.textContent = rejected ? inquiryErrorText("inquiry_err_files") : "";
+          currentInquiryErrorKey = rejected ? "inquiry_err_files" : "";
+        }
+        resetInquirySubmitLock();
+      });
+    }
+
+    function readInquiryFile(f){
+      return new Promise(function(resolve, reject){
+        var r = new FileReader();
+        r.onload = function(){ var d = String(r.result || ""); resolve({ name: f.name, type: f.type || "", b64: d.slice(d.indexOf(",") + 1) }); };
+        r.onerror = function(){ reject(r.error); };
+        r.readAsDataURL(f);
+      });
+    }
+
     inquirySubmitBtn.addEventListener("click", function(){
       // One inquiry per page load — stops accidental double-sends
       // from extra clicks while a request is in flight or after it
@@ -984,18 +1080,26 @@
       inquirySubmitBtn.classList.add("sending", "loading");
       inquirySubmitBtn.textContent = inquiryErrorText("inquiry_sending") || "Sending...";
 
-      // No answer within 25 s counts as a failure (a slow first start of Apps Script takes a few seconds).
+      // No answer within 25 s counts as a failure (a slow first start of Apps Script takes a few seconds);
+      // with attached files the upload itself takes longer, so the limit is 3 minutes.
       var aborter = window.AbortController ? new AbortController() : null;
-      var timer = setTimeout(function(){ if (aborter) aborter.abort(); }, 25000);
+      var timer = setTimeout(function(){ if (aborter) aborter.abort(); }, inquiryFiles.length ? 180000 : 25000);
 
-      fetch(WEBWORKS_SCRIPT_URL, { method: "POST", body: formData, signal: aborter ? aborter.signal : undefined })
+      Promise.all(inquiryFiles.map(readInquiryFile))
+        .then(function(filesPayload){
+          if (filesPayload.length) formData.append("files", JSON.stringify(filesPayload));
+          return fetch(WEBWORKS_SCRIPT_URL, { method: "POST", body: formData, signal: aborter ? aborter.signal : undefined });
+        })
         .then(function(res){
           if (!res.ok) throw new Error("HTTP " + res.status);
           return res.json();
         })
         .then(function(answer){
           clearTimeout(timer);
-          if (answer && answer.status === "ok"){ markAsSent(); }
+          if (answer && answer.status === "ok"){
+            markAsSent();
+            inquiryFiles = []; renderInquiryFiles();
+          }
           else { markAsFailed(); }
         })
         .catch(function(){

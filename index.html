@@ -742,6 +742,14 @@
           <span class="module-desc-counter" id="inquiryMessageCounter" aria-live="polite"></span>
         </div>
 
+        <div class="order-field" id="inquiryFilesField">
+          <label for="inquiryFiles" data-i18n="inquiry_label_files">Photos or videos (optional)</label>
+          <input type="file" id="inquiryFiles" class="inquiry-files__input" multiple accept="image/*,video/*,.zip,.rar,.7z,application/zip">
+          <button type="button" class="inquiry-files__btn" id="inquiryFilesBtn"><span aria-hidden="true">📎</span> <span data-i18n="inquiry_files_btn">Attach files</span></button>
+          <span class="module-desc-counter desc-counter-warning" data-i18n="inquiry_files_hint">Photos, a short video or a ZIP archive — up to 6 files, 15 MB in total.</span>
+          <ul class="inquiry-files__list" id="inquiryFilesList"></ul>
+        </div>
+
         <label class="inquiry-consent" id="inquiryConsentField">
           <input type="checkbox" id="inquiryConsent">
           <span class="inquiry-consent__box" aria-hidden="true"></span>

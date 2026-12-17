@@ -2527,10 +2527,10 @@ ${message()}`);
       </svg>`
     };
 
-    // последняя карточка ленты — «Здесь может быть ваш сайт» (как в портфолио): открывает форму заявки.
+    // вторая карточка ленты (после живого проекта) — «Здесь может быть ваш сайт» (как в портфолио): открывает форму заявки.
     // В P не входит: это не работа (tools/build_pages.py добавляет её в HTML так же)
     const YOURS = { key: "yours", name: "", yours: true, g: ["#2a1a66", "#b8ff5c"] };
-    const CARDS = [...P, YOURS];
+    const CARDS = [P[0], YOURS, ...P.slice(1)];   // порядок: живой проект, «ваш сайт», затем примеры
     const yoursHtml = (i) => `
       <article class="g3d__card g3d__card--yours" data-i="${i}" tabindex="0">
         <div class="g3d__inner" style="--g1:${YOURS.g[0]};--g2:${YOURS.g[1]}">
@@ -2593,10 +2593,10 @@ ${message()}`);
         dots.children[i].setAttribute("aria-label", t("gal.y.name"));
         return;
       }
-      c.querySelector("[data-cat]").textContent = t("gal.c." + P[i].key);
-      c.querySelector("[data-badge]").textContent = P[i].live ? t("gal.live") : t("gal.demo");
+      c.querySelector("[data-cat]").textContent = t("gal.c." + CARDS[i].key);
+      c.querySelector("[data-badge]").textContent = CARDS[i].live ? t("gal.live") : t("gal.demo");
       const a = c.querySelector("[data-open]");
-      a.textContent = t("gal.open"); a.href = urlFor(P[i]);
+      a.textContent = t("gal.open"); a.href = urlFor(CARDS[i]);
     });
     const resetTilt = (c) => { const inner = c.querySelector(".g3d__inner"); inner.style.setProperty("--tx", "0deg"); inner.style.setProperty("--ty", "0deg"); c.querySelector(".g3d__shine").style.setProperty("--sx", "-120%"); };
     const mod = (v) => ((v % n) + n) % n;
@@ -2652,7 +2652,7 @@ ${message()}`);
     const go = (i) => { target = Math.round(target) + wrap(i - mod(Math.round(target))); setActive(); kick(); };
     const openActive = () => {
       if (CARDS[idx].yours) { cards[idx].querySelector("[data-open-order]").click(); return; }   // форма заявки
-      trackDemo(P[idx].url); window.open(urlFor(P[idx]), "_blank", "noopener");
+      trackDemo(CARDS[idx].url); window.open(urlFor(CARDS[idx]), "_blank", "noopener");
     };
 
     $("#g3dPrev").addEventListener("click", () => go(idx - 1));

@@ -273,7 +273,11 @@
       if (I18N.LANGS.some(x => x.code === l)) { I18N.set(l); try { localStorage.setItem("ww_lang", l); } catch (err) {} }
       history.replaceState(null, "", location.pathname);
       finishLoading();
-      const go = () => setTimeout(() => $("#g3d")?.scrollIntoView({ behavior: "smooth", block: "center" }), 600);
+      const to = qs.get("to");   // откуда открыли пример: aqWorlds — «Примеры моих работ», иначе (g3d) — «01 — Портфолио» с лентой
+      const go = () => setTimeout(() => {
+        const el = to === "aqWorlds" ? $("#aqWorlds") : to === "g3d" ? $("#portfolio") : $("#g3d");
+        el?.scrollIntoView({ behavior: reduceMotion ? "instant" : "smooth", block: to === "aqWorlds" || to === "g3d" ? "start" : "center" });
+      }, 900);
       if (document.readyState === "complete") go(); else addEventListener("load", go);
       return;
     }

@@ -2593,7 +2593,7 @@ ${message()}`);
     const urlFor = p => {
       const l = !p.langs || p.langs.includes(I18N.lang) ? I18N.lang : "en";
       const base = p.key === "aureliq" ? p.url.replace(DEMO, aqBase) : p.url;   // на своём компьютере магазин берётся из соседней папки WEBWORKS
-      return base + (base.includes("?") ? "&" : "?") + "lang=" + l + "&from=site";
+      return base + (base.includes("?") ? "&" : "?") + "lang=" + l + "&from=site" + (p.url.includes("/demos/") ? "&ret=g3d" : "");   // ret — вернуться в ленту
     };
     // плитки «Выберите свой мир» (AURELIQ): пример открывается на языке сайта, с каталогом выбранного «мира»
     // на своём компьютере примеры берутся из соседней папки WEBWORKS/demos (через server.py), в сети — с vpauk81.github.io
@@ -2601,7 +2601,7 @@ ${message()}`);
     const aqLinks = () => $$("#aqWorlds .aq-world").forEach(a => {
       if (!a.dataset.demo && !a.dataset.ext) return;   // рамка «Здесь может быть ваш сайт» — открывает форму заявки
       if (a.dataset.ext) { a.href = `${a.dataset.ext}?lang=${["ru", "pl", "en", "de"].includes(I18N.lang) ? I18N.lang : "en"}&from=site`; return; }   // живой проект (есть не на всех языках)
-      a.href = `${aqBase}${a.dataset.demo}/index.html?lang=${I18N.lang}&from=site`;
+      a.href = `${aqBase}${a.dataset.demo}/index.html?lang=${I18N.lang}&from=site&ret=aqWorlds`;
     });
     aqLinks(); document.addEventListener("langchange", aqLinks);
     // «Здесь может быть ваш сайт»: клик переворачивает рамку — на обороте, что получит клиент, и кнопка «Начать проект»

@@ -487,7 +487,7 @@ def site_values(site, D, lang, t, tp):
     for i, w in enumerate(site["works"]):
         i = i if i == 0 else i + 1
         wl = lang if not w.get("langs") or lang in w["langs"] else "en"
-        url = w["url"] + ("&" if "?" in w["url"] else "?") + f"lang={wl}&from=site"
+        url = w["url"] + ("&" if "?" in w["url"] else "?") + f"lang={wl}&from=site" + ("&ret=g3d" if "/demos/" in w["url"] else "")
         art = (f'<span class="g3d__photo{" is-contain" if w.get("fit") == "contain" else ""}" role="img" aria-label="{esc(w["name"])}" '
                f'style="background-image:url({esc(w["img"])}){";background-position:" + w["pos"] if w.get("pos") else ""}"></span>') if w.get("img") else ""
         cards.append(

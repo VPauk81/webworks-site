@@ -2610,6 +2610,8 @@ ${message()}`);
       a.href = `${aqBase}${a.dataset.demo}/index.html?lang=${I18N.lang}&from=site&ret=aqWorlds${aqHome}`;
     });
     aqLinks(); document.addEventListener("langchange", aqLinks);
+    // открытие примера из блока «Примеры моих работ» — тоже в таблицу (как из ленты: «Смотрели примеры», отметка «💼 Перешёл»)
+    $("#aqWorlds")?.addEventListener("click", e => { const a = e.target.closest(".aq-world[data-demo], .aq-world[data-ext]"); if (a) trackDemo(a.href); }, true);
     // сервер server.py отдаёт примеры из соседней папки (/_local_demos/); Live Server и другие — нет, тогда остаётся GitHub Pages
     if (aqLocal) fetch("/_local_demos/aureliq/index.html", { method: "HEAD" }).then(r => { if (r.ok) { aqBase = "/_local_demos/"; aqLinks(); texts(); } }).catch(() => {});
     // «Здесь может быть ваш сайт»: клик переворачивает рамку — на обороте, что получит клиент, и кнопка «Начать проект»

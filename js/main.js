@@ -2596,18 +2596,22 @@ ${message()}`);
     // работа открывается на языке, выбранном на сайте (?lang=de); если у проекта нет такого языка — на английском
     const urlFor = p => {
       const l = !p.langs || p.langs.includes(I18N.lang) ? I18N.lang : "en";
-      const base = p.key === "aureliq" ? p.url.replace(DEMO, aqBase) : p.url;   // на своём компьютере магазин берётся из соседней папки WEBWORKS
-      return base + (base.includes("?") ? "&" : "?") + "lang=" + l + "&from=site" + (p.url.includes("/demos/") ? "&ret=g3d" : "");   // ret — вернуться в ленту
+      const base = p.url.includes("/demos/") ? p.url.replace(DEMO, aqBase) : p.url;   // на своём компьютере с server.py примеры берутся из соседней папки WEBWORKS
+      return base + (base.includes("?") ? "&" : "?") + "lang=" + l + "&from=site" + (p.url.includes("/demos/") ? "&ret=g3d" + aqHome : "");   // ret — вернуться в ленту
     };
     // плитки «Выберите свой мир» (AURELIQ): пример открывается на языке сайта, с каталогом выбранного «мира»
     // на своём компьютере примеры берутся из соседней папки WEBWORKS/demos (через server.py), в сети — с vpauk81.github.io
-    const aqBase = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "/_local_demos/" : DEMO;
+    const aqLocal = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    let aqBase = DEMO;
+    const aqHome = aqLocal ? "&home=" + encodeURIComponent(location.origin) : "";   // примеры вернут на этот же (локальный) сайт
     const aqLinks = () => $$("#aqWorlds .aq-world").forEach(a => {
       if (!a.dataset.demo && !a.dataset.ext) return;   // рамка «Здесь может быть ваш сайт» — открывает форму заявки
       if (a.dataset.ext) { a.href = `${a.dataset.ext}?lang=${["ru", "pl", "en", "de"].includes(I18N.lang) ? I18N.lang : "en"}&from=site`; return; }   // живой проект (есть не на всех языках)
-      a.href = `${aqBase}${a.dataset.demo}/index.html?lang=${I18N.lang}&from=site&ret=aqWorlds`;
+      a.href = `${aqBase}${a.dataset.demo}/index.html?lang=${I18N.lang}&from=site&ret=aqWorlds${aqHome}`;
     });
     aqLinks(); document.addEventListener("langchange", aqLinks);
+    // сервер server.py отдаёт примеры из соседней папки (/_local_demos/); Live Server и другие — нет, тогда остаётся GitHub Pages
+    if (aqLocal) fetch("/_local_demos/aureliq/index.html", { method: "HEAD" }).then(r => { if (r.ok) { aqBase = "/_local_demos/"; aqLinks(); texts(); } }).catch(() => {});
     // «Здесь может быть ваш сайт»: клик переворачивает рамку — на обороте, что получит клиент, и кнопка «Начать проект»
     const aqY = $("#aqWorlds .aq-world--yours");
     if (aqY) {

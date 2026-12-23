@@ -2554,6 +2554,14 @@ ${message()}`);
           <span class="g3d__dim"></span>
         </div>
       </article>`).join("");
+    // оборот карточки «ваш сайт»: что получит клиент и кнопка «Начать проект» (как в рамке блока «Примеры моих работ»)
+    const yIdx = CARDS.findIndex(p => p.yours);
+    if (yIdx >= 0) {
+      const yb = document.createElement("div");
+      yb.className = "g3d__yback";
+      yb.innerHTML = `<h4 data-yt></h4><ul>${[1, 2, 3, 4].map(k => `<li data-yb="${k}"></li>`).join("")}</ul><button class="aq-start" type="button" data-open-order data-yg></button><button class="aq-backbtn" type="button" data-yback></button>`;
+      stage.querySelectorAll(".g3d__card")[yIdx].querySelector(".g3d__inner").appendChild(yb);
+    }
     const cards = $$(".g3d__card", stage), dims = cards.map(c => c.querySelector(".g3d__dim")), dots = $("#g3dDots");
     dots.innerHTML = CARDS.map((p, i) => `<button type="button" data-dot="${i}" aria-label="${esc(p.name || t("gal.y.name"))}"></button>`).join("");
     const n = CARDS.length;
@@ -2606,6 +2614,7 @@ ${message()}`);
         setTimeout(() => {
           aqY.classList.toggle("is-flipped", to); aqY.setAttribute("aria-expanded", String(to));
           aqY.classList.remove("is-turning");
+          if (to && innerWidth <= 900) aqY.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });   // на телефоне рамка стала больше — показываем целиком
         }, 260);
       };
       aqY.addEventListener("click", e => {
@@ -2640,6 +2649,10 @@ ${message()}`);
         c.querySelector('[data-y="big"]').textContent = t("gal.y.name");
         c.querySelector('[data-y="title"]').textContent = t("gal.y.title");
         c.querySelector("[data-open-order]").textContent = t("gal.y.go");
+        c.querySelector("[data-yt]").textContent = t("aq.y.t");
+        c.querySelectorAll("[data-yb]").forEach(li => { li.textContent = t("aq.y.b" + li.dataset.yb); });
+        c.querySelector("[data-yg]").textContent = t("gal.y.go");
+        c.querySelector("[data-yback]").textContent = t("aq.y.back");
         dots.children[i].setAttribute("aria-label", t("gal.y.name"));
         return;
       }
@@ -2679,7 +2692,7 @@ ${message()}`);
       const ni = mod(Math.round(target));
       if (ni === idx && cards[idx].classList.contains("is-active")) return;
       idx = ni;
-      cards.forEach((c, i) => { c.classList.toggle("is-active", i === idx); if (i !== idx) resetTilt(c); });
+      cards.forEach((c, i) => { c.classList.toggle("is-active", i === idx); if (i !== idx) { resetTilt(c); c.classList.remove("is-flipped"); } });
       $$("button", dots).forEach((d, i) => d.classList.toggle("active", i === idx));
       // эффекты карточки «ваш сайт» — js/gallery-yours.js
       stage.parentElement.dispatchEvent(new CustomEvent("gal:change", { detail: { yours: !!CARDS[idx].yours } }));
@@ -2701,7 +2714,7 @@ ${message()}`);
     };
     const go = (i) => { target = Math.round(target) + wrap(i - mod(Math.round(target))); setActive(); kick(); };
     const openActive = () => {
-      if (CARDS[idx].yours) { cards[idx].querySelector("[data-open-order]").click(); return; }   // форма заявки
+      if (CARDS[idx].yours) { cards[idx].classList.toggle("is-flipped"); return; }   // оборот: что получит клиент (кнопка внутри открывает форму заявки)
       trackDemo(CARDS[idx].url); window.open(urlFor(CARDS[idx]), "_blank", "noopener");
     };
 
@@ -2763,6 +2776,7 @@ ${message()}`);
       if (!c) return;
       const i = Number(c.dataset.i);
       if (i !== idx) { e.preventDefault(); go(i); }
+      else if (e.target.closest("[data-yback]")) cards[idx].classList.remove("is-flipped");
       else if (!e.target.closest("[data-open], [data-open-order]")) openActive();
     });
     stage.addEventListener("keydown", e => {

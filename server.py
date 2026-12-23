@@ -493,6 +493,13 @@ class Handler(SimpleHTTPRequestHandler):
 
     # --- безопасность статики: не отдаём data/, server.py и скрытые файлы ---
     def translate_path(self, path):
+        # локальный просмотр примеров: /_local_demos/<пример>/... берётся из соседней папки WEBWORKS/demos (если она есть)
+        if path.startswith("/_local_demos/"):
+            demos = os.path.realpath(os.path.join(ROOT, "..", "WEBWORKS", "demos"))
+            target = os.path.realpath(os.path.join(demos, urllib.parse.unquote(urlparse(path).path[len("/_local_demos/"):])))
+            if os.path.isdir(demos) and (target == demos or target.startswith(demos + os.sep)):
+                return target
+            return os.path.join(ROOT, "__not_found__")
         fs_path = super().translate_path(path)
         real = os.path.normcase(os.path.realpath(fs_path))
         data_dir = os.path.normcase(os.path.realpath(DATA))

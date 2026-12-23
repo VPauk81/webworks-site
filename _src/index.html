@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700;800&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=118">
+  <link rel="stylesheet" href="/css/style.css?v=129">
   <link rel="stylesheet" href="/css/inquiry.css?v=3">
   <link rel="stylesheet" href="/css/share.css?v=1">
   <!-- иконка сайта — глобус WebWorks (файлы видят мессенджеры, поисковики, iPhone/Android; во вкладке js/emblems.js заменяет её живым глобусом) -->
@@ -106,7 +106,7 @@
   <header class="header" id="header">
     <a href="#top" class="logo"><i class="logo__mark" data-emblem></i>Web<span>Works</span></a>
     <nav class="nav" id="nav">
-      <a href="#portfolio" data-i18n="nav.portfolio">Портфолио</a>
+      <a href="#aqWorlds" data-i18n="nav.portfolio">Портфолио</a>
       <a href="#calc" data-i18n="nav.calc">Стоимость</a>
       <a href="#reviews" data-i18n="nav.reviews">Отзывы</a>
       <a href="#contact" class="nav__cta" data-i18n="nav.write">Написать</a>
@@ -215,6 +215,47 @@
           </div>
           <p class="g3d__hint" data-i18n="gal.hint">Листайте проекты</p>
         </div>
+
+        <!-- Витрина примеров в рамках. Первый пример — интернет-магазин AURELIQ; следующие примеры добавлять ниже таким же блоком -->
+        <section class="aq-worlds reveal" id="aqWorlds" aria-labelledby="aqTitle">
+          <div class="section__head">
+            <div>
+              <p class="eyebrow" data-scramble data-i18n="aq.kicker">Портфолио</p>
+              <h2 class="section__title" id="aqTitle" data-i18n-html="aq.title">Примеры <span class="accent">моих работ</span></h2>
+            </div>
+          </div>
+          <p class="aq-worlds__sub" data-i18n="aq.sub">Нажмите на рамку, чтобы открыть пример</p>
+          <div class="aq-worlds__grid">
+            <a class="aq-world" data-demo="aureliq" href="https://vpauk81.github.io/WEBWORKS/demos/aureliq/index.html?from=site" target="_blank" rel="noopener"><img src="/images/worlds/floral.jpg" alt="" loading="lazy" draggable="false"><span><small>AURELIQ</small><b data-i18n="aq.w.floral">Интернет-магазин парфюмерии</b></span></a>
+            <a class="aq-world" data-ext="https://luminous-profiterole.netlify.app/" href="https://luminous-profiterole.netlify.app/?from=site" target="_blank" rel="noopener"><img src="/images/projects/arduino-mega.jpg" alt="" loading="lazy" draggable="false"><span><small>ESP32 Firmware Studio</small><b data-i18n="gal.c.esp32">Магазин прошивок Arduino / ESP32</b></span></a>
+            <a class="aq-world" data-demo="women" href="https://vpauk81.github.io/WEBWORKS/demos/women/index.html?from=site" target="_blank" rel="noopener"><img src="/images/projects/beauty.jpg" alt="" loading="lazy" draggable="false"><span><small>Bloom</small><b data-i18n="gal.c.beauty">Сайт салона красоты</b></span></a>
+            <a class="aq-world" data-demo="autoservice" href="https://vpauk81.github.io/WEBWORKS/demos/autoservice/index.html?from=site" target="_blank" rel="noopener"><img src="/images/projects/autoservice.jpg" alt="" loading="lazy" draggable="false"><span><small>AutoService</small><b data-i18n="gal.c.autoservice">Сайт автосервиса</b></span></a>
+            <div class="aq-world aq-world--yours" role="button" tabindex="0" aria-expanded="false">
+              <div class="aq-flip">
+                <div class="aq-front">
+                  <span class="aq-gy" aria-hidden="true"><span class="gy-aurora"></span><span class="gy-site"><i></i><b class="gy-nav"></b><b class="gy-h1"></b><b class="gy-h2"></b><b class="gy-cta"></b><b class="gy-pic"></b><b class="gy-c1"></b><b class="gy-c2"></b><b class="gy-c3"></b></span><span class="aq-spark s1"></span><span class="aq-spark s2"></span><span class="aq-spark s3"></span></span>
+                  <span class="gy-big" data-i18n="gal.y.name">Здесь может быть ваш сайт</span>
+                  <span class="aq-go" data-i18n="aq.y.more">Нажмите — покажу, что вы получите</span>
+                </div>
+                <div class="aq-back">
+                  <h4 data-i18n="aq.y.t">Ваш сайт получит</h4>
+                  <ul>
+                    <li data-i18n="aq.y.b1">Дизайн под ваш бизнес — не шаблон</li>
+                    <li data-i18n="aq.y.b2">Красиво на телефоне и на компьютере</li>
+                    <li data-i18n="aq.y.b3">Несколько языков для ваших клиентов</li>
+                    <li data-i18n="aq.y.b4">Формы, заказы, магазин — всё, что нужно</li>
+                  </ul>
+                  <button class="aq-start" type="button" data-open-order data-i18n="gal.y.go">Начать проект →</button>
+                  <button class="aq-backbtn" type="button" data-aq-back data-i18n="aq.y.back">← Назад</button>
+                </div>
+              </div>
+            </div>
+            <a class="aq-world" data-demo="barbershop" href="https://vpauk81.github.io/WEBWORKS/demos/barbershop/index.html?from=site" target="_blank" rel="noopener"><img src="/images/projects/barbershop.jpg" alt="" loading="lazy" draggable="false"><span><small>Crown &amp; Blade</small><b data-i18n="gal.c.barbershop">Барбершоп с онлайн-записью</b></span></a>
+            <a class="aq-world" data-demo="electronics" href="https://vpauk81.github.io/WEBWORKS/demos/electronics/index.html?from=site" target="_blank" rel="noopener"><img src="/images/projects/electronics.jpg" alt="" loading="lazy" draggable="false"><span><small>VoltForge</small><b data-i18n="gal.c.electronics">Конфигуратор электроники</b></span></a>
+            <a class="aq-world" data-demo="business-tools" href="https://vpauk81.github.io/WEBWORKS/demos/business-tools/index.html?from=site" target="_blank" rel="noopener"><img src="/images/projects/business.jpg" alt="" loading="lazy" draggable="false"><span><small>OrderFlow</small><b data-i18n="gal.c.business">Система управления заказами</b></span></a>
+            <a class="aq-world" data-demo="contact-forms" href="https://vpauk81.github.io/WEBWORKS/demos/contact-forms/index.html?from=site" target="_blank" rel="noopener"><img src="/images/projects/forms.jpg" alt="" loading="lazy" draggable="false"><span><small>ClearForm</small><b data-i18n="gal.c.forms">Умные контактные формы</b></span></a>
+          </div>
+        </section>
 
         <div class="browser-stage" id="browserStage">
         <div class="browser is-collapsed" id="browser">
@@ -741,12 +782,12 @@
 
   <script src="/js/i18n.js?v=8"></script>
   <script src="/js/i18n-extra.js?v=5"></script>
-  <script src="/js/i18n-extra2.js?v=7"></script>
+  <script src="/js/i18n-extra2.js?v=8"></script>
   <script src="/js/i18n-extra3.js?v=1"></script>
-  <script src="/js/i18n-extra4.js?v=17"></script>
+  <script src="/js/i18n-extra4.js?v=22"></script>
   <script src="/js/inquiry.js?v=4"></script>
   <script src="/js/emblems.js?v=18"></script>
-  <script src="/js/main.js?v=129"></script>
+  <script src="/js/main.js?v=138"></script>
   <script src="/js/gallery-yours.js?v=1"></script>
   <script src="/js/share.js?v=1"></script>
   <script src="/js/stats.js?v=1"></script>

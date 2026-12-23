@@ -1414,6 +1414,8 @@
   // кнопка «Смотреть портфолио» на первом экране — тоже плавная прокрутка + 3D-оборот окна
   $$('a[href="#portfolio"]').forEach(a => a.addEventListener("click", e => {
     e.preventDefault();
+    // окно портфолио скрыто (см. «Кнопка Открытия Портфолио») — едем к «Примерам моих работ»
+    if (!stage || !stage.offsetParent) { $("#aqWorlds")?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }); return; }
     spinPortfolio({ back: false });
   }));
 
@@ -2100,7 +2102,7 @@
       features: { form: 1, calc: 2, sheets: 2, pay: 2, blog: 2, seo: 1, wow: 2, support: 0 }, // дни
       urgentDays: .7
     };
-    const st = { type: "business", pages: PLAN.types.business.pages, langs: 1, feats: new Set(), urgent: false };
+    const st = { type: "landing", pages: PLAN.types.landing.pages, langs: 1, feats: new Set(), urgent: false };
     const typesBox = $("#calcTypes"), featsBox = $("#calcFeats"), pagesEl = $("#calcPages"), langsEl = $("#calcLangs"), urgentEl = $("#calcUrgent");
     const priceBox = root.querySelector(".calc__price"), totalEl = $("#calcTotal");
     const fill = (el) => el.style.setProperty("--p", `${((el.value - el.min) / (el.max - el.min)) * 100}%`);
@@ -2377,6 +2379,7 @@ ${message()}`);
     // img — путь к скриншоту проекта (например "/images/projects/autoservice.jpg"); пусто — анимированная иллюстрация
     const P = [
       { key: "esp32", name: "ESP32 Firmware Studio", url: "https://luminous-profiterole.netlify.app/", langs: ["ru", "pl", "en", "de"], g: ["#0b3b37", "#3ee6b4"], live: true, img: "/images/projects/arduino-mega.jpg", pos: "45% 55%" },
+      { key: "aureliq", name: "AURELIQ", url: DEMO + "aureliq/index.html", g: ["#2a1230", "#e8b57a"], img: "/images/projects/aureliq.jpg", pos: "60% 55%", frame: true },
       { key: "autoservice", name: "AutoService", url: DEMO + "autoservice/index.html", g: ["#0f2a6b", "#38bdf8"], img: "/images/projects/autoservice.jpg", pos: "50% 40%" },
       { key: "barbershop", name: "Crown & Blade", url: DEMO + "barbershop/index.html", g: ["#2e1d0c", "#f59e0b"], img: "/images/projects/barbershop.jpg", pos: "50% 55%" },
       { key: "electronics", name: "VoltForge", url: DEMO + "electronics/index.html", g: ["#24205e", "#a78bfa"], img: "/images/projects/electronics.jpg", pos: "50% 50%" },
@@ -2543,7 +2546,7 @@ ${message()}`);
     stage.innerHTML = CARDS.map((p, i) => p.yours ? yoursHtml(i) : `
       <article class="g3d__card" data-i="${i}" tabindex="0">
         <div class="g3d__inner" style="--g1:${p.g[0]};--g2:${p.g[1]}">
-          <div class="g3d__art">
+          <div class="g3d__art${p.frame ? " g3d__art--frame" : ""}">
             ${p.img ? `<span class="g3d__photo${p.fit === "contain" ? " is-contain" : ""}" role="img" aria-label="${esc(p.name)}" style="background-image:url(${esc(p.img)})${p.pos ? `;background-position:${p.pos}` : ""}"></span>` : `<span class="g3d__halo"></span><i class="g3d__dust"></i><i class="g3d__dust d2"></i><i class="g3d__dust d3"></i><div class="g3d__scene">${ART[p.key] || ""}</div>`}
             <span class="g3d__badge${p.live ? " live" : ""}" data-badge></span><span class="g3d__shine"></span><span class="g3d__flash"></span>
           </div>
@@ -2581,8 +2584,55 @@ ${message()}`);
     // работа открывается на языке, выбранном на сайте (?lang=de); если у проекта нет такого языка — на английском
     const urlFor = p => {
       const l = !p.langs || p.langs.includes(I18N.lang) ? I18N.lang : "en";
-      return p.url + (p.url.includes("?") ? "&" : "?") + "lang=" + l + "&from=site";
+      const base = p.key === "aureliq" ? p.url.replace(DEMO, aqBase) : p.url;   // на своём компьютере магазин берётся из соседней папки WEBWORKS
+      return base + (base.includes("?") ? "&" : "?") + "lang=" + l + "&from=site";
     };
+    // плитки «Выберите свой мир» (AURELIQ): пример открывается на языке сайта, с каталогом выбранного «мира»
+    // на своём компьютере примеры берутся из соседней папки WEBWORKS/demos (через server.py), в сети — с vpauk81.github.io
+    const aqBase = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "/_local_demos/" : DEMO;
+    const aqLinks = () => $$("#aqWorlds .aq-world").forEach(a => {
+      if (!a.dataset.demo && !a.dataset.ext) return;   // рамка «Здесь может быть ваш сайт» — открывает форму заявки
+      if (a.dataset.ext) { a.href = `${a.dataset.ext}?lang=${["ru", "pl", "en", "de"].includes(I18N.lang) ? I18N.lang : "en"}&from=site`; return; }   // живой проект (есть не на всех языках)
+      a.href = `${aqBase}${a.dataset.demo}/index.html?lang=${I18N.lang}&from=site`;
+    });
+    aqLinks(); document.addEventListener("langchange", aqLinks);
+    // «Здесь может быть ваш сайт»: клик переворачивает рамку — на обороте, что получит клиент, и кнопка «Начать проект»
+    const aqY = $("#aqWorlds .aq-world--yours");
+    if (aqY) {
+      const flip = aqY.querySelector(".aq-flip");
+      const turn = (to) => {
+        if (aqY.classList.contains("is-flipped") === to || aqY.classList.contains("is-turning")) return;
+        aqY.classList.add("is-turning");
+        setTimeout(() => {
+          aqY.classList.toggle("is-flipped", to); aqY.setAttribute("aria-expanded", String(to));
+          aqY.classList.remove("is-turning");
+        }, 260);
+      };
+      aqY.addEventListener("click", e => {
+        if (e.target.closest("[data-open-order]")) return;                 // кнопка «Начать проект» — открывает форму
+        if (e.target.closest("[data-aq-back]")) { turn(false); return; }
+        turn(!aqY.classList.contains("is-flipped"));
+      });
+      aqY.addEventListener("keydown", e => {
+        if (e.target !== aqY || (e.key !== "Enter" && e.key !== " ")) return;
+        e.preventDefault(); turn(!aqY.classList.contains("is-flipped"));
+      });
+      aqY.addEventListener("mouseleave", () => { if (aqY.classList.contains("is-flipped")) turn(false); });
+      // надпись «Здесь может быть ваш сайт» оживает: буквы по очереди подпрыгивают и вспыхивают цветом (после смены языка — заново)
+      const big = aqY.querySelector(".gy-big");
+      let splitting = false;
+      const splitBig = () => {
+        if (splitting || big.querySelector(".gy-l")) return;
+        const txt = big.textContent.trim(); if (!txt) return;
+        splitting = true;
+        big.setAttribute("aria-label", txt);
+        let n = 0;
+        big.innerHTML = txt.split(/\s+/).map(w => `<span class="gy-w" aria-hidden="true">${[...w].map(ch => `<span class="gy-l" style="--i:${n++}">${ch.replace("&", "&amp;").replace("<", "&lt;")}</span>`).join("")}</span>`).join(" ");
+        splitting = false;
+      };
+      splitBig();
+      new MutationObserver(splitBig).observe(big, { childList: true, characterData: true, subtree: true });
+    }
     const texts = () => cards.forEach((c, i) => {
       if (CARDS[i].yours) {
         c.querySelector("[data-cat]").textContent = t("gal.y.cat");

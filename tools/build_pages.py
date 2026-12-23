@@ -493,7 +493,7 @@ def site_values(site, D, lang, t, tp):
         cards.append(
             f'\n      <article class="g3d__card" data-i="{i}" tabindex="0">'
             f'\n        <div class="g3d__inner" style="--g1:{w["g"][0]};--g2:{w["g"][1]}">'
-            f'\n          <div class="g3d__art">{art}<span class="g3d__badge{" live" if w.get("live") else ""}" data-badge>{esc(t("gal.live" if w.get("live") else "gal.demo"))}</span><span class="g3d__shine"></span><span class="g3d__flash"></span></div>'
+            f'\n          <div class="g3d__art{" g3d__art--frame" if w.get("frame") else ""}">{art}<span class="g3d__badge{" live" if w.get("live") else ""}" data-badge>{esc(t("gal.live" if w.get("live") else "gal.demo"))}</span><span class="g3d__shine"></span><span class="g3d__flash"></span></div>'
             f'\n          <div class="g3d__info"><small data-cat>{esc(t("gal.c." + w["key"]))}</small><h3>{esc(w["name"])}</h3><a class="g3d__open" href="{esc(url)}" target="_blank" rel="noopener" draggable="false" data-open>{esc(t("gal.open"))}</a></div>'
             f'\n          <span class="g3d__dim"></span>\n        </div>\n      </article>')
     # карточка «Здесь может быть ваш сайт» (как yoursHtml в js/main.js)

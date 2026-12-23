@@ -87,7 +87,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700;800&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=118">
+  <link rel="stylesheet" href="/css/style.css?v=129">
   <link rel="stylesheet" href="/css/inquiry.css?v=3">
   <link rel="stylesheet" href="/css/share.css?v=1">
   <!-- иконка сайта — глобус WebWorks (файлы видят мессенджеры, поисковики, iPhone/Android; во вкладке js/emblems.js заменяет её живым глобусом) -->
@@ -163,7 +163,7 @@
   <header class="header" id="header">
     <a href="#top" class="logo"><i class="logo__mark" data-emblem></i>Web<span>Works</span></a>
     <nav class="nav" id="nav">
-      <a href="#portfolio" data-i18n="nav.portfolio">Portfolio</a>
+      <a href="#aqWorlds" data-i18n="nav.portfolio">Portfolio</a>
       <a href="#calc" data-i18n="nav.calc">Projet</a>
       <a href="#reviews" data-i18n="nav.reviews">Avis</a>
       <a href="#contact" class="nav__cta" data-i18n="nav.write">Écrire</a>
@@ -282,41 +282,48 @@
         </div>
       </article>
       <article class="g3d__card" data-i="2" tabindex="0">
+        <div class="g3d__inner" style="--g1:#2a1230;--g2:#e8b57a">
+          <div class="g3d__art g3d__art--frame"><span class="g3d__photo" role="img" aria-label="AURELIQ" style="background-image:url(/images/projects/aureliq.jpg);background-position:60% 55%"></span><span class="g3d__badge" data-badge>Exemple</span><span class="g3d__shine"></span><span class="g3d__flash"></span></div>
+          <div class="g3d__info"><small data-cat>Boutique de parfums en ligne</small><h3>AURELIQ</h3><a class="g3d__open" href="https://vpauk81.github.io/WEBWORKS/demos/aureliq/index.html?lang=fr&amp;from=site" target="_blank" rel="noopener" draggable="false" data-open>Ouvrir ↗</a></div>
+          <span class="g3d__dim"></span>
+        </div>
+      </article>
+      <article class="g3d__card" data-i="3" tabindex="0">
         <div class="g3d__inner" style="--g1:#0f2a6b;--g2:#38bdf8">
           <div class="g3d__art"><span class="g3d__photo" role="img" aria-label="AutoService" style="background-image:url(/images/projects/autoservice.jpg);background-position:50% 40%"></span><span class="g3d__badge" data-badge>Exemple</span><span class="g3d__shine"></span><span class="g3d__flash"></span></div>
           <div class="g3d__info"><small data-cat>Site de garage automobile</small><h3>AutoService</h3><a class="g3d__open" href="https://vpauk81.github.io/WEBWORKS/demos/autoservice/index.html?lang=fr&amp;from=site" target="_blank" rel="noopener" draggable="false" data-open>Ouvrir ↗</a></div>
           <span class="g3d__dim"></span>
         </div>
       </article>
-      <article class="g3d__card" data-i="3" tabindex="0">
+      <article class="g3d__card" data-i="4" tabindex="0">
         <div class="g3d__inner" style="--g1:#2e1d0c;--g2:#f59e0b">
           <div class="g3d__art"><span class="g3d__photo" role="img" aria-label="Crown &amp; Blade" style="background-image:url(/images/projects/barbershop.jpg);background-position:50% 55%"></span><span class="g3d__badge" data-badge>Exemple</span><span class="g3d__shine"></span><span class="g3d__flash"></span></div>
           <div class="g3d__info"><small data-cat>Barbier avec réservation en ligne</small><h3>Crown &amp; Blade</h3><a class="g3d__open" href="https://vpauk81.github.io/WEBWORKS/demos/barbershop/index.html?lang=fr&amp;from=site" target="_blank" rel="noopener" draggable="false" data-open>Ouvrir ↗</a></div>
           <span class="g3d__dim"></span>
         </div>
       </article>
-      <article class="g3d__card" data-i="4" tabindex="0">
+      <article class="g3d__card" data-i="5" tabindex="0">
         <div class="g3d__inner" style="--g1:#24205e;--g2:#a78bfa">
           <div class="g3d__art"><span class="g3d__photo" role="img" aria-label="VoltForge" style="background-image:url(/images/projects/electronics.jpg);background-position:50% 50%"></span><span class="g3d__badge" data-badge>Exemple</span><span class="g3d__shine"></span><span class="g3d__flash"></span></div>
           <div class="g3d__info"><small data-cat>Configurateur électronique</small><h3>VoltForge</h3><a class="g3d__open" href="https://vpauk81.github.io/WEBWORKS/demos/electronics/index.html?lang=fr&amp;from=site" target="_blank" rel="noopener" draggable="false" data-open>Ouvrir ↗</a></div>
           <span class="g3d__dim"></span>
         </div>
       </article>
-      <article class="g3d__card" data-i="5" tabindex="0">
+      <article class="g3d__card" data-i="6" tabindex="0">
         <div class="g3d__inner" style="--g1:#123d22;--g2:#a3e635">
           <div class="g3d__art"><span class="g3d__photo" role="img" aria-label="OrderFlow" style="background-image:url(/images/projects/business.jpg);background-position:50% 55%"></span><span class="g3d__badge" data-badge>Exemple</span><span class="g3d__shine"></span><span class="g3d__flash"></span></div>
           <div class="g3d__info"><small data-cat>Gestion des commandes</small><h3>OrderFlow</h3><a class="g3d__open" href="https://vpauk81.github.io/WEBWORKS/demos/business-tools/index.html?lang=fr&amp;from=site" target="_blank" rel="noopener" draggable="false" data-open>Ouvrir ↗</a></div>
           <span class="g3d__dim"></span>
         </div>
       </article>
-      <article class="g3d__card" data-i="6" tabindex="0">
+      <article class="g3d__card" data-i="7" tabindex="0">
         <div class="g3d__inner" style="--g1:#0c3b4d;--g2:#67e8f9">
           <div class="g3d__art"><span class="g3d__photo" role="img" aria-label="ClearForm" style="background-image:url(/images/projects/forms.jpg);background-position:50% 40%"></span><span class="g3d__badge" data-badge>Exemple</span><span class="g3d__shine"></span><span class="g3d__flash"></span></div>
           <div class="g3d__info"><small data-cat>Formulaires de contact intelligents</small><h3>ClearForm</h3><a class="g3d__open" href="https://vpauk81.github.io/WEBWORKS/demos/contact-forms/index.html?lang=fr&amp;from=site" target="_blank" rel="noopener" draggable="false" data-open>Ouvrir ↗</a></div>
           <span class="g3d__dim"></span>
         </div>
       </article>
-      <article class="g3d__card" data-i="7" tabindex="0">
+      <article class="g3d__card" data-i="8" tabindex="0">
         <div class="g3d__inner" style="--g1:#5a1159;--g2:#ff6bcb">
           <div class="g3d__art"><span class="g3d__photo" role="img" aria-label="Bloom" style="background-image:url(/images/projects/beauty.jpg);background-position:40% 35%"></span><span class="g3d__badge" data-badge>Exemple</span><span class="g3d__shine"></span><span class="g3d__flash"></span></div>
           <div class="g3d__info"><small data-cat>Site de salon de beauté</small><h3>Bloom</h3><a class="g3d__open" href="https://vpauk81.github.io/WEBWORKS/demos/women/index.html?lang=fr&amp;from=site" target="_blank" rel="noopener" draggable="false" data-open>Ouvrir ↗</a></div>
@@ -331,6 +338,47 @@
           </div>
           <p class="g3d__hint" data-i18n="gal.hint">Parcourez les projets avec les flèches ou en glissant — cliquez sur une carte pour ouvrir l'exemple</p>
         </div>
+
+        <!-- Витрина примеров в рамках. Первый пример — интернет-магазин AURELIQ; следующие примеры добавлять ниже таким же блоком -->
+        <section class="aq-worlds reveal" id="aqWorlds" aria-labelledby="aqTitle">
+          <div class="section__head">
+            <div>
+              <p class="eyebrow" data-scramble data-i18n="aq.kicker">Portfolio</p>
+              <h2 class="section__title" id="aqTitle" data-i18n-html="aq.title">Exemples de <span class="accent">mes réalisations</span></h2>
+            </div>
+          </div>
+          <p class="aq-worlds__sub" data-i18n="aq.sub">Cliquez sur un cadre pour ouvrir l’exemple</p>
+          <div class="aq-worlds__grid">
+            <a class="aq-world" data-demo="aureliq" href="https://vpauk81.github.io/WEBWORKS/demos/aureliq/index.html?from=site" target="_blank" rel="noopener"><img src="/images/worlds/floral.jpg" alt="" loading="lazy" draggable="false"><span><small>AURELIQ</small><b data-i18n="aq.w.floral">Boutique de parfums en ligne</b></span></a>
+            <a class="aq-world" data-ext="https://luminous-profiterole.netlify.app/" href="https://luminous-profiterole.netlify.app/?from=site" target="_blank" rel="noopener"><img src="/images/projects/arduino-mega.jpg" alt="" loading="lazy" draggable="false"><span><small>ESP32 Firmware Studio</small><b data-i18n="gal.c.esp32">Boutique de firmwares Arduino / ESP32</b></span></a>
+            <a class="aq-world" data-demo="women" href="https://vpauk81.github.io/WEBWORKS/demos/women/index.html?from=site" target="_blank" rel="noopener"><img src="/images/projects/beauty.jpg" alt="" loading="lazy" draggable="false"><span><small>Bloom</small><b data-i18n="gal.c.beauty">Site de salon de beauté</b></span></a>
+            <a class="aq-world" data-demo="autoservice" href="https://vpauk81.github.io/WEBWORKS/demos/autoservice/index.html?from=site" target="_blank" rel="noopener"><img src="/images/projects/autoservice.jpg" alt="" loading="lazy" draggable="false"><span><small>AutoService</small><b data-i18n="gal.c.autoservice">Site de garage automobile</b></span></a>
+            <div class="aq-world aq-world--yours" role="button" tabindex="0" aria-expanded="false">
+              <div class="aq-flip">
+                <div class="aq-front">
+                  <span class="aq-gy" aria-hidden="true"><span class="gy-aurora"></span><span class="gy-site"><i></i><b class="gy-nav"></b><b class="gy-h1"></b><b class="gy-h2"></b><b class="gy-cta"></b><b class="gy-pic"></b><b class="gy-c1"></b><b class="gy-c2"></b><b class="gy-c3"></b></span><span class="aq-spark s1"></span><span class="aq-spark s2"></span><span class="aq-spark s3"></span></span>
+                  <span class="gy-big" data-i18n="gal.y.name">Votre site pourrait être ici</span>
+                  <span class="aq-go" data-i18n="aq.y.more">Cliquez pour voir ce que vous obtenez</span>
+                </div>
+                <div class="aq-back">
+                  <h4 data-i18n="aq.y.t">Votre site aura</h4>
+                  <ul>
+                    <li data-i18n="aq.y.b1">Un design pour votre activité — pas un modèle</li>
+                    <li data-i18n="aq.y.b2">Beau sur mobile et sur ordinateur</li>
+                    <li data-i18n="aq.y.b3">Plusieurs langues pour vos clients</li>
+                    <li data-i18n="aq.y.b4">Formulaires, commandes, boutique — selon vos besoins</li>
+                  </ul>
+                  <button class="aq-start" type="button" data-open-order data-i18n="gal.y.go">Lancer un projet →</button>
+                  <button class="aq-backbtn" type="button" data-aq-back data-i18n="aq.y.back">← Retour</button>
+                </div>
+              </div>
+            </div>
+            <a class="aq-world" data-demo="barbershop" href="https://vpauk81.github.io/WEBWORKS/demos/barbershop/index.html?from=site" target="_blank" rel="noopener"><img src="/images/projects/barbershop.jpg" alt="" loading="lazy" draggable="false"><span><small>Crown &amp; Blade</small><b data-i18n="gal.c.barbershop">Barbier avec réservation en ligne</b></span></a>
+            <a class="aq-world" data-demo="electronics" href="https://vpauk81.github.io/WEBWORKS/demos/electronics/index.html?from=site" target="_blank" rel="noopener"><img src="/images/projects/electronics.jpg" alt="" loading="lazy" draggable="false"><span><small>VoltForge</small><b data-i18n="gal.c.electronics">Configurateur électronique</b></span></a>
+            <a class="aq-world" data-demo="business-tools" href="https://vpauk81.github.io/WEBWORKS/demos/business-tools/index.html?from=site" target="_blank" rel="noopener"><img src="/images/projects/business.jpg" alt="" loading="lazy" draggable="false"><span><small>OrderFlow</small><b data-i18n="gal.c.business">Gestion des commandes</b></span></a>
+            <a class="aq-world" data-demo="contact-forms" href="https://vpauk81.github.io/WEBWORKS/demos/contact-forms/index.html?from=site" target="_blank" rel="noopener"><img src="/images/projects/forms.jpg" alt="" loading="lazy" draggable="false"><span><small>ClearForm</small><b data-i18n="gal.c.forms">Formulaires de contact intelligents</b></span></a>
+          </div>
+        </section>
 
         <div class="browser-stage" id="browserStage">
         <div class="browser is-collapsed" id="browser">
@@ -870,12 +918,12 @@
 
   <script src="/js/i18n.js?v=8"></script>
   <script src="/js/i18n-extra.js?v=5"></script>
-  <script src="/js/i18n-extra2.js?v=7"></script>
+  <script src="/js/i18n-extra2.js?v=8"></script>
   <script src="/js/i18n-extra3.js?v=1"></script>
-  <script src="/js/i18n-extra4.js?v=17"></script>
+  <script src="/js/i18n-extra4.js?v=22"></script>
   <script src="/js/inquiry.js?v=4"></script>
   <script src="/js/emblems.js?v=18"></script>
-  <script src="/js/main.js?v=129"></script>
+  <script src="/js/main.js?v=138"></script>
   <script src="/js/gallery-yours.js?v=1"></script>
   <script src="/js/share.js?v=1"></script>
   <script src="/js/stats.js?v=1"></script>

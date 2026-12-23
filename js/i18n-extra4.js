@@ -232,3 +232,25 @@ I18N.add({
     "faq.eyebrow": "✦ Preguntas frecuentes", "faq.title": 'Preguntas <span class="accent">frecuentes</span>'
   }
 });
+
+/* Блок «Выберите свой мир» (пример интернет-магазина AURELIQ) */
+I18N.add({
+  en: { "aq.kicker": "Portfolio", "aq.title": 'Examples of <span class="accent">my work</span>', "aq.sub": "Click a frame to open the example", "aq.w.floral": "Online perfume store", "aq.w.fresh": "Fresh", "aq.w.woody": "Woody", "aq.w.oriental": "Oriental" },
+  pl: { "aq.kicker": "Portfolio", "aq.title": 'Przykłady <span class="accent">moich prac</span>', "aq.sub": "Kliknij ramkę, aby otworzyć przykład", "aq.w.floral": "Sklep internetowy z perfumami", "aq.w.fresh": "Świeże", "aq.w.woody": "Drzewne", "aq.w.oriental": "Orientalne" },
+  de: { "aq.kicker": "Portfolio", "aq.title": 'Beispiele <span class="accent">meiner Arbeiten</span>', "aq.sub": "Klicken Sie auf einen Rahmen, um das Beispiel zu öffnen", "aq.w.floral": "Online-Parfümshop", "aq.w.fresh": "Frisch", "aq.w.woody": "Holzig", "aq.w.oriental": "Orientalisch" },
+  fr: { "aq.kicker": "Portfolio", "aq.title": 'Exemples de <span class="accent">mes réalisations</span>', "aq.sub": "Cliquez sur un cadre pour ouvrir l’exemple", "aq.w.floral": "Boutique de parfums en ligne", "aq.w.fresh": "Frais", "aq.w.woody": "Boisés", "aq.w.oriental": "Orientaux" },
+  it: { "aq.kicker": "Portfolio", "aq.title": 'Esempi dei <span class="accent">miei lavori</span>', "aq.sub": "Fai clic su una cornice per aprire l’esempio", "aq.w.floral": "Negozio online di profumi", "aq.w.fresh": "Freschi", "aq.w.woody": "Legnosi", "aq.w.oriental": "Orientali" },
+  es: { "aq.kicker": "Portafolio", "aq.title": 'Ejemplos de <span class="accent">mis trabajos</span>', "aq.sub": "Haz clic en un marco para abrir el ejemplo", "aq.w.floral": "Tienda online de perfumes", "aq.w.fresh": "Frescos", "aq.w.woody": "Amaderados", "aq.w.oriental": "Orientales" },
+  ru: { "aq.kicker": "Портфолио", "aq.title": 'Примеры <span class="accent">моих работ</span>', "aq.sub": "Нажмите на рамку, чтобы открыть пример", "aq.w.floral": "Интернет-магазин парфюмерии", "aq.w.fresh": "Свежие", "aq.w.woody": "Древесные", "aq.w.oriental": "Восточные" }
+});
+
+/* Рамка «Здесь может быть ваш сайт»: обратная сторона */
+I18N.add({
+  en: { "aq.y.more": "Tap to see what you get", "aq.y.t": "Your website will have", "aq.y.b1": "A design made for your business — not a template", "aq.y.b2": "Looks great on phone and computer", "aq.y.b3": "Several languages for your customers", "aq.y.b4": "Forms, orders, a shop — whatever you need", "aq.y.back": "← Back" },
+  pl: { "aq.y.more": "Kliknij, by zobaczyć, co dostajesz", "aq.y.t": "Twoja strona będzie mieć", "aq.y.b1": "Projekt stworzony pod Twoją firmę — nie szablon", "aq.y.b2": "Świetnie wygląda na telefonie i komputerze", "aq.y.b3": "Kilka języków dla Twoich klientów", "aq.y.b4": "Formularze, zamówienia, sklep — co tylko potrzeba", "aq.y.back": "← Wróć" },
+  de: { "aq.y.more": "Tippen, um zu sehen, was Sie bekommen", "aq.y.t": "Ihre Website bekommt", "aq.y.b1": "Ein Design für Ihr Unternehmen — keine Vorlage", "aq.y.b2": "Sieht auf Handy und Computer gut aus", "aq.y.b3": "Mehrere Sprachen für Ihre Kunden", "aq.y.b4": "Formulare, Bestellungen, Shop — was Sie brauchen", "aq.y.back": "← Zurück" },
+  fr: { "aq.y.more": "Cliquez pour voir ce que vous obtenez", "aq.y.t": "Votre site aura", "aq.y.b1": "Un design pour votre activité — pas un modèle", "aq.y.b2": "Beau sur mobile et sur ordinateur", "aq.y.b3": "Plusieurs langues pour vos clients", "aq.y.b4": "Formulaires, commandes, boutique — selon vos besoins", "aq.y.back": "← Retour" },
+  it: { "aq.y.more": "Tocca per vedere cosa ottieni", "aq.y.t": "Il tuo sito avrà", "aq.y.b1": "Un design per la tua attività — non un modello", "aq.y.b2": "Perfetto su telefono e computer", "aq.y.b3": "Più lingue per i tuoi clienti", "aq.y.b4": "Moduli, ordini, negozio — ciò che ti serve", "aq.y.back": "← Indietro" },
+  es: { "aq.y.more": "Pulsa para ver qué recibes", "aq.y.t": "Tu web tendrá", "aq.y.b1": "Un diseño para tu negocio — no una plantilla", "aq.y.b2": "Se ve bien en móvil y ordenador", "aq.y.b3": "Varios idiomas para tus clientes", "aq.y.b4": "Formularios, pedidos, tienda — lo que necesites", "aq.y.back": "← Volver" },
+  ru: { "aq.y.more": "Нажмите — покажу, что вы получите", "aq.y.t": "Ваш сайт получит", "aq.y.b1": "Дизайн под ваш бизнес — не шаблон", "aq.y.b2": "Красиво на телефоне и на компьютере", "aq.y.b3": "Несколько языков для ваших клиентов", "aq.y.b4": "Формы, заказы, магазин — всё, что нужно", "aq.y.back": "← Назад" }
+});

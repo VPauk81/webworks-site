@@ -2388,7 +2388,7 @@ ${message()}`);
       { key: "barbershop", name: "Crown & Blade", url: DEMO + "barbershop/index.html", g: ["#2e1d0c", "#f59e0b"], img: "/images/projects/barbershop.jpg", pos: "50% 55%" },
       { key: "electronics", name: "VoltForge", url: DEMO + "electronics/index.html", g: ["#24205e", "#a78bfa"], img: "/images/projects/electronics.jpg", pos: "50% 50%" },
       { key: "business", name: "OrderFlow", url: DEMO + "business-tools/index.html", g: ["#123d22", "#a3e635"], img: "/images/projects/business.jpg", pos: "50% 55%" },
-      { key: "forms", name: "ClearForm", url: DEMO + "contact-forms/index.html", g: ["#0c3b4d", "#67e8f9"], img: "/images/projects/forms.jpg", pos: "50% 40%" },
+      { key: "forms", name: "ClearForm", url: DEMO + "contact-forms/index.html", g: ["#0c3b4d", "#67e8f9"], img: "/images/projects/forms.jpg?v=2", pos: "50% 40%" },
       { key: "beauty", name: "Bloom", url: DEMO + "women/index.html", g: ["#5a1159", "#ff6bcb"], img: "/images/projects/beauty.jpg", pos: "40% 35%" }
     ];
 

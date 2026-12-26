@@ -2386,10 +2386,10 @@ ${message()}`);
       { key: "aureliq", name: "AURELIQ", url: DEMO + "aureliq/index.html", g: ["#2a1230", "#e8b57a"], img: "/images/projects/aureliq.jpg", pos: "60% 55%", frame: true },
       { key: "autoservice", name: "AutoService", url: DEMO + "autoservice/index.html", g: ["#0f2a6b", "#38bdf8"], img: "/images/projects/autoservice.jpg?v=3", pos: "50% 40%" },
       { key: "barbershop", name: "Crown & Blade", url: DEMO + "barbershop/index.html", g: ["#2e1d0c", "#f59e0b"], img: "/images/projects/barbershop.jpg?v=2", pos: "50% 55%" },
-      { key: "electronics", name: "VoltForge", url: DEMO + "electronics/index.html", g: ["#24205e", "#a78bfa"], img: "/images/projects/electronics.jpg", pos: "50% 50%" },
-      { key: "business", name: "OrderFlow", url: DEMO + "business-tools/index.html", g: ["#123d22", "#a3e635"], img: "/images/projects/business.jpg", pos: "50% 55%" },
+      { key: "electronics", name: "VoltForge", url: DEMO + "electronics/index.html", g: ["#24205e", "#a78bfa"], img: "/images/projects/electronics.jpg?v=2", pos: "50% 50%" },
+      { key: "business", name: "OrderFlow", url: DEMO + "business-tools/index.html", g: ["#123d22", "#a3e635"], img: "/images/projects/business.jpg?v=2", pos: "50% 55%" },
       { key: "forms", name: "ClearForm", url: DEMO + "contact-forms/index.html", g: ["#0c3b4d", "#67e8f9"], img: "/images/projects/forms.jpg?v=2", pos: "50% 40%" },
-      { key: "beauty", name: "Bloom", url: DEMO + "women/index.html", g: ["#5a1159", "#ff6bcb"], img: "/images/projects/beauty.jpg", pos: "40% 35%" }
+      { key: "beauty", name: "Bloom", url: DEMO + "women/index.html", g: ["#5a1159", "#ff6bcb"], img: "/images/projects/beauty.jpg?v=2", pos: "40% 35%" }
     ];
 
     /* ---------- анимированные SVG-иллюстрации ---------- */

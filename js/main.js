@@ -2385,7 +2385,7 @@ ${message()}`);
       { key: "esp32", name: "ESP32 Firmware Studio", url: "https://luminous-profiterole.netlify.app/", langs: ["ru", "pl", "en", "de"], g: ["#0b3b37", "#3ee6b4"], live: true, img: "/images/projects/arduino-mega.jpg", pos: "45% 55%" },
       { key: "aureliq", name: "AURELIQ", url: DEMO + "aureliq/index.html", g: ["#2a1230", "#e8b57a"], img: "/images/projects/aureliq.jpg", pos: "60% 55%", frame: true },
       { key: "autoservice", name: "AutoService", url: DEMO + "autoservice/index.html", g: ["#0f2a6b", "#38bdf8"], img: "/images/projects/autoservice.jpg?v=3", pos: "50% 40%" },
-      { key: "barbershop", name: "Crown & Blade", url: DEMO + "barbershop/index.html", g: ["#2e1d0c", "#f59e0b"], img: "/images/projects/barbershop.jpg", pos: "50% 55%" },
+      { key: "barbershop", name: "Crown & Blade", url: DEMO + "barbershop/index.html", g: ["#2e1d0c", "#f59e0b"], img: "/images/projects/barbershop.jpg?v=2", pos: "50% 55%" },
       { key: "electronics", name: "VoltForge", url: DEMO + "electronics/index.html", g: ["#24205e", "#a78bfa"], img: "/images/projects/electronics.jpg", pos: "50% 50%" },
       { key: "business", name: "OrderFlow", url: DEMO + "business-tools/index.html", g: ["#123d22", "#a3e635"], img: "/images/projects/business.jpg", pos: "50% 55%" },
       { key: "forms", name: "ClearForm", url: DEMO + "contact-forms/index.html", g: ["#0c3b4d", "#67e8f9"], img: "/images/projects/forms.jpg?v=2", pos: "50% 40%" },

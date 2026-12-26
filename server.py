@@ -365,6 +365,7 @@ GIT_SYNC = os.environ.get("GIT_SYNC", "0" if os.environ.get("DATA_DIR") else "1"
 SYNC_FILES = ("data/prices.json", "data/reviews-public.json")
 _sync = {"timer": None, "state": "idle", "msg": "", "time": None}
 _sync_lock = threading.Lock()
+_run_lock = threading.Lock()   # две отправки не должны идти одновременно (иначе GitHub отклоняет вторую)
 
 
 def write_public_reviews():
@@ -407,6 +408,26 @@ def _rebuild_pages():
 
 
 def _do_sync():
+    with _run_lock:
+        _do_sync_locked()
+
+
+def _push_with_retry():
+    """push; если GitHub отклонил (ветка успела измениться) — забрать изменения и повторить."""
+    out = ""
+    for attempt in range(4):
+        code, out = _git("push")
+        if code == 0:
+            return
+        time.sleep(2 + attempt * 2)
+        code, pout = _git("pull", "--rebase", "--autostash")
+        if code:
+            _git("rebase", "--abort")
+            raise RuntimeError("не удалось забрать изменения с GitHub: " + pout[-300:])
+    raise RuntimeError(out[-300:])
+
+
+def _do_sync_locked():
     try:
         write_public_reviews()
         files = SYNC_FILES + _rebuild_pages()
@@ -421,9 +442,7 @@ def _do_sync():
             if code:
                 _git("rebase", "--abort")
                 raise RuntimeError("не удалось забрать изменения с GitHub: " + out[-300:])
-            code, out = _git("push")
-            if code:
-                raise RuntimeError(out[-300:])
+            _push_with_retry()
             state, msg = "ok", "Отправлено на GitHub — сайт обновится через 1–2 минуты"
     except Exception as e:  # noqa: BLE001 — сайт должен работать, даже если GitHub недоступен
         state, msg = "error", f"Не отправлено на GitHub: {e}"

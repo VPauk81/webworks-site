@@ -1,5 +1,36 @@
 [
   {
+    "id": "R-0010",
+    "name": "Владимир",
+    "role": "Girteka",
+    "text": "Здравствуйте, я очень доволен компанией и общением с менеджерами, особенно  Вячеславу который был закреплён за мной на весь период работы. Если коротко то работой я доволен, моя фирма прибавила в прибыли. Спасибо. Рекомендую!",
+    "rating": 5,
+    "date": "2026-12-12T08:48:00.213Z",
+    "verified": false,
+    "lang": "ru",
+    "tr": {
+      "en": "Hello! I am very satisfied with the company and my interactions with the managers, especially Vyacheslav, who was assigned to me for the entire duration of the work. In short, I am satisfied with the work. My company has seen an increase in profits. Thank you. I recommend it!",
+      "pl": "Dzień dobry, jestem bardzo zadowolony z firmy i kontaktu z menedżerami, zwłaszcza z Wiaczesławem, który był mi przydzielony przez cały okres współpracy. Krótko mówiąc, jestem zadowolony z pracy, moja firma zwiększyła zyski. Dziękuję. Polecam!",
+      "de": "Hallo, ich bin sehr zufrieden mit dem Unternehmen und der Kommunikation mit den Managern, insbesondere mit Wjatscheslaw, der mir während der gesamten Arbeitsdauer zugewiesen war. Kurz gesagt, ich bin mit der Arbeit zufrieden, mein Unternehmen hat mehr Gewinn erzielt. Danke. Ich kann es nur empfehlen!",
+      "fr": "Bonjour, je suis très satisfait de l'entreprise et de mes échanges avec les gestionnaires, en particulier avec Viacheslav, qui m'a été attribué pour toute la durée de la collaboration. En bref, je suis satisfait du travail ; les bénéfices de mon entreprise ont augmenté. Merci. Je recommande !",
+      "it": "Buongiorno, sono molto soddisfatto dell'azienda e della comunicazione con i manager, in particolare con Vyacheslav, che mi è stato assegnato per tutto il periodo di lavoro. In breve, sono soddisfatto del lavoro, la mia azienda ha aumentato i profitti. Grazie. Lo consiglio!",
+      "es": "Hola, estoy muy contento con la empresa y con la comunicación con los gestores, especialmente con Viacheslav, que se encargó de mí durante todo el periodo de trabajo. En resumen, estoy contento con el trabajo, mi empresa ha aumentado sus beneficios. Gracias. ¡Lo recomiendo!"
+    },
+    "reply": {
+      "text": "Здравствуйте! Большое спасибо за тёплые слова и рекомендацию. Нам было приятно работать с вами. Очень рады, что прибыль вашей фирмы выросла, это лучшая оценка нашей работы. Если понадобятся доработки или появятся новые задачи, пишите, всегда поможем. Желаем вашему делу дальнейшего роста!",
+      "date": "2026-12-26T15:41:27+00:00",
+      "lang": "ru",
+      "tr": {
+        "en": "Hello! Thank you so much for your kind words and recommendation. It was a pleasure working with you. We are very pleased that your company's profits have increased. This is the best assessment of our work. If you need any refinements or new tasks come up, please let us know. We'll always be happy to help. We wish your business continued growth!",
+        "pl": "Dzień dobry! Bardzo dziękuję za miłe słowa i polecenie. Miło nam było z Państwem współpracować. Bardzo się cieszymy, że zyski Państwa firmy wzrosły – to najlepsza ocena naszej pracy. Jeśli zajdzie potrzeba wprowadzenia poprawek lub pojawią się nowe zadania, proszę pisać – zawsze chętnie pomożemy. Życzymy Państwa firmie dalszego rozwoju!",
+        "de": "Guten Tag! Vielen Dank für Ihre freundlichen Worte und Ihre Empfehlung. Es war uns eine Freude, mit Ihnen zusammenzuarbeiten. Wir freuen uns sehr, dass der Gewinn Ihres Unternehmens gestiegen ist. Das ist die beste Bewertung unserer Arbeit. Wenn Verbesserungen erforderlich sind oder neue Aufgaben hinzukommen, schreiben Sie uns bitte. Wir helfen Ihnen jederzeit gerne weiter. Wir wünschen Ihrem Unternehmen weiterhin viel Erfolg!",
+        "fr": "Bonjour ! Merci beaucoup pour vos aimables paroles et votre recommandation. Ce fut un plaisir de travailler avec vous. Nous sommes très heureux que les bénéfices de votre entreprise aient augmenté ; c'est la meilleure évaluation de notre travail. Si des améliorations sont nécessaires ou si de nouvelles tâches se présentent, n'hésitez pas à nous écrire ; nous serons toujours là pour vous aider. Nous souhaitons à votre entreprise de continuer à se développer !",
+        "it": "Buongiorno! Grazie mille per le vostre gentili parole e per la raccomandazione. È stato un piacere lavorare con voi. Siamo molto lieti che i profitti della vostra azienda siano aumentati: questa è la migliore valutazione del nostro lavoro. Se fossero necessari ulteriori perfezionamenti o dovessero presentarsi nuovi compiti, scriveteci: saremo sempre pronti ad aiutarvi. Auguriamo alla vostra attività un'ulteriore crescita!",
+        "es": "¡Hola! Muchas gracias por sus amables palabras y su recomendación. Ha sido un placer trabajar con ustedes. Nos alegra mucho que los beneficios de su empresa hayan aumentado; es la mejor valoración de nuestro trabajo. Si necesitáis mejoras o surgen nuevas tareas, escribidnos. Siempre estaremos encantados de ayudaros. ¡Les deseamos un mayor crecimiento a su negocio!"
+      }
+    }
+  },
+  {
     "id": "0dd84110f922",
     "name": "Marek K.",
     "role": "",

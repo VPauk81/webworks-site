@@ -2382,7 +2382,7 @@ ${message()}`);
     const DEMO = "https://vpauk81.github.io/WEBWORKS/demos/";
     // img — путь к скриншоту проекта (например "/images/projects/autoservice.jpg?v=3"); пусто — анимированная иллюстрация
     const P = [
-      { key: "esp32", name: "ESP32 Firmware Studio", url: "https://luminous-profiterole.netlify.app/", langs: ["ru", "pl", "en", "de"], g: ["#0b3b37", "#3ee6b4"], live: true, img: "/images/projects/arduino-mega.jpg", pos: "45% 55%" },
+      { key: "esp32", name: "ESP32 Firmware Studio", url: "https://arduino-esp.netlify.app/", langs: ["ru", "pl", "en", "de"], g: ["#0b3b37", "#3ee6b4"], live: true, img: "/images/projects/arduino-mega.jpg", pos: "45% 55%" },
       { key: "aureliq", name: "AURELIQ", url: DEMO + "aureliq/index.html", g: ["#2a1230", "#e8b57a"], img: "/images/projects/aureliq.jpg", pos: "60% 55%", frame: true },
       { key: "autoservice", name: "AutoService", url: DEMO + "autoservice/index.html", g: ["#0f2a6b", "#38bdf8"], img: "/images/projects/autoservice.jpg?v=3", pos: "50% 40%" },
       { key: "barbershop", name: "Crown & Blade", url: DEMO + "barbershop/index.html", g: ["#2e1d0c", "#f59e0b"], img: "/images/projects/barbershop.jpg?v=2", pos: "50% 55%" },

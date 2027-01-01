@@ -2796,7 +2796,7 @@ body .pf-cover__hint { font-size: 12px; }
 .cx-tick.swap .cx-tick__name { animation-delay: .05s; } .cx-tick.swap .cx-tick__price { animation-delay: .1s; }
 @keyframes cxSwap { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 /* кнопка-призыв вместо серой подсказки */
-.cx-cover .pf-cover__hint.cx-cta { margin-top: 14px; padding: 11px 24px; border-radius: 999px; text-transform: none; letter-spacing: .01em; font: 800 14px "Manrope", sans-serif; color: #0e1a05;
+.pf-cover__hint.cx-cta { margin-top: 14px; padding: 11px 24px; border-radius: 999px; text-transform: none; letter-spacing: .01em; font: 800 14px "Manrope", sans-serif; color: #0e1a05;
   background: linear-gradient(135deg, #e6ffae, #b8ff5c); box-shadow: 0 0 0 4px rgba(184,255,92,.16), 0 10px 26px -8px rgba(184,255,92,.75); animation: cxCta 2.4s ease-in-out infinite; }
 @keyframes cxCta { 0%, 100% { transform: translateY(0); box-shadow: 0 0 0 4px rgba(184,255,92,.16), 0 10px 26px -8px rgba(184,255,92,.75); } 50% { transform: translateY(-3px); box-shadow: 0 0 0 9px rgba(184,255,92,.05), 0 14px 30px -8px rgba(184,255,92,.9); } }
 @media (max-width: 600px) { .cx-tick { padding: 9px 14px 9px 12px; } .cx-tick__name { font-size: 14px; } .cx-tick__price { font-size: 19px; } .cx-cover .pf-cover__sub { font-size: 13.5px; } }
@@ -2832,3 +2832,19 @@ html.light .calc-dock__days { color: #3a3160; }
   .ask-btn__ico { width: 28px; height: 28px; font-size: 15px; }
 }
 @media (max-width: 600px) { .calc-dock { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 46px); left: 10px; right: 10px; } }
+
+/* ===== Обложки «Как рождается сайт» и «Соберите свой проект»: подсказка «нажмите» — как в «Примерах моих работ» ===== */
+.st-cover .pf-play, .cx-cover .pf-play { background: radial-gradient(circle at 35% 30%, #f4ffd6, #b8ff5c 55%, #7fd62a); color: #0e1a05; box-shadow: 0 0 0 5px rgba(184,255,92,.18), 0 0 30px 5px rgba(184,255,92,.5), 0 12px 24px -6px rgba(0,0,0,.7); animation: cvOrb 2.2s ease-in-out infinite; }
+.st-cover .pf-play::before, .st-cover .pf-play::after, .cx-cover .pf-play::before, .cx-cover .pf-play::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #b8ff5c; opacity: 0; animation: aqWave 2.2s ease-out infinite; pointer-events: none; }
+.st-cover .pf-play::after, .cx-cover .pf-play::after { animation-delay: 1.1s; }
+.st-cover .pf-play__ring circle, .cx-cover .pf-play__ring circle { stroke: #fff; }
+@keyframes cvOrb { 0%, 100% { scale: 1; } 50% { scale: 1.09; } }
+.cv-sp { position: absolute; width: 17px; height: 17px; margin: -8px 0 0 -8px; opacity: 0; z-index: 2; pointer-events: none; animation: aqSp 2.8s ease-in-out infinite;
+  background: radial-gradient(circle, #fff 0 14%, rgba(255,236,170,.9) 16%, transparent 60%); clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); filter: drop-shadow(0 0 5px #ffe9a8); }
+.cv-sp.s1 { left: 27%; top: 30%; } .cv-sp.s2 { left: 72%; top: 24%; animation-delay: .7s; width: 12px; height: 12px; }
+.cv-sp.s3 { left: 24%; top: 70%; animation-delay: 1.4s; width: 12px; height: 12px; } .cv-sp.s4 { left: 74%; top: 68%; animation-delay: 2.1s; }
+@media (prefers-reduced-motion: reduce) { .st-cover .pf-play, .cx-cover .pf-play, .st-cover .pf-play::before, .st-cover .pf-play::after, .cx-cover .pf-play::before, .cx-cover .pf-play::after, .cv-sp { animation: none !important; } .cv-sp { opacity: 0; } }
+/* обложка «Как рождается сайт» чуть выше, чтобы поместились светящаяся кнопка с волнами и капсула «Посмотреть…» */
+.story__stage#storyStage.is-collapsed, .st-cover#stCover { height: 292px; }
+@media (min-width: 1600px) { .story__stage#storyStage.is-collapsed, .st-cover#stCover { height: 312px; } }
+@media (max-width: 600px) { .story__stage#storyStage.is-collapsed, .st-cover#stCover { height: 330px; } }

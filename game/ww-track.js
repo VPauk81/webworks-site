@@ -1,6 +1,6 @@
 /* Статистика игры для таблицы WebWorks (лист Visits, столбец «Играли в игру»).
    Работает только если игру открыли с главного сайта (в ссылке есть ?vid=номер визита). Без имени, без IP.
-   Шлёт: «начал играть» (первое касание игры), раз в минуту «играет — сколько» и «играл — сколько» при выходе. */
+   Шлёт: «начал играть» (первое касание игры), «играл — сколько» каждые 20 секунд и при выходе. */
 (function () {
   try {
     var q = new URLSearchParams(location.search), vid = q.get("vid") || "";
@@ -18,7 +18,8 @@
     }
     function start() {
       if (playing) return; playing = true; t0 = Date.now(); send("play");
-      tick = setInterval(function () { if (!document.hidden) send("progress"); }, 60000);
+      // каждые 20 с записываем «Играл — сколько»: если вкладку закроют и сигнал выхода не дойдёт, в таблице останется последнее время
+      tick = setInterval(function () { if (!document.hidden && t0) send("left"); }, 20000);
     }
     function stop(state) { if (!playing) return; if (t0) { secs += (Date.now() - t0) / 1000; t0 = 0; } send(state); }
     // «начал играть» = первое касание игры (не кнопки меню), а не просто открытие страницы и выбор «Малыш / Ребёнок»

@@ -21,8 +21,12 @@
       tick = setInterval(function () { if (!document.hidden) send("progress"); }, 60000);
     }
     function stop(state) { if (!playing) return; if (t0) { secs += (Date.now() - t0) / 1000; t0 = 0; } send(state); }
-    // «начал играть» = первое касание игры (холст с картинкой), а не просто открытие страницы и выбор «Малыш / Ребёнок»
-    addEventListener("pointerdown", function (e) { if (e.target && e.target.tagName === "CANVAS") start(); }, true);
+    // «начал играть» = первое касание игры (не кнопки меню), а не просто открытие страницы и выбор «Малыш / Ребёнок»
+    addEventListener("pointerdown", function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      if (t.tagName === "CANVAS" || !t.closest("button,a,input,select,textarea,label,#zr")) start();   // касание игры, а не кнопки меню
+    }, true);
     document.addEventListener("visibilitychange", function () {
       if (!playing) return;
       if (document.hidden) stop("left"); else if (!t0) t0 = Date.now();

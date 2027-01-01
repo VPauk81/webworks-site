@@ -2351,7 +2351,28 @@ ${message()}`);
       paintTick(false);
       if (!tickTimer && !reduceMotion) tickTimer = setInterval(() => { if (document.hidden) return; tickI = (tickI + 1) % Object.keys(PRICE.types).length; paintTick(true); }, 2400);
     };
+    // плавающая полоска с ценой: пока вы выбираете в конструкторе и панель с ценой ушла за экран (на телефоне она внизу) — цена и срок всегда перед глазами
+    const dock = document.createElement("div");
+    dock.className = "calc-dock"; dock.setAttribute("aria-live", "polite"); dock.hidden = true;
+    dock.innerHTML = '<div class="calc-dock__sum"><small>≈</small><b data-dk-cost></b></div><span class="calc-dock__days" data-dk-days></span><button type="button" class="calc-dock__go" data-dk-go></button>';
+    document.body.appendChild(dock);
+    dock.querySelector("[data-dk-go]").addEventListener("click", () => root.querySelector("[data-order-calc]")?.click());
+    let dockGrid = false, dockCost = false;
+    const dockShow = () => { const on = dockGrid && !dockCost; if (on && dock.hidden) { dock.hidden = false; void dock.offsetWidth; } dock.classList.toggle("is-on", on); if (!on) setTimeout(() => { if (!dock.classList.contains("is-on")) dock.hidden = true; }, 350); };
+    const updateDock = () => {
+      dock.querySelector("[data-dk-cost]").textContent = money(quote().sum);
+      dock.querySelector("[data-dk-days]").textContent = (() => { const d = compute().days; return "~ " + d + " " + I18N.plural("calc.dayWord", d).replace(/^\d+\s*/, ""); })();
+      dock.querySelector("[data-dk-go]").textContent = t("inquiry_open");
+    };
+    if ("IntersectionObserver" in window) {
+      // конструктор на экране — полоска нужна; основная цена (большая сумма) целиком видна выше полоски — полоска уходит
+      const ioG = new IntersectionObserver(es => es.forEach(e => { dockGrid = e.isIntersecting; dockShow(); }), { threshold: 0.05 });
+      const ioC = new IntersectionObserver(es => es.forEach(e => { dockCost = e.isIntersecting && e.intersectionRatio >= 0.85; dockShow(); }),
+        { threshold: [0, .25, .5, .7, .85, 1], rootMargin: "0px 0px -84px 0px" });
+      ioG.observe(root.querySelector(".calc__grid")); ioC.observe(root.querySelector(".calc__cost-sum"));
+    }
     showCost = () => {
+      updateDock();
       renderTick();
       renderSvc();
       renderRate();

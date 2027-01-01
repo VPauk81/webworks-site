@@ -2653,9 +2653,23 @@ ${message()}`);
     $("#aqWorlds")?.addEventListener("click", e => { const a = e.target.closest(".aq-world[data-demo], .aq-world[data-ext]"); if (a) trackDemo(a.href); }, true);
     // сервер server.py отдаёт примеры из соседней папки (/_local_demos/); Live Server и другие — нет, тогда остаётся GitHub Pages
     if (aqLocal) fetch("/_local_demos/aureliq/index.html", { method: "HEAD" }).then(r => { if (r.ok) { aqBase = "/_local_demos/"; aqLinks(); texts(); } }).catch(() => {});
-    // витрина игры: открывается на языке сайта (игра сама читает ?lang=)
+    // витрина игры: открывается на языке сайта (игра сама читает ?lang=) и с номером визита (?vid=), чтобы в таблице (лист Visits,
+    // столбец «Играли в игру») было видно: открыл карточку → начал играть → сколько играл. Только с живого адреса, без имени и IP
     const gmCard = $("#gmCard");
-    if (gmCard) { const gmLink = () => { gmCard.href = `/game/?lang=${I18N.lang}`; }; gmLink(); document.addEventListener("langchange", gmLink); }
+    if (gmCard) {
+      const gmLink = () => { gmCard.href = `/game/?lang=${I18N.lang}${WW_VISIT ? "&vid=" + encodeURIComponent(WW_VISIT) : ""}`; };
+      gmLink(); document.addEventListener("langchange", gmLink);
+      gmCard.addEventListener("click", () => {
+        try {
+          if (!WW_VISIT || !/^(www\.)?webworks-studio\.com$|^(127\.0\.0\.1|localhost)$/.test(location.hostname) || navigator.webdriver || /Headless|Lighthouse/i.test(navigator.userAgent)) return;
+          const body = new URLSearchParams();
+          body.append("data", JSON.stringify({ type: "visit", event: "game_progress", gameState: "open", gameTs: Date.now(), visitId: WW_VISIT, siteLang: I18N.lang,
+            diagnostic: /^(127\.0\.0\.1|localhost)$/.test(location.hostname), site: "main", pageUrl: location.href, userAgent: navigator.userAgent,
+            timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "", browserLang: navigator.language || "" }));
+          fetch("https://script.google.com/macros/s/AKfycbxcdVTHhxzfBV_wGtIFaM089sVgyTaMsQl_28nspfn6khEd59jac_ONeplNrmmbtZFY8g/exec", { method: "POST", body, keepalive: true }).catch(() => {});
+        } catch (e) {}
+      });
+    }
     // «Примеры моих работ»: сначала колода карт (все рамки лежат стопкой), по нажатию карты раскладываются в ряды
     const aqGrid = $("#aqGrid"), aqOpen = $("#aqDeckOpen"), aqHint = $("#aqDeckHint");
     if (aqGrid && aqOpen) {

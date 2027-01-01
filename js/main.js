@@ -2653,6 +2653,9 @@ ${message()}`);
     $("#aqWorlds")?.addEventListener("click", e => { const a = e.target.closest(".aq-world[data-demo], .aq-world[data-ext]"); if (a) trackDemo(a.href); }, true);
     // сервер server.py отдаёт примеры из соседней папки (/_local_demos/); Live Server и другие — нет, тогда остаётся GitHub Pages
     if (aqLocal) fetch("/_local_demos/aureliq/index.html", { method: "HEAD" }).then(r => { if (r.ok) { aqBase = "/_local_demos/"; aqLinks(); texts(); } }).catch(() => {});
+    // витрина игры: открывается на языке сайта (игра сама читает ?lang=)
+    const gmCard = $("#gmCard");
+    if (gmCard) { const gmLink = () => { gmCard.href = `/game/?lang=${I18N.lang}`; }; gmLink(); document.addEventListener("langchange", gmLink); }
     // «Примеры моих работ»: сначала колода карт (все рамки лежат стопкой), по нажатию карты раскладываются в ряды
     const aqGrid = $("#aqGrid"), aqOpen = $("#aqDeckOpen"), aqHint = $("#aqDeckHint");
     if (aqGrid && aqOpen) {

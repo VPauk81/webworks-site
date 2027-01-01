@@ -87,7 +87,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700;800&family=Manrope:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/style.css?v=133">
+  <link rel="stylesheet" href="/css/style.css?v=140">
   <link rel="stylesheet" href="/css/inquiry.css?v=3">
   <link rel="stylesheet" href="/css/share.css?v=1">
   <!-- иконка сайта — глобус WebWorks (файлы видят мессенджеры, поисковики, iPhone/Android; во вкладке js/emblems.js заменяет её живым глобусом) -->
@@ -348,7 +348,9 @@
             </div>
           </div>
           <p class="aq-worlds__sub" data-i18n="aq.sub">Kliknij ramkę, aby otworzyć przykład</p>
-          <div class="aq-worlds__grid">
+          <div class="aq-worlds__grid" id="aqGrid">
+            <button type="button" class="aq-deck__open" id="aqDeckOpen" hidden data-i18n-aria="aq.deck" aria-label="Kliknij, aby rozłożyć"></button>
+            <div class="aq-deck__hint" id="aqDeckHint" hidden aria-hidden="true"><i class="aq-sp s1"></i><i class="aq-sp s2"></i><i class="aq-sp s3"></i><i class="aq-sp s4"></i><span class="aq-orb"><b></b><b></b><svg viewBox="0 0 48 48" width="34" height="34"><g fill="none" stroke="#0e1a05" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><rect x="6" y="14" width="20" height="26" rx="4" transform="rotate(-20 16 27)"/><rect x="14" y="9" width="20" height="28" rx="4" transform="rotate(-2 24 23)"/><rect x="22" y="12" width="20" height="26" rx="4" fill="#b8ff5c" transform="rotate(18 32 25)"/></g></svg></span><span class="aq-cap" data-i18n="aq.deck">Kliknij, aby rozłożyć</span></div>
             <a class="aq-world" data-demo="aureliq" href="https://vpauk81.github.io/WEBWORKS/demos/aureliq/index.html?from=site&amp;ret=aqWorlds" target="_blank" rel="noopener"><img src="/images/worlds/floral.jpg" alt="" loading="lazy" draggable="false"><span><small>AURELIQ</small><b data-i18n="aq.w.floral">Sklep internetowy z perfumami</b></span></a>
             <a class="aq-world" data-ext="https://arduino-esp.netlify.app/" href="https://arduino-esp.netlify.app/?from=site" target="_blank" rel="noopener"><img src="/images/projects/arduino-mega.jpg" alt="" loading="lazy" draggable="false"><span><small>ESP32 Firmware Studio</small><b data-i18n="gal.c.esp32">Sklep z firmware Arduino / ESP32</b></span></a>
             <a class="aq-world" data-demo="women" href="https://vpauk81.github.io/WEBWORKS/demos/women/index.html?from=site&amp;ret=aqWorlds" target="_blank" rel="noopener"><img src="/images/projects/beauty.jpg?v=2" alt="" loading="lazy" draggable="false"><span><small>Bloom</small><b data-i18n="gal.c.beauty">Strona salonu urody</b></span></a>
@@ -378,6 +380,7 @@
             <a class="aq-world" data-demo="business-tools" href="https://vpauk81.github.io/WEBWORKS/demos/business-tools/index.html?from=site&amp;ret=aqWorlds" target="_blank" rel="noopener"><img src="/images/projects/business.jpg?v=2" alt="" loading="lazy" draggable="false"><span><small>OrderFlow</small><b data-i18n="gal.c.business">System zarządzania zamówieniami</b></span></a>
             <a class="aq-world" data-demo="contact-forms" href="https://vpauk81.github.io/WEBWORKS/demos/contact-forms/index.html?from=site&amp;ret=aqWorlds" target="_blank" rel="noopener"><img src="/images/projects/forms.jpg?v=2" alt="" loading="lazy" draggable="false"><span><small>ClearForm</small><b data-i18n="gal.c.forms">Inteligentne formularze kontaktowe</b></span></a>
           </div>
+
         </section>
 
         <div class="browser-stage" id="browserStage">
@@ -932,10 +935,10 @@
   <script src="/js/i18n-extra.js?v=5"></script>
   <script src="/js/i18n-extra2.js?v=8"></script>
   <script src="/js/i18n-extra3.js?v=1"></script>
-  <script src="/js/i18n-extra4.js?v=22"></script>
+  <script src="/js/i18n-extra4.js?v=24"></script>
   <script src="/js/inquiry.js?v=4"></script>
   <script src="/js/emblems.js?v=18"></script>
-  <script src="/js/main.js?v=149"></script>
+  <script src="/js/main.js?v=154"></script>
   <script src="/js/gallery-yours.js?v=1"></script>
   <script src="/js/share.js?v=1"></script>
   <script src="/js/stats.js?v=1"></script>

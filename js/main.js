@@ -2614,6 +2614,48 @@ ${message()}`);
     $("#aqWorlds")?.addEventListener("click", e => { const a = e.target.closest(".aq-world[data-demo], .aq-world[data-ext]"); if (a) trackDemo(a.href); }, true);
     // сервер server.py отдаёт примеры из соседней папки (/_local_demos/); Live Server и другие — нет, тогда остаётся GitHub Pages
     if (aqLocal) fetch("/_local_demos/aureliq/index.html", { method: "HEAD" }).then(r => { if (r.ok) { aqBase = "/_local_demos/"; aqLinks(); texts(); } }).catch(() => {});
+    // «Примеры моих работ»: сначала колода карт (все рамки лежат стопкой), по нажатию карты раскладываются в ряды
+    const aqGrid = $("#aqGrid"), aqOpen = $("#aqDeckOpen"), aqHint = $("#aqDeckHint");
+    if (aqGrid && aqOpen) {
+      const cards = () => [...aqGrid.querySelectorAll(":scope > .aq-world")];
+      const stack = () => {
+        const cs = cards(); if (!cs.length) return;
+        aqGrid.style.height = ""; aqGrid.style.gridAutoRows = "";
+        // offsetLeft/offsetTop не зависят от transform: можно пересчитывать колоду сколько угодно раз
+        const gw = aqGrid.clientWidth, fw = cs[0].offsetWidth, fh = cs[0].offsetHeight;
+        const tx = (gw - fw) / 2;   // колода лежит по центру сверху, над ней нет пустого места
+        cs.forEach((c, i) => {
+          const k = i - (cs.length - 1) / 2;
+          c.style.setProperty("--tx", (tx - c.offsetLeft + k * 3) + "px");
+          c.style.setProperty("--ty", (-c.offsetTop + Math.abs(k) * 1.5) + "px");
+          c.style.setProperty("--rot", (k * 2.6) + "deg");
+          c.style.setProperty("--k", (k / 4).toFixed(3));
+          c.style.setProperty("--z", String(10 + cs.length - i));   // сверху лежит первый пример
+          c.style.setProperty("--dl", "0s");
+        });
+        aqGrid.style.setProperty("--deckh", fh + "px"); aqGrid.style.gridAutoRows = fh + "px"; aqGrid.style.height = fh + "px";   // ряды не сжимаются, колода занимает место одной карты
+      };
+      let deck = true;
+      const setInert = on => cards().forEach(c => { if (on) c.setAttribute("inert", ""); else c.removeAttribute("inert"); });
+      aqGrid.classList.add("is-stacked"); $("#aqWorlds").classList.add("is-deck");
+      aqOpen.hidden = false; if (aqHint) aqHint.hidden = false; setInert(true);
+      stack();
+      let rt; addEventListener("resize", () => { if (!deck) return; clearTimeout(rt); rt = setTimeout(stack, 120); });
+      addEventListener("load", () => deck && stack());
+      aqGrid.querySelectorAll("img").forEach(im => im.addEventListener("load", () => deck && stack()));
+      const spread = () => {
+        if (!deck) return; deck = false;
+        aqOpen.hidden = true; if (aqHint) aqHint.hidden = true;
+        const cs = cards();
+        cs.forEach((c, i) => c.style.setProperty("--dl", (reduceMotion ? 0 : i * 0.06) + "s"));
+        // высота сетки плавно растёт от одной карты до всех рядов
+        const from = aqGrid.offsetHeight; aqGrid.style.height = "auto"; aqGrid.style.gridAutoRows = ""; const to = aqGrid.offsetHeight; aqGrid.style.height = from + "px";
+        void aqGrid.offsetHeight; aqGrid.classList.add("is-moving"); aqGrid.style.height = to + "px";
+        aqGrid.classList.remove("is-stacked"); $("#aqWorlds").classList.remove("is-deck"); setInert(false);
+        setTimeout(() => { aqGrid.classList.remove("is-moving"); aqGrid.style.height = ""; cs.forEach(c => c.style.removeProperty("--dl")); }, reduceMotion ? 0 : 1300);
+      };
+      aqOpen.addEventListener("click", spread);
+    }
     // «Здесь может быть ваш сайт»: клик переворачивает рамку — на обороте, что получит клиент, и кнопка «Начать проект»
     const aqY = $("#aqWorlds .aq-world--yours");
     if (aqY) {

@@ -2334,7 +2334,25 @@ ${message()}`);
         `<span>🕒 ${esc(t("pr.rateUpd"))}: ${esc(when)}</span>`;
       rateEl.hidden = false;
     };
+    // обложка раздела «Ваш проект»: по очереди показывает реальные цены «от» на все типы сайтов — чтобы было понятно, что внутри считается цена
+    const tickEl = $("#cxTick");
+    let tickI = 0, tickKey = "", tickTimer = 0;
+    const paintTick = (anim) => {
+      if (!tickEl) return;
+      const k = Object.keys(PRICE.types)[tickI];
+      tickEl.querySelector(".cx-tick__ico").textContent = PLAN.types[k].icon;
+      tickEl.querySelector(".cx-tick__name").textContent = t("calc.t." + k);
+      tickEl.querySelector(".cx-tick__price").textContent = `${t("pr.from")} ${money(conv(PRICE.types[k]))}`;
+      if (anim) { tickEl.classList.remove("swap"); void tickEl.offsetWidth; tickEl.classList.add("swap"); }
+    };
+    const renderTick = () => {
+      if (!tickEl) return;
+      const key = I18N.lang + cur; if (key === tickKey) return; tickKey = key;
+      paintTick(false);
+      if (!tickTimer && !reduceMotion) tickTimer = setInterval(() => { if (document.hidden) return; tickI = (tickI + 1) % Object.keys(PRICE.types).length; paintTick(true); }, 2400);
+    };
     showCost = () => {
+      renderTick();
       renderSvc();
       renderRate();
       if (!costEl) return;
@@ -2534,10 +2552,10 @@ ${message()}`);
       </svg>`
     };
 
-    // вторая карточка ленты (после живого проекта) — «Здесь может быть ваш сайт» (как в портфолио): открывает форму заявки.
+    // первая карточка ленты (на старте) — «Здесь может быть ваш сайт» (как в портфолио): открывает форму заявки.
     // В P не входит: это не работа (tools/build_pages.py добавляет её в HTML так же)
     const YOURS = { key: "yours", name: "", yours: true, g: ["#2a1a66", "#b8ff5c"] };
-    const CARDS = [P[0], YOURS, ...P.slice(1)];   // порядок: живой проект, «ваш сайт», затем примеры
+    const CARDS = [YOURS, ...P];   // порядок: «ваш сайт» (первая карточка на старте), затем живой проект и примеры
     const yoursHtml = (i) => `
       <article class="g3d__card g3d__card--yours" data-i="${i}" tabindex="0">
         <div class="g3d__inner" style="--g1:${YOURS.g[0]};--g2:${YOURS.g[1]}">

@@ -483,9 +483,9 @@ def site_values(site, D, lang, t, tp):
     v["price_list"] = f'<ul>{"".join(rows)}</ul><ul>{"".join(extra)}</ul>'
     # работы: карточки галереи (как initGallery в js/main.js; 3D-раскладку потом делает скрипт)
     cards = []
-    # порядок как в js/main.js: живой проект (0), «ваш сайт» (1), затем остальные примеры
+    # порядок как в js/main.js: «ваш сайт» (0), затем живой проект и остальные примеры
     for i, w in enumerate(site["works"]):
-        i = i if i == 0 else i + 1
+        i = i + 1
         wl = lang if not w.get("langs") or lang in w["langs"] else "en"
         url = w["url"] + ("&" if "?" in w["url"] else "?") + f"lang={wl}&from=site" + ("&ret=g3d" if "/demos/" in w["url"] else "")
         art = (f'<span class="g3d__photo{" is-contain" if w.get("fit") == "contain" else ""}" role="img" aria-label="{esc(w["name"])}" '
@@ -498,12 +498,12 @@ def site_values(site, D, lang, t, tp):
             f'\n          <span class="g3d__dim"></span>\n        </div>\n      </article>')
     # карточка «Здесь может быть ваш сайт» (как yoursHtml в js/main.js)
     cards.append(
-        f'\n      <article class="g3d__card g3d__card--yours" data-i="1" tabindex="0">'
+        f'\n      <article class="g3d__card g3d__card--yours" data-i="0" tabindex="0">'
         f'\n        <div class="g3d__inner" style="--g1:#2a1a66;--g2:#b8ff5c">'
         f'\n          <div class="g3d__art gy"><span class="gy-aurora" aria-hidden="true"></span><span class="gy-site" aria-hidden="true"><i></i><b class="gy-nav"></b><b class="gy-h1"></b><b class="gy-h2"></b><b class="gy-cta"></b><b class="gy-pic"></b><b class="gy-c1"></b><b class="gy-c2"></b><b class="gy-c3"></b></span><span class="gy-big" data-y="big">{esc(t("gal.y.name"))}</span><span class="g3d__badge" data-badge>{esc(t("gal.y.badge"))}</span><span class="g3d__shine"></span><span class="g3d__flash"></span></div>'
         f'\n          <div class="g3d__info"><small data-cat>{esc(t("gal.y.cat"))}</small><h3 data-y="title">{esc(t("gal.y.title"))}</h3><a class="g3d__open" href="#contact" draggable="false" data-open-order>{esc(t("gal.y.go"))}</a></div>'
         f'\n          <span class="g3d__dim"></span>\n        </div>\n      </article>')
-    cards.insert(1, cards.pop())   # «ваш сайт» — второй, после живого проекта
+    cards.insert(0, cards.pop())   # «ваш сайт» — первая карточка
     v["gallery"] = "".join(cards) + "\n          "
     # отзывы: как loadReviews()/reviewCard() в js/main.js — только опубликованные, ничего не придумываем
     revs = site["reviews"]

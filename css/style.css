@@ -2770,3 +2770,34 @@ body .pf-cover__hint { font-size: 12px; }
 @media (prefers-reduced-motion: reduce) { .aq-worlds__grid .aq-world, .aq-worlds__grid.is-moving { transition: none !important; } .aq-cap, .aq-orb, .aq-orb svg, .aq-orb b, .aq-sp, .aq-worlds__grid.is-stacked .aq-world, .aq-worlds__grid.is-stacked a.aq-world:first-of-type::before { animation: none !important; } .aq-orb b, .aq-sp { opacity: 0; } }
 /* в колоде подпись (название и описание) видна только у верхней карты */
 .aq-worlds__grid.is-stacked a.aq-world:first-of-type > span, .aq-worlds__grid.is-stacked a.aq-world:first-of-type::after { opacity: 1; }
+
+/* ===== Обложка «Соберите свой проект»: подсказка, что внутри считается цена ===== */
+.story__stage.cx-stage.is-collapsed { height: 392px; }
+.st-cover.cx-cover { height: 392px; }
+@media (min-width: 1600px) { .story__stage.cx-stage.is-collapsed, .st-cover.cx-cover { height: 410px; } }
+@media (max-width: 600px) { .story__stage.cx-stage.is-collapsed, .st-cover.cx-cover { height: 470px; } }
+.cx-cover .pf-cover__center { padding: 14px 16px; }
+.cx-cover .pf-play { width: 46px; height: 46px; margin-bottom: 10px; }
+.cx-cover .pf-play__icon { width: 20px; height: 20px; }
+.cx-badge { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 10px; padding: 7px 16px; border-radius: 999px; font: 800 12.5px "Manrope", sans-serif; letter-spacing: .04em; color: #0e1a05;
+  background: linear-gradient(110deg, #b8ff5c 30%, #f2ffd0 50%, #b8ff5c 70%) 0 0 / 220% 100%; box-shadow: 0 0 0 4px rgba(184,255,92,.14), 0 8px 24px -8px rgba(184,255,92,.7); animation: cxShine 3.2s linear infinite; }
+.cx-badge i { font-style: normal; font-size: 15px; }
+@keyframes cxShine { to { background-position: -220% 0; } }
+.cx-cover .pf-cover__sub { max-width: 34em; font-size: 14.5px; line-height: 1.45; }
+/* бегущая плашка с ценами «от» */
+.cx-tick { position: relative; display: flex; align-items: center; gap: 12px; margin: 14px auto 0; padding: 10px 18px 10px 14px; min-width: min(360px, 100%); border-radius: 16px; overflow: hidden;
+  background: linear-gradient(135deg, rgba(124,92,255,.22), rgba(184,255,92,.10)); border: 1px solid rgba(184,255,92,.35); box-shadow: 0 14px 34px -14px rgba(124,92,255,.7), inset 0 0 22px rgba(184,255,92,.06); }
+.cx-tick::before { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.16) 50%, transparent 60%); transform: translateX(-120%); animation: cxSweep 4.8s ease-in-out infinite; }
+@keyframes cxSweep { 0%, 55% { transform: translateX(-120%); } 90%, 100% { transform: translateX(120%); } }
+.cx-tick__ico { font-size: 24px; line-height: 1; }
+.cx-tick__name { flex: 1; text-align: left; font: 700 15px "Manrope", sans-serif; color: #efeaff; }
+.cx-tick__price { font: 800 22px "Manrope", sans-serif; color: #b8ff5c; text-shadow: 0 0 18px rgba(184,255,92,.55); white-space: nowrap; }
+.cx-tick.swap .cx-tick__ico, .cx-tick.swap .cx-tick__name, .cx-tick.swap .cx-tick__price { animation: cxSwap .5s cubic-bezier(.2,1.2,.4,1) both; }
+.cx-tick.swap .cx-tick__name { animation-delay: .05s; } .cx-tick.swap .cx-tick__price { animation-delay: .1s; }
+@keyframes cxSwap { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+/* кнопка-призыв вместо серой подсказки */
+.cx-cover .pf-cover__hint.cx-cta { margin-top: 14px; padding: 11px 24px; border-radius: 999px; text-transform: none; letter-spacing: .01em; font: 800 14px "Manrope", sans-serif; color: #0e1a05;
+  background: linear-gradient(135deg, #e6ffae, #b8ff5c); box-shadow: 0 0 0 4px rgba(184,255,92,.16), 0 10px 26px -8px rgba(184,255,92,.75); animation: cxCta 2.4s ease-in-out infinite; }
+@keyframes cxCta { 0%, 100% { transform: translateY(0); box-shadow: 0 0 0 4px rgba(184,255,92,.16), 0 10px 26px -8px rgba(184,255,92,.75); } 50% { transform: translateY(-3px); box-shadow: 0 0 0 9px rgba(184,255,92,.05), 0 14px 30px -8px rgba(184,255,92,.9); } }
+@media (max-width: 600px) { .cx-tick { padding: 9px 14px 9px 12px; } .cx-tick__name { font-size: 14px; } .cx-tick__price { font-size: 19px; } .cx-cover .pf-cover__sub { font-size: 13.5px; } }
+@media (prefers-reduced-motion: reduce) { .cx-badge, .cx-tick::before, .cx-cta, .cx-tick.swap * { animation: none !important; } }
